@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cs-python",
+    "title": "Python Core Syntax",
+    "language": "python",
+    "description": "Variables, f-strings, slicing, list comprehensions, and safe defaults.",
+    "snippet": "# Variables & f-strings\nname, score = \"Maya\", 96\nprint(f\"{name}: {score}%\")\n\n# List comprehension\nsquares = [n * n for n in range(5)]"
+  },
+  {
+    "id": "cs-js",
+    "title": "JavaScript ES2025 Array Methods",
+    "language": "javascript",
+    "description": "Immutable transformations with map, filter, reduce, and destructuring.",
+    "snippet": "const doubled = nums.map((n) => n * 2);\nconst passing = scores.filter((s) => s >= 70);\nconst total = passing.reduce((a, b) => a + b, 0);"
+  },
+  {
+    "id": "cs-sql",
+    "title": "SQL Query Structure",
+    "language": "sql",
+    "description": "Clause order, filtering, sorting, and index-friendly column lists.",
+    "snippet": "SELECT name, track, score\nFROM students\nWHERE score >= 90\nORDER BY score DESC\nLIMIT 5;"
+  },
+  {
+    "id": "cs-bigo",
+    "title": "Big-O Complexity Reference",
+    "language": "python",
+    "description": "Common growth rates for lookups, sorting, and graph traversals.",
+    "snippet": "# O(1)       Hash map lookup / array index\n# O(log n)   Binary search on sorted array\n# O(n)       Linear scan / sliding window\n# O(n log n) Merge sort / Timsort\n# O(n^2)     Nested pairwise loops"
+  }
+]

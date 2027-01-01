@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ch-rect-area",
+    "title": "Compute Rectangle Area",
+    "difficulty": "Beginner",
+    "category": "Python Fundamentals",
+    "language": "python",
+    "duration": "5 min",
+    "prompt": "Create variables width = 8 and height = 5, compute area = width * height, and print the number 40.",
+    "starterCode": "width = 8\nheight = 5\narea = 0\nprint(area)",
+    "hint": "Replace 0 with width * height and run the snippet.",
+    "expectedOutputContains": "40",
+    "solution": "width = 8\nheight = 5\narea = width * height\nprint(area)"
+  },
+  {
+    "id": "ch-two-sum",
+    "title": "Array Filter & Sum",
+    "difficulty": "Beginner",
+    "category": "Modern JavaScript",
+    "language": "javascript",
+    "duration": "6 min",
+    "prompt": "Filter scores greater than or equal to 80 from [65, 82, 90, 74, 88] and print their sum (260).",
+    "starterCode": "const scores = [65, 82, 90, 74, 88];\nconst high = scores.filter((s) => s >= 80);\nconst total = 0;\nconsole.log(total);",
+    "hint": "Use high.reduce((acc, n) => acc + n, 0).",
+    "expectedOutputContains": "260",
+    "solution": "const scores = [65, 82, 90, 74, 88];\nconst high = scores.filter((s) => s >= 80);\nconst total = high.reduce((acc, n) => acc + n, 0);\nconsole.log(total);"
+  },
+  {
+    "id": "ch-binary-search",
+    "title": "Binary Search Target Index",
+    "difficulty": "Intermediate",
+    "category": "Data Structures & Algorithms",
+    "language": "python",
+    "duration": "8 min",
+    "prompt": "Find the index of 16 inside [2, 5, 8, 12, 16] using binary_search(...) and print it (4).",
+    "starterCode": "print(binary_search([2, 5, 8, 12, 16], 2))",
+    "hint": "Pass 16 as the second argument to binary_search.",
+    "expectedOutputContains": "4",
+    "solution": "print(binary_search([2, 5, 8, 12, 16], 16))"
+  },
+  {
+    "id": "ch-sql-filter",
+    "title": "Filter Python Track Students",
+    "difficulty": "Intermediate",
+    "category": "Relational SQL",
+    "language": "sql",
+    "duration": "6 min",
+    "prompt": "Write a SQL query returning name and score from students where track = 'Python'.",
+    "starterCode": "SELECT name, score FROM students;",
+    "hint": "Add WHERE track = 'Python' before the semicolon.",
+    "expectedOutputContains": "Hana Sato",
+    "solution": "SELECT name, score FROM students WHERE track = 'Python' ORDER BY score DESC;"
+  }
+]

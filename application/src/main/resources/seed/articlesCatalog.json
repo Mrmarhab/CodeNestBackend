@@ -1,0 +1,212 @@
+[
+  {
+    "id": "zoho-round-1",
+    "tag": "Interview Prep",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "readTime": "12 min read",
+    "title": "Zoho Round - 1 Questions",
+    "summary": "High-frequency aptitude, C pointer tracing, loop output prediction, and string logic problems asked in Zoho Round 1 screening.",
+    "author": "Karthik Rajan",
+    "date": "Dec 22, 2026",
+    "bannerKey": "zoho",
+    "sections": [
+      {
+        "heading": "What Round 1 Focuses On",
+        "paragraphs": [
+          "Zoho Round 1 typically tests fundamentals rather than memorized textbook trivia: predicting exact program outputs, tracing nested loops, operator precedence, recursion depth, and pointer arithmetic.",
+          "Practice solving each snippet on paper first before verifying in the compiler so you spot post-increment (`i++`) vs. pre-increment (`++i`) side effects instantly."
+        ],
+        "code": {
+          "language": "python",
+          "snippet": "# Trace alternating sum loop output\ntotal = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        total -= i\n    else:\n        total += i\nprint(total)  # Output: 3"
+        }
+      },
+      {
+        "heading": "High-Yield Topics Checklist",
+        "paragraphs": [
+          "Review character ASCII shifts, palindrome detection, recursive base cases, matrix diagonal indexing, and bitwise XOR/AND tricks used to isolate unique numbers in O(1) space."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "data-structures-guide",
+    "tag": "DSA",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "readTime": "10 min read",
+    "title": "Data Structures",
+    "summary": "A concise map of arrays, linked lists, stacks, queues, hash maps, trees, heaps, and graphs with time-complexity tradeoffs.",
+    "author": "Maya Lin",
+    "date": "Dec 19, 2026",
+    "bannerKey": "dsa",
+    "sections": [
+      {
+        "heading": "Choosing the Right Structure",
+        "paragraphs": [
+          "Every problem becomes dramatically simpler once you match its access pattern to the right data structure. Need O(1) lookups by key? Reach for a hash map. Need fast min/max extraction? Use a binary heap.",
+          "For ordered range queries or hierarchical data, balanced binary search trees and tries keep latency predictable even as datasets grow."
+        ],
+        "code": {
+          "language": "javascript",
+          "snippet": "// O(n) frequency map using JS Map\nfunction countChars(text) {\n  const freq = new Map();\n  for (const ch of text) {\n    freq.set(ch, (freq.get(ch) ?? 0) + 1);\n  }\n  return freq;\n}\nconsole.log(Object.fromEntries(countChars(\"codenest\")));"
+        }
+      }
+    ]
+  },
+  {
+    "id": "project-ideas",
+    "tag": "Projects",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "readTime": "8 min read",
+    "title": "Project Ideas",
+    "summary": "Practical beginner-to-advanced software projects designed to build real engineering depth and stand out on your portfolio.",
+    "author": "Devon Brooks",
+    "date": "Dec 16, 2026",
+    "bannerKey": "projects",
+    "sections": [
+      {
+        "heading": "Tier 1: Core Fundamentals",
+        "paragraphs": [
+          "Start with scoped, complete tools you can actually use: a Markdown note organizer with instant search, a Pomodoro task tracker persisted in localStorage, or a JSON formatter with clear error highlighting."
+        ]
+      },
+      {
+        "heading": "Tier 2: Full-Stack & Systems",
+        "paragraphs": [
+          "Level up by building a URL shortener with analytics and rate limiting, a collaborative Kanban board with optimistic updates, or a lightweight SQL query visualizer explaining index scans."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git-commands",
+    "tag": "Dev Tools",
+    "badgeClasses": "bg-error-container text-on-error-container",
+    "readTime": "7 min read",
+    "title": "Git Commands",
+    "summary": "Essential daily Git workflows covering branching, interactive staging, rebasing, stashing, and safely recovering mistakes.",
+    "author": "Aisha Patel",
+    "date": "Dec 14, 2026",
+    "bannerKey": "git",
+    "sections": [
+      {
+        "heading": "Daily Branching & Commit Flow",
+        "paragraphs": [
+          "Keep feature branches small and focused so code reviews remain fast and merge conflicts stay rare. Always inspect `git status` and `git diff` before staging."
+        ],
+        "code": {
+          "language": "python",
+          "snippet": "# Create and switch to a feature branch\n# git switch -c feat/article-grid\n# Stage selectively and commit\n# git add -p && git commit -m \"Add articles page\"\n# Undo last commit without losing edits\n# git reset --soft HEAD~1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "low-level-design",
+    "tag": "Architecture",
+    "badgeClasses": "bg-error-container text-on-error-container",
+    "readTime": "11 min read",
+    "title": "Low Level Design",
+    "summary": "SOLID principles, clean class responsibilities, and practical design patterns for parking lots, rate limiters, and caches.",
+    "author": "Tomas Rivera",
+    "date": "Dec 11, 2026",
+    "bannerKey": "lld",
+    "sections": [
+      {
+        "heading": "Start With Responsibilities, Not Diagrams",
+        "paragraphs": [
+          "Great low-level design separates data models, policy rules, and orchestration logic. Use composition over deep inheritance hierarchies so pricing strategies or eviction policies stay swappable without modifying core classes."
+        ],
+        "code": {
+          "language": "javascript",
+          "snippet": "// Strategy pattern for flexible rules\nconst strategies = {\n  hourly: (hrs) => hrs * 4,\n  flat: () => 20,\n};\nconst fee = (type, hrs) => strategies[type](hrs);\nconsole.log(\"Parking fee:\", fee(\"hourly\", 3));"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tailwind-css-guide",
+    "tag": "Frontend",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "readTime": "6 min read",
+    "title": "Tailwind CSS",
+    "summary": "Build cohesive design systems rapidly using utility-first layout primitives, responsive breakpoints, and CSS theme tokens.",
+    "author": "Hana Sato",
+    "date": "Dec 08, 2026",
+    "bannerKey": "tailwind",
+    "sections": [
+      {
+        "heading": "Consistent Design Tokens in v4",
+        "paragraphs": [
+          "Define semantic color, font, and radius variables inside `@theme` so every screen pulls from one source of truth. Avoid colliding custom `--spacing-*` names with built-in container widths like `max-w-2xl` or `max-w-3xl`."
+        ],
+        "code": {
+          "language": "javascript",
+          "snippet": "// Responsive 4-column card grid\n// className=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6\"\n// Single-line button control\n// className=\"whitespace-nowrap shrink-0 px-4 py-2 rounded-md\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "cpp-deep-dive",
+    "tag": "C++",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "readTime": "9 min read",
+    "title": "C++",
+    "summary": "Master references, RAII, smart pointers, STL containers, and complexity guarantees for competitive and systems programming.",
+    "author": "Devon Brooks",
+    "date": "Dec 05, 2026",
+    "bannerKey": "cpp",
+    "sections": [
+      {
+        "heading": "Modern C++ Memory Safety",
+        "paragraphs": [
+          "Prefer stack-allocated objects and standard containers (`std::vector`, `std::unordered_map`, `std::string`) over raw arrays. When dynamic ownership is needed, reach for `std::unique_ptr` so destructors clean up automatically on scope exit."
+        ],
+        "code": {
+          "language": "python",
+          "snippet": "# Common STL container complexities\n# vector::push_back    -> O(1) amortized\n# sort(begin, end)     -> O(n log n)\n# unordered_map::find  -> O(1) average\n# map::lower_bound     -> O(log n)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "computer-networks",
+    "tag": "Systems",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "readTime": "10 min read",
+    "title": "Computer Networks",
+    "summary": "Understand DNS resolution, the TCP three-way handshake, TLS encryption, HTTP/2 multiplexing, and REST latency budgets.",
+    "author": "Aisha Patel",
+    "date": "Dec 02, 2026",
+    "bannerKey": "networks",
+    "sections": [
+      {
+        "heading": "What Happens When You Open a URL",
+        "paragraphs": [
+          "Your browser checks local DNS caches, resolves the domain to an IP address, establishes a TCP connection (SYN -> SYN-ACK -> ACK), negotiates TLS encryption keys, and sends an HTTP request whose response streams back in packets.",
+          "Minimizing round-trips with persistent connections, HTTP caching headers, and CDN edge termination dramatically reduces perceived page load times."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dbms-guide",
+    "tag": "Databases",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "readTime": "14 min read",
+    "title": "DBMS",
+    "summary": "Master relational modeling, SQL, ER diagrams, normalization, ACID transactions, locking, crash recovery, and B+ Tree indexing.",
+    "author": "Priya Nair",
+    "date": "Dec 28, 2026",
+    "bannerKey": "dbms",
+    "sections": [
+      {
+        "heading": "Introduction to DBMS",
+        "paragraphs": [
+          "Data consists of raw facts and figures. A database organizes interrelated data so applications can store, query, update, and protect information reliably at scale."
+        ]
+      }
+    ]
+  }
+]

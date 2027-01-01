@@ -1,0 +1,82 @@
+[
+  {
+    "id": "python",
+    "symbol": "Py",
+    "name": "Python",
+    "lessonCount": 28,
+    "category": "programming",
+    "searchTerm": "Python",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "tutorialId": "python-fundamentals"
+  },
+  {
+    "id": "java",
+    "symbol": "Jv",
+    "name": "Java",
+    "lessonCount": 22,
+    "category": "programming",
+    "searchTerm": "Java",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "tutorialId": "java-oop"
+  },
+  {
+    "id": "javascript",
+    "symbol": "JS",
+    "name": "JavaScript",
+    "lessonCount": 30,
+    "category": "web",
+    "searchTerm": "JavaScript",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "tutorialId": "modern-javascript"
+  },
+  {
+    "id": "c",
+    "symbol": "C",
+    "name": "C",
+    "lessonCount": 18,
+    "category": "programming",
+    "searchTerm": "C++",
+    "badgeClasses": "bg-surface-elevated text-on-surface",
+    "tutorialId": "cpp-memory-stl"
+  },
+  {
+    "id": "cpp",
+    "symbol": "C++",
+    "name": "C++",
+    "lessonCount": 24,
+    "category": "programming",
+    "searchTerm": "C++",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "tutorialId": "cpp-memory-stl"
+  },
+  {
+    "id": "sql",
+    "symbol": "SQL",
+    "name": "SQL",
+    "lessonCount": 16,
+    "category": "databases",
+    "searchTerm": "SQL",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "tutorialId": "relational-sql"
+  },
+  {
+    "id": "html",
+    "symbol": "</>",
+    "name": "HTML",
+    "lessonCount": 14,
+    "category": "web",
+    "searchTerm": "HTML",
+    "badgeClasses": "bg-error-container text-on-error-container",
+    "tutorialId": "semantic-html"
+  },
+  {
+    "id": "css",
+    "symbol": "#",
+    "name": "CSS",
+    "lessonCount": 20,
+    "category": "web",
+    "searchTerm": "Web",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "tutorialId": "semantic-html"
+  }
+]

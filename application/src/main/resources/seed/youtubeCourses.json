@@ -1,0 +1,86 @@
+[
+  {
+    "id": "yt-components",
+    "title": "Component Architecture",
+    "tag": "UI",
+    "accentClass": "text-primary",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "description": "Design reusable, accessible UI components, props contracts, and modular design systems.",
+    "instructor": "YouTube Tutorials",
+    "duration": "Full Playlist",
+    "youtubeUrl": "https://www.youtube.com/results?search_query=react+reusable+component+architecture+design+system+tutorial",
+    "tutorialId": "modern-javascript"
+  },
+  {
+    "id": "yt-spring-boot",
+    "title": "Spring Boot",
+    "tag": "Java",
+    "accentClass": "text-success",
+    "badgeClasses": "bg-success-container text-on-success-container",
+    "description": "Build production Java REST APIs, Spring Data JPA databases, and tests with Spring Boot 3.",
+    "instructor": "Dan Vega · freeCodeCamp",
+    "duration": "3h 30m",
+    "youtubeUrl": "https://www.youtube.com/watch?v=31KTdfRH6nY",
+    "tutorialId": "java-oop"
+  },
+  {
+    "id": "yt-react",
+    "title": "React",
+    "tag": "JSX",
+    "accentClass": "text-accent",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "description": "Learn components, props, hooks, state management, and build real interactive React apps.",
+    "instructor": "Bob Ziroll · freeCodeCamp",
+    "duration": "12h",
+    "youtubeUrl": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+    "tutorialId": "modern-javascript"
+  },
+  {
+    "id": "yt-python",
+    "title": "Python",
+    "tag": "Py",
+    "accentClass": "text-warning",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "description": "Complete beginner-friendly Python course covering variables, loops, functions, OOP, and files.",
+    "instructor": "Mike Dane · freeCodeCamp",
+    "duration": "4h 30m",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    "tutorialId": "python-fundamentals"
+  },
+  {
+    "id": "yt-sql",
+    "title": "SQL",
+    "tag": "SQL",
+    "accentClass": "text-accent",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "description": "Master relational database design, CRUD queries, joins, aggregations, and schema modeling.",
+    "instructor": "freeCodeCamp.org",
+    "duration": "4h 20m",
+    "youtubeUrl": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+    "tutorialId": "relational-sql"
+  },
+  {
+    "id": "yt-dsa",
+    "title": "DSA",
+    "tag": "DSA",
+    "accentClass": "text-primary",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "description": "Visual Data Structures from easy to advanced: arrays, stacks, queues, trees, heaps, and graphs.",
+    "instructor": "William Fiset · freeCodeCamp",
+    "duration": "8h",
+    "youtubeUrl": "https://www.youtube.com/watch?v=RBSGKlAvoiM",
+    "tutorialId": "data-structures-algorithms"
+  },
+  {
+    "id": "yt-javascript",
+    "title": "JavaScript",
+    "tag": "JS",
+    "accentClass": "text-warning",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "description": "Learn core JavaScript syntax, ES6+ features, closures, arrays, objects, and DOM logic.",
+    "instructor": "freeCodeCamp.org",
+    "duration": "3h 25m",
+    "youtubeUrl": "https://www.youtube.com/watch?v=PkZVyhqVFio",
+    "tutorialId": "modern-javascript"
+  }
+]

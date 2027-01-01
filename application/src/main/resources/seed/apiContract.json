@@ -1,0 +1,72 @@
+{
+  "baseUrl": "/api",
+  "description": "Backend REST API contract matching all CodeNest JSON mock data files in src/data/json/",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/languages",
+      "sourceFile": "languages.json",
+      "description": "List of 8 showcased programming languages"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutorials",
+      "sourceFile": "youtubeCourses.json",
+      "description": "Available YouTube video courses shown on Home and Tutorials pages"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutorials/legacy",
+      "sourceFile": "tutorials.json",
+      "description": "Full interactive tutorial course content (notes referenced by Read notes links)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-paths",
+      "sourceFile": "learningPathsSummary.json",
+      "description": "Summary cards for Frontend, Backend, and Python tracks"
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-paths/tracks",
+      "sourceFile": "learningTracks.json",
+      "description": "Full 3 tracks x 12 phases roadmap metadata, mini projects, revision notes, and final projects"
+    },
+    {
+      "method": "GET",
+      "path": "/api/learning-paths/:pathId/:phaseSlug/:lessonSlug",
+      "sourceFile": "richLessons.json",
+      "description": "Keyed by pathId/phaseNumber/lessonSlug (e.g. python/02/variables)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/articles",
+      "sourceFile": "articlesCatalog.json",
+      "description": "All 9 available article cards"
+    },
+    {
+      "method": "GET",
+      "path": "/api/articles/:id/series",
+      "sourceFile": "articleSeries.json",
+      "description": "Full multi-chapter article series keyed by article id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/playground/presets",
+      "sourceFile": "playgroundPresets.json",
+      "description": "Starter code presets for Playground"
+    },
+    {
+      "method": "GET",
+      "path": "/api/practice/challenges",
+      "sourceFile": "practiceChallenges.json",
+      "description": "Coding practice challenges"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cheat-sheets",
+      "sourceFile": "cheatSheets.json",
+      "description": "Reference cheat sheets"
+    }
+  ]
+}

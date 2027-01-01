@@ -1,0 +1,32 @@
+[
+  {
+    "id": "frontend",
+    "title": "Frontend Development",
+    "description": "Master HTML, CSS, JavaScript, Git, and React with Vite to build production web interfaces from zero.",
+    "iconKey": "layout",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "milestoneCount": 12,
+    "estimatedHours": "120+ hours",
+    "milestones": []
+  },
+  {
+    "id": "backend",
+    "title": "Backend Development",
+    "description": "Learn Java, Spring Boot, SQL, REST APIs, security, testing, and cloud deployment for scalable services.",
+    "iconKey": "server",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "milestoneCount": 12,
+    "estimatedHours": "130+ hours",
+    "milestones": []
+  },
+  {
+    "id": "python",
+    "title": "Python Programming",
+    "description": "Progress from Python basics and OOP to data science, automation, Flask/FastAPI, and production projects.",
+    "iconKey": "cpu",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "milestoneCount": 12,
+    "estimatedHours": "110+ hours",
+    "milestones": []
+  }
+]

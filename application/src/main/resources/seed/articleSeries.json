@@ -1,0 +1,3091 @@
+{
+  "data-structures-guide": {
+    "id": "data-structures-guide",
+    "title": "Data Structures",
+    "subtitle": "Master the fundamental containers that power fast, scalable software.",
+    "tag": "DSA",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "chapters": [
+      {
+        "id": "intro-roadmap",
+        "title": "Introduction & Roadmap",
+        "paragraphs": [
+          "The difference between a program that runs in milliseconds versus one that takes hours often comes down to just one decision — how you organize your data. Welcome to the Data Structures Mastery Series, where we unlock the fundamental building blocks every great programmer needs to know.",
+          "In this series, we focus on the containers, the organizers, and the fundamental ways to structure data that make fast algorithms possible."
+        ],
+        "diagram": {
+          "key": "ds-roadmap",
+          "caption": "Overview of Linear and Non-Linear Data Structures covered across this roadmap."
+        },
+        "highlights": [
+          {
+            "label": "Real-world Impact",
+            "text": "Imagine building a social media app. A simple list might work for 10 friends, but what about 1,000 or a million? The right data structure means the difference between instant loading and users abandoning your app."
+          },
+          {
+            "label": "Foundation for Everything",
+            "text": "Every framework, library, and database engine you use is built on these core data structures. Understanding them helps you debug faster, write cleaner code, and make better architectural decisions."
+          },
+          {
+            "label": "Interview Success",
+            "text": "Data structures are interview gold — and more importantly, they are the shared language engineers use to reason about scalability."
+          }
+        ]
+      },
+      {
+        "id": "adt",
+        "title": "Abstract Data Types",
+        "paragraphs": [
+          "An Abstract Data Type (ADT) defines what operations a data structure supports without dictating how those operations are implemented internally.",
+          "For example, a Stack ADT guarantees push, pop, and peek in LIFO order — whether backed by a dynamic array or a linked list."
+        ],
+        "diagram": {
+          "key": "adt-overview",
+          "caption": "An ADT cleanly separates the public contract from its concrete memory implementation."
+        },
+        "highlights": [
+          {
+            "label": "Interface First",
+            "text": "Callers depend on push/pop/peek contracts, not internal array resizing."
+          },
+          {
+            "label": "Swappable Backing Store",
+            "text": "Switch from array to linked list without rewriting consumer logic."
+          }
+        ]
+      },
+      {
+        "id": "time-complexity",
+        "title": "Time Complexity",
+        "paragraphs": [
+          "Big-O notation measures how runtime grows as input size (n) scales up, helping us compare approaches independently of CPU speed.",
+          "Aim for O(1), O(log n), or O(n) operations on hot paths and reserve O(n²) loops for tiny inputs."
+        ],
+        "diagram": {
+          "key": "big-o-curve",
+          "caption": "Growth rates comparing O(1), O(log n), O(n), O(n log n), and O(n²)."
+        },
+        "highlights": [
+          {
+            "label": "O(1) Constant",
+            "text": "Array index lookup or hash map get."
+          },
+          {
+            "label": "O(log n) Logarithmic",
+            "text": "Binary search cuts the remaining input in half each step."
+          },
+          {
+            "label": "O(n²) Quadratic",
+            "text": "Nested loops over the same collection — watch out on large datasets."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Quick Complexity Reference",
+            "divider": true,
+            "table": {
+              "headers": [
+                "Structure",
+                "Access",
+                "Search",
+                "Insert (End / Head)"
+              ],
+              "rows": [
+                [
+                  "Array",
+                  "**O(1)**",
+                  "O(n)",
+                  "O(1)* / O(n)"
+                ],
+                [
+                  "Linked List",
+                  "O(n)",
+                  "O(n)",
+                  "O(1) / **O(1)**"
+                ],
+                [
+                  "Hash Map",
+                  "—",
+                  "**O(1)** avg",
+                  "**O(1)** avg"
+                ],
+                [
+                  "Binary Search Tree",
+                  "O(log n)",
+                  "O(log n)",
+                  "O(log n)"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "arrays",
+        "title": "Arrays",
+        "paragraphs": [
+          "Arrays store elements in contiguous memory blocks right next to each other. That layout unlocks instant O(1) random access via simple address arithmetic: base + index × element_size."
+        ],
+        "diagram": {
+          "key": "array-memory",
+          "caption": "Contiguous memory addresses allow the CPU to jump straight to index [2] in O(1)."
+        },
+        "code": {
+          "filename": "arrays.py",
+          "language": "python",
+          "snippet": "nums = [12, 25, 38, 41, 57]\nprint(f\"Element at index 2: {nums[2]}\")\nprint(f\"Total elements: {len(nums)}\")"
+        }
+      },
+      {
+        "id": "dynamic-arrays",
+        "title": "Dynamic Arrays",
+        "paragraphs": [
+          "Dynamic arrays (like Python lists or JavaScript arrays) automatically allocate a larger contiguous block — usually doubling capacity — whenever they fill up.",
+          "Because doubling happens infrequently, appending stays O(1) amortized time."
+        ],
+        "diagram": {
+          "key": "dynamic-array",
+          "caption": "When capacity 4 fills up, a dynamic array doubles to 8 and copies existing items once."
+        }
+      },
+      {
+        "id": "linked-list",
+        "title": "Linked List",
+        "paragraphs": [
+          "A singly linked list stores data inside independent nodes connected by next pointers. Nodes do not need contiguous memory, so inserting at the head is always O(1)."
+        ],
+        "diagram": {
+          "key": "linked-list",
+          "caption": "Each node holds a value and a pointer to the next node, ending at NULL."
+        }
+      },
+      {
+        "id": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "paragraphs": [
+          "Reversing a linked list in place requires three pointers — prev, curr, and next — flipping each node’s pointer backward in a single O(n) pass with O(1) extra memory."
+        ],
+        "diagram": {
+          "key": "reverse-list",
+          "caption": "Flip each node’s next pointer toward prev until the original tail becomes HEAD."
+        }
+      },
+      {
+        "id": "double-linked-list",
+        "title": "Double Linked List",
+        "paragraphs": [
+          "Doubly linked lists store both prev and next pointers, enabling O(1) removal when you already hold a node reference and smooth two-way traversal (like browser Back/Forward history)."
+        ],
+        "diagram": {
+          "key": "doubly-list",
+          "caption": "Bidirectional links allow stepping both forward (next) and backward (prev)."
+        }
+      },
+      {
+        "id": "circular-linked-list",
+        "title": "Circular Linked List",
+        "paragraphs": [
+          "In a circular linked list, the final node points back to the head node instead of NULL — ideal for round-robin CPU schedulers and repeating playlists."
+        ],
+        "diagram": {
+          "key": "circular-list",
+          "caption": "Tail.next loops directly back to HEAD forming a continuous ring."
+        }
+      },
+      {
+        "id": "polynomial-addition",
+        "title": "Polynomial Addition",
+        "paragraphs": [
+          "Linked lists represent sparse polynomials cleanly by storing only non-zero (coefficient, exponent) terms in descending exponent order and merging both lists like Merge Sort."
+        ],
+        "diagram": {
+          "key": "polynomial",
+          "caption": "Merge matching exponent terms cleanly in a single linear pass."
+        }
+      },
+      {
+        "id": "stack-array",
+        "title": "Stack using Array",
+        "paragraphs": [
+          "A stack follows Last-In, First-Out (LIFO). Pushing and popping at the end of an array run in O(1) time and power undo stacks, expression parsing, and call stacks."
+        ],
+        "diagram": {
+          "key": "stack-lifo",
+          "caption": "Both PUSH and POP happen strictly at the TOP pointer (LIFO)."
+        },
+        "code": {
+          "filename": "stack.js",
+          "language": "javascript",
+          "snippet": "const stack = [];\nstack.push(10);\nstack.push(20);\nstack.push(30);\nconsole.log(\"Popped:\", stack.pop());\nconsole.log(\"Remaining:\", stack);"
+        }
+      },
+      {
+        "id": "stack-linked-list",
+        "title": "Stack using Linked List",
+        "paragraphs": [
+          "Implementing a stack over a linked list pushes and pops directly at HEAD, avoiding array resize spikes altogether."
+        ],
+        "diagram": {
+          "key": "stack-lifo",
+          "caption": "Head of the linked list acts as the TOP of the stack."
+        }
+      },
+      {
+        "id": "balanced-parentheses",
+        "title": "Balanced Parentheses",
+        "paragraphs": [
+          "Scan the expression from left to right: push every opening bracket (, [, { onto a stack, and on each closing bracket verify that the popped top matches its exact pair."
+        ],
+        "diagram": {
+          "key": "balanced-parens",
+          "caption": "Opening brackets stack up and cancel out matching closing brackets in reverse order."
+        },
+        "code": {
+          "filename": "balanced.js",
+          "language": "javascript",
+          "snippet": "function isBalanced(s) {\n  const map = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  for (const ch of s) {\n    if (['(', '[', '{'].includes(ch)) stack.push(ch);\n    else if (stack.pop() !== map[ch]) return false;\n  }\n  return stack.length === 0;\n}\nconsole.log(\"{[()]} ->\", isBalanced(\"{[()]}\"));\nconsole.log(\"{[(])} ->\", isBalanced(\"{[(])}\"));"
+        }
+      },
+      {
+        "id": "queue-array",
+        "title": "Queue using Array",
+        "paragraphs": [
+          "A queue operates First-In, First-Out (FIFO). Items enter at the rear and exit from the front — mirroring print queues, HTTP request queues, and BFS traversal."
+        ],
+        "diagram": {
+          "key": "queue-fifo",
+          "caption": "Elements enqueue at REAR and dequeue from FRONT in strict FIFO order."
+        }
+      },
+      {
+        "id": "queue-linked-list",
+        "title": "Queue using Linked List",
+        "paragraphs": [
+          "With both head and tail pointers, a linked-list queue supports true O(1) enqueue and O(1) dequeue with no shifting overhead."
+        ],
+        "diagram": {
+          "key": "queue-fifo",
+          "caption": "Maintain HEAD for dequeue and TAIL for O(1) enqueue."
+        }
+      },
+      {
+        "id": "linear-search",
+        "title": "Linear Search",
+        "paragraphs": [
+          "Linear search checks every item sequentially until it locates the target or reaches the end. It works on unsorted arrays and runs in O(n) worst-case time."
+        ],
+        "diagram": {
+          "key": "linear-search",
+          "caption": "Checks each index one by one from left to right until finding 12."
+        }
+      },
+      {
+        "id": "binary-search",
+        "title": "Binary Search",
+        "paragraphs": [
+          "On sorted data, binary search inspects the middle element and discards half of the remaining interval at every step — finding items in O(log n) time."
+        ],
+        "diagram": {
+          "key": "binary-search",
+          "caption": "Comparing target 12 against mid halves the search space immediately."
+        },
+        "code": {
+          "filename": "binary_search.py",
+          "language": "python",
+          "snippet": "print(f\"Index of 12: {binary_search([2, 5, 8, 12, 16, 23, 38], 12)}\")"
+        }
+      },
+      {
+        "id": "bubble-sort",
+        "title": "Bubble Sort",
+        "paragraphs": [
+          "Bubble sort repeatedly compares adjacent elements and swaps them when out of order, floating the largest unsorted value to the end each pass. Simple to read, O(n²) average time."
+        ],
+        "diagram": {
+          "key": "bubble-sort",
+          "caption": "Adjacent values swap until the largest element settles at the right end."
+        }
+      },
+      {
+        "id": "selection-sort",
+        "title": "Selection Sort",
+        "paragraphs": [
+          "Selection sort scans the unsorted suffix to find the minimum value and swaps it once into the next sorted position, minimizing total writes."
+        ],
+        "diagram": {
+          "key": "selection-sort",
+          "caption": "Select the smallest remaining bar and place it in front."
+        }
+      },
+      {
+        "id": "insertion-sort",
+        "title": "Insertion Sort",
+        "paragraphs": [
+          "Insertion sort grows a sorted prefix one element at a time — running nearly O(n) on almost-sorted arrays and used inside real hybrid sorts like Timsort."
+        ],
+        "diagram": {
+          "key": "insertion-sort",
+          "caption": "Shift larger sorted items right to insert the current value cleanly."
+        }
+      },
+      {
+        "id": "merge-sort",
+        "title": "Merge Sort",
+        "paragraphs": [
+          "Merge sort applies divide-and-conquer: split the array in half recursively down to size 1, then merge sorted halves back together in guaranteed O(n log n) time."
+        ],
+        "diagram": {
+          "key": "merge-sort",
+          "caption": "Divide-and-conquer merges guarantee stable O(n log n) runtime."
+        }
+      },
+      {
+        "id": "quick-sort",
+        "title": "Quick Sort",
+        "paragraphs": [
+          "Quick sort partitions elements around a pivot so smaller values sit left and larger values sit right, achieving fast cache-friendly O(n log n) sorting in place."
+        ],
+        "diagram": {
+          "key": "quick-sort",
+          "caption": "Partition items around a chosen pivot and recurse on both halves."
+        },
+        "code": {
+          "filename": "quicksort.js",
+          "language": "javascript",
+          "snippet": "function quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivot = arr[arr.length - 1];\n  const left = arr.slice(0, -1).filter((x) => x <= pivot);\n  const right = arr.slice(0, -1).filter((x) => x > pivot);\n  return [...quickSort(left), pivot, ...quickSort(right)];\n}\nconsole.log(quickSort([38, 12, 27, 5, 19, 44]));"
+        }
+      }
+    ]
+  },
+  "zoho-round-1": {
+    "id": "zoho-round-1",
+    "title": "Zoho Round - 1 Questions",
+    "subtitle": "High-frequency output tracing, loops, strings, and bitwise screening problems.",
+    "tag": "Interview Prep",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "chapters": [
+      {
+        "id": "zoho-intro",
+        "title": "Round 1 Pattern & Strategy",
+        "paragraphs": [
+          "Zoho Round 1 rewards calm, methodical code tracing. Expect compact snippets covering loop increments, recursion depth, ASCII character math, and pointer aliases.",
+          "Always write a tiny trace table tracking each variable per iteration instead of guessing mentally."
+        ],
+        "diagram": {
+          "key": "zoho-trace",
+          "caption": "Trace variable state step by step before reading answer choices."
+        },
+        "highlights": [
+          {
+            "label": "Pre vs Post Increment",
+            "text": "Carefully separate when ++i updates versus when i++ returns the old value."
+          },
+          {
+            "label": "Dry Run First",
+            "text": "Track every branch on paper for at least 3 loop iterations."
+          }
+        ]
+      },
+      {
+        "id": "zoho-loops",
+        "title": "Loop Output Tracing",
+        "paragraphs": [
+          "Alternating signs, nested break statements, and non-unit increments (i *= 2) appear constantly in screening sets."
+        ],
+        "diagram": {
+          "key": "big-o-curve",
+          "caption": "Notice when loop variables double (logarithmic) versus increment by 1 (linear)."
+        },
+        "code": {
+          "filename": "trace_loop.js",
+          "language": "javascript",
+          "snippet": "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total += i % 2 === 0 ? -i : i;\n}\nconsole.log(\"Alternating sum:\", total);"
+        }
+      },
+      {
+        "id": "zoho-bitwise",
+        "title": "Bitwise & XOR Tricks",
+        "paragraphs": [
+          "XOR cancels identical numbers (x ^ x === 0), letting you isolate a single unique value in O(n) time and O(1) space."
+        ],
+        "code": {
+          "filename": "xor_unique.js",
+          "language": "javascript",
+          "snippet": "const nums = [4, 2, 7, 2, 4];\nconst unique = nums.reduce((a, b) => a ^ b, 0);\nconsole.log(\"Unique element:\", unique);"
+        }
+      }
+    ]
+  },
+  "project-ideas": {
+    "id": "project-ideas",
+    "title": "Project Ideas",
+    "subtitle": "Build portfolio-ready tools from beginner utilities to full-stack platforms.",
+    "tag": "Projects",
+    "badgeClasses": "bg-warning-container text-on-warning-container",
+    "chapters": [
+      {
+        "id": "proj-overview",
+        "title": "How to Choose a Project",
+        "paragraphs": [
+          "The best portfolio projects solve a concrete problem end-to-end rather than cloning yet another static landing page.",
+          "Pick a clear scope, ship a working version in a weekend, and add persistence, search, and clean error handling next."
+        ],
+        "diagram": {
+          "key": "project-tiers",
+          "caption": "Structure every project with clean separation between UI, logic, and storage."
+        }
+      },
+      {
+        "id": "proj-beginner",
+        "title": "Beginner Ideas",
+        "paragraphs": [
+          "Focus on crisp UX and reliable client-side state before introducing servers."
+        ],
+        "highlights": [
+          {
+            "label": "Markdown Study Notes",
+            "text": "Live preview, tagging, instant search, and localStorage sync."
+          },
+          {
+            "label": "Algorithm Step Visualizer",
+            "text": "Animate binary search, bubble sort, and stack operations frame by frame."
+          },
+          {
+            "label": "JSON Formatter & Diff Tool",
+            "text": "Validate, pretty-print, and highlight syntax mismatches cleanly."
+          }
+        ]
+      },
+      {
+        "id": "proj-advanced",
+        "title": "Full-Stack & Systems Ideas",
+        "paragraphs": [
+          "Stretch into databases, authentication, caching, and API design once fundamentals feel effortless."
+        ],
+        "highlights": [
+          {
+            "label": "URL Shortener with Analytics",
+            "text": "Hash generation, rate limiting, and click metrics."
+          },
+          {
+            "label": "Issue Tracker / Kanban Board",
+            "text": "Drag-and-drop columns, filters, and optimistic updates."
+          }
+        ]
+      }
+    ]
+  },
+  "git-commands": {
+    "id": "git-commands",
+    "title": "Git Commands",
+    "subtitle": "Clean, practical reference for daily Git workflows, branching, recovery, and collaboration.",
+    "tag": "Dev Tools",
+    "badgeClasses": "bg-error-container text-on-error-container",
+    "chapters": [
+      {
+        "id": "git-setup",
+        "title": "Setup & Configuration",
+        "paragraphs": [],
+        "diagram": {
+          "key": "git-workflow",
+          "caption": "Every Git edit moves cleanly across Working Directory, Staging Area, Local Repo, and Remote."
+        },
+        "sections": [
+          {
+            "heading": "1. Setup & Configuration",
+            "commands": [
+              {
+                "cmd": "git config --global user.name \"Your Name\"",
+                "description": "Sets the author name attached to every commit you create.",
+                "useWhen": "Configuring Git for the first time on a new machine."
+              },
+              {
+                "cmd": "git config --global user.email \"you@example.com\"",
+                "description": "Sets the email address linked with your commit history and hosting account.",
+                "useWhen": "Initial setup so commits attribute cleanly to your profile."
+              },
+              {
+                "cmd": "git config --list",
+                "description": "Displays all active Git configuration settings and their values.",
+                "useWhen": "Verifying your username, email, default branch, or aliases."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-init",
+        "title": "Repository Initialization",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "2. Repository Initialization",
+            "commands": [
+              {
+                "cmd": "git init",
+                "description": "Creates a new empty Git repository in the current folder.",
+                "useWhen": "Starting version control for a brand-new local project."
+              },
+              {
+                "cmd": "git clone <url>",
+                "description": "Downloads a remote repository including its full commit history.",
+                "useWhen": "Joining an existing project or pulling a repo onto a fresh machine."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-workflow",
+        "title": "Basic Workflow",
+        "paragraphs": [],
+        "diagram": {
+          "key": "git-workflow",
+          "caption": "Daily add → commit → push cycle."
+        },
+        "sections": [
+          {
+            "heading": "3. Basic Workflow",
+            "commands": [
+              {
+                "cmd": "git status",
+                "description": "Shows untracked, modified, and staged files.",
+                "useWhen": "Checking what changed before staging or committing."
+              },
+              {
+                "cmd": "git add -p",
+                "description": "Interactively stages individual change hunks.",
+                "useWhen": "Keeping each commit focused on one logical task."
+              },
+              {
+                "cmd": "git commit -m \"Describe change\"",
+                "description": "Records a permanent snapshot of staged changes.",
+                "useWhen": "Saving a working milestone to history."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-branch",
+        "title": "Branching",
+        "paragraphs": [],
+        "diagram": {
+          "key": "git-graph",
+          "caption": "Lightweight feature branches diverge cleanly and merge back into main."
+        },
+        "sections": [
+          {
+            "heading": "4. Branching",
+            "commands": [
+              {
+                "cmd": "git switch -c feat/login",
+                "description": "Creates and switches immediately to a new branch.",
+                "useWhen": "Starting any new feature or bug fix without disturbing `main`."
+              },
+              {
+                "cmd": "git merge feat/login",
+                "description": "Integrates commits from `feat/login` into the current branch.",
+                "useWhen": "Combining completed work back into `main`."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-remote",
+        "title": "Remote Repositories",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "5. Remote Repositories",
+            "commands": [
+              {
+                "cmd": "git push -u origin feat/login",
+                "description": "Uploads a branch and sets its upstream tracking link.",
+                "useWhen": "Publishing a brand-new local branch for review."
+              },
+              {
+                "cmd": "git pull --rebase",
+                "description": "Fetches remote commits and replays local commits cleanly on top.",
+                "useWhen": "Syncing with teammates without noisy merge commits."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-undo",
+        "title": "Undoing Changes",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "6. Undoing Changes",
+            "commands": [
+              {
+                "cmd": "git reset --soft HEAD~1",
+                "description": "Uncommits the last commit while keeping edits staged.",
+                "useWhen": "Editing your commit message or adding a forgotten file."
+              },
+              {
+                "cmd": "git revert <commit>",
+                "description": "Creates a new safe inverse commit.",
+                "useWhen": "Undoing mistakes already pushed to a shared branch."
+              },
+              {
+                "cmd": "git reflog",
+                "description": "Lists every recent HEAD movement.",
+                "useWhen": "Recovering commits lost after an accidental reset."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-stash",
+        "title": "Stashing",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "7. Stashing",
+            "commands": [
+              {
+                "cmd": "git stash push -m \"wip nav\"",
+                "description": "Saves uncommitted work onto a temporary stack.",
+                "useWhen": "Switching branches urgently to check a bug."
+              },
+              {
+                "cmd": "git stash pop",
+                "description": "Reapplies the latest stash and removes it from the stack.",
+                "useWhen": "Resuming paused work right where you left off."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-diff",
+        "title": "Viewing Differences",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "8. Viewing Differences",
+            "commands": [
+              {
+                "cmd": "git diff",
+                "description": "Shows unstaged line-by-line edits.",
+                "useWhen": "Reviewing your changes before staging."
+              },
+              {
+                "cmd": "git diff --staged",
+                "description": "Shows exactly what will enter the next commit.",
+                "useWhen": "Doing a final sanity check before committing."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-tags",
+        "title": "Tags",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "9. Tags",
+            "commands": [
+              {
+                "cmd": "git tag -a v1.0.0 -m \"Initial release\"",
+                "description": "Marks a permanent release milestone commit.",
+                "useWhen": "Cutting versioned software releases."
+              },
+              {
+                "cmd": "git push origin --tags",
+                "description": "Publishes local tags to the remote repository.",
+                "useWhen": "Sharing release markers with CI/CD pipelines."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-collab",
+        "title": "Collaboration",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "10. Collaboration",
+            "commands": [
+              {
+                "cmd": "git fetch --prune",
+                "description": "Updates remote-tracking refs and cleans deleted branches.",
+                "useWhen": "Keeping your local branch view tidy after PR merges."
+              },
+              {
+                "cmd": "git log --oneline --graph --all",
+                "description": "Renders a compact ASCII commit graph.",
+                "useWhen": "Inspecting branch divergence and merge topology quickly."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-cleanup",
+        "title": "Cleanup",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "11. Cleanup",
+            "commands": [
+              {
+                "cmd": "git branch -d feat/login",
+                "description": "Safely deletes a fully merged branch.",
+                "useWhen": "Removing stale local branches after merging."
+              },
+              {
+                "cmd": "git clean -nd",
+                "description": "Previews untracked files that would be removed.",
+                "useWhen": "Dry-running cleanup before deleting stray files."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-shortcuts",
+        "title": "Useful Shortcuts",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "12. Useful Shortcuts",
+            "commands": [
+              {
+                "cmd": "git config --global alias.st status",
+                "description": "Creates a short alias so `git st` runs `git status`.",
+                "useWhen": "Speeding up repetitive terminal commands."
+              },
+              {
+                "cmd": "git commit --amend --no-edit",
+                "description": "Adds staged files directly into the previous commit.",
+                "useWhen": "Fixing a typo seconds after committing locally."
+              }
+            ]
+          }
+        ],
+        "keepReading": true
+      },
+      {
+        "id": "git-conclusion",
+        "title": "Conclusion",
+        "paragraphs": [
+          "Mastering just **12–15 core Git commands** handles 95% of real software engineering workflows. Check `git status` frequently, keep branches small, and remember that `git reflog` almost always gives you a safety net."
+        ],
+        "diagram": {
+          "key": "git-graph",
+          "caption": "Clean, small branches make code reviews and rollbacks effortless."
+        }
+      }
+    ]
+  },
+  "low-level-design": {
+    "id": "low-level-design",
+    "title": "Low Level Design",
+    "subtitle": "Clean architecture, SOLID principles, and practical design patterns.",
+    "tag": "Architecture",
+    "badgeClasses": "bg-error-container text-on-error-container",
+    "chapters": [
+      {
+        "id": "lld-intro",
+        "title": "Composition & Strategy Pattern",
+        "paragraphs": [
+          "Instead of scattering `if/else` chains across monolithic classes, extract interchangeable policies behind small focused interfaces."
+        ],
+        "diagram": {
+          "key": "lld-strategy",
+          "caption": "Keep pricing, eviction, and notification policies decoupled behind clean interfaces."
+        },
+        "code": {
+          "filename": "strategy.js",
+          "language": "javascript",
+          "snippet": "const feePolicies = {\n  hourly: (h) => h * 4,\n  flat: () => 20,\n};\nconsole.log(\"Hourly (3h):\", feePolicies.hourly(3));\nconsole.log(\"Flat rate:\", feePolicies.flat(3));"
+        }
+      },
+      {
+        "id": "lld-solid",
+        "title": "SOLID Principles in Practice",
+        "paragraphs": [
+          "Apply SOLID principles to keep business logic testable without spinning up real databases or external services."
+        ],
+        "sections": [
+          {
+            "heading": "SOLID Quick Matrix",
+            "table": {
+              "headers": [
+                "Principle",
+                "Core Idea",
+                "Practical Benefit"
+              ],
+              "rows": [
+                [
+                  "**S** — Single Responsibility",
+                  "One clear reason to change",
+                  "Smaller, easier-to-test modules"
+                ],
+                [
+                  "**O** — Open / Closed",
+                  "Extend via strategies, don’t edit core",
+                  "Safe feature additions"
+                ],
+                [
+                  "**L** — Liskov Substitution",
+                  "Subtypes honor parent contracts",
+                  "No surprise runtime overrides"
+                ],
+                [
+                  "**I** — Interface Segregation",
+                  "Keep interfaces small & focused",
+                  "No unused dummy methods"
+                ],
+                [
+                  "**D** — Dependency Inversion",
+                  "Depend on abstractions",
+                  "Swap DB/APIs cleanly in tests"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tailwind-css-guide": {
+    "id": "tailwind-css-guide",
+    "title": "Tailwind Commands",
+    "subtitle": "Utility-first CSS framework guide covering layout, spacing, color, flexbox, grid, and dark mode.",
+    "tag": "Frontend",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "chapters": [
+      {
+        "id": "tw-intro",
+        "title": "Intro & Setup",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "1. Introduction to Tailwind CSS",
+            "paragraphs": [
+              "**Tailwind CSS is a utility-first CSS framework** that helps developers design modern user interfaces directly within their markup. Instead of writing custom CSS for every component, Tailwind provides small, reusable utility classes that control layout, spacing, colors, typography, and more.",
+              "Unlike frameworks such as Bootstrap that offer **ready-made components**, Tailwind focuses on flexibility. By combining utility classes, you can build completely custom layouts that match your design requirements without overriding existing styles."
+            ]
+          },
+          {
+            "heading": "2. Can I Use Tailwind Only with React?",
+            "divider": true,
+            "paragraphs": [
+              "No. Tailwind CSS is **framework-agnostic**. You can use Tailwind with:"
+            ],
+            "bullets": [
+              "Plain HTML projects",
+              "React & Next.js applications",
+              "Vue, Svelte, and Angular frameworks",
+              "Backend templates like Django, Laravel, and Rails"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tw-colors",
+        "title": "Colors in Tailwind",
+        "paragraphs": [
+          "Tailwind ships harmonious numeric palettes from `50` (lightest) to `950` (darkest) across text, background, and border utilities."
+        ],
+        "sections": [
+          {
+            "heading": "Common Color Utilities",
+            "bullets": [
+              "`bg-blue-600`, `text-slate-100`, `border-cyan-400` apply semantic surface, ink, and edge colors.",
+              "Add opacity modifiers seamlessly with slash notation: `bg-black/60` or `border-white/10`."
+            ],
+            "code": {
+              "filename": "colors.html",
+              "tabLabel": "HTML / Tailwind",
+              "language": "html",
+              "snippet": "<button class=\"bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md\">\n  Save Changes\n</button>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tw-spacing",
+        "title": "Margins & Paddings",
+        "paragraphs": [
+          "Control outer breathing room (`m-*`) and inner padding (`p-*`) consistently using the 4px spacing scale."
+        ],
+        "diagram": {
+          "key": "tw-box-model",
+          "caption": "Tailwind spacing maps directly onto the CSS box model (margin, border, padding, content)."
+        },
+        "highlights": [
+          {
+            "label": "Directional Shorthand",
+            "text": "`px-4` (left/right), `py-2` (top/bottom), `mt-6` (top margin), `gap-4` (between siblings)."
+          }
+        ]
+      },
+      {
+        "id": "tw-typography",
+        "title": "Typography",
+        "paragraphs": [
+          "Compose clear visual hierarchy using size, weight, tracking, and line-height utilities."
+        ],
+        "highlights": [
+          {
+            "label": "Size & Weight",
+            "text": "`text-sm`, `text-lg`, `text-3xl`, `font-semibold`, `font-bold`."
+          },
+          {
+            "label": "Readability",
+            "text": "`leading-relaxed` and `tracking-tight` keep prose comfortable and headings crisp."
+          }
+        ]
+      },
+      {
+        "id": "tw-borders",
+        "title": "Borders",
+        "paragraphs": [
+          "Define crisp surfaces with border width, style, color, and radius utilities."
+        ],
+        "highlights": [
+          {
+            "label": "Common Combos",
+            "text": "`border border-slate-700 rounded-lg` or `border-b border-slate-800` for section dividers."
+          }
+        ]
+      },
+      {
+        "id": "tw-sizing",
+        "title": "Width & Height",
+        "paragraphs": [
+          "Size containers with fractional (`w-1/2`), full (`w-full`), viewport (`min-h-screen`), and fixed values (`w-64`)."
+        ],
+        "highlights": [
+          {
+            "label": "Safe Max Widths",
+            "text": "Avoid redefining `--spacing-md`/`--spacing-2xl` in v4 `@theme` if using `max-w-md` or `max-w-2xl`."
+          }
+        ]
+      },
+      {
+        "id": "tw-display",
+        "title": "Display & Overflow",
+        "paragraphs": [
+          "Control layout flow (`block`, `inline-flex`, `hidden`, `grid`) and handle scrolling or clipping (`overflow-x-auto`, `truncate`)."
+        ]
+      },
+      {
+        "id": "tw-flex",
+        "title": "Flex",
+        "paragraphs": [
+          "Align 1-dimensional rows and columns effortlessly with `flex`, `items-center`, `justify-between`, and `gap-4`."
+        ],
+        "diagram": {
+          "key": "tw-flex-grid",
+          "caption": "Flexbox aligns items along a single axis; Grid orchestrates two-dimensional tracks."
+        },
+        "code": {
+          "filename": "navbar.html",
+          "tabLabel": "HTML / Tailwind",
+          "language": "html",
+          "snippet": "<header class=\"flex items-center justify-between gap-4 px-6 py-4\">\n  <span class=\"font-bold\">CodeNest</span>\n  <nav class=\"flex items-center gap-6\">...</nav>\n</header>"
+        }
+      },
+      {
+        "id": "tw-grid",
+        "title": "Grid",
+        "paragraphs": [
+          "Build responsive card grids in one line with breakpoint prefixes (`sm:`, `md:`, `lg:`)."
+        ],
+        "diagram": {
+          "key": "tw-flex-grid",
+          "caption": "Responsive CSS Grid tracks adapt automatically from mobile to desktop."
+        },
+        "code": {
+          "filename": "cards.html",
+          "tabLabel": "HTML / Tailwind",
+          "language": "html",
+          "snippet": "<div class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6\">\n  <!-- Cards flow cleanly across breakpoints -->\n</div>"
+        }
+      },
+      {
+        "id": "tw-effects",
+        "title": "Interactivity & Effects",
+        "paragraphs": [
+          "Add responsive tactile feedback with `hover:`, `focus-visible:`, `active:`, `transition-colors`, and `duration-200`."
+        ]
+      },
+      {
+        "id": "tw-dark",
+        "title": "Forms & Dark Mode",
+        "paragraphs": [
+          "Prefix dark palette classes with `dark:` or bind semantic `@theme` tokens to swap themes cleanly without duplicating markup."
+        ]
+      }
+    ]
+  },
+  "cpp-deep-dive": {
+    "id": "cpp-deep-dive",
+    "title": "C++ Course",
+    "subtitle": "From Hello World and pointers to OOP, STL mastery, templates, and smart pointers.",
+    "tag": "C++",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "chapters": [
+      {
+        "id": "cpp-intro",
+        "title": "Intro & Setup",
+        "paragraphs": [],
+        "sections": [
+          {
+            "heading": "What is C++?",
+            "paragraphs": [
+              "C++ is a cross-platform language that can be used to create high-performance applications. It was developed by **Bjarne Stroustrup**, as an extension to the C language."
+            ],
+            "subHeading": "Why use C++?",
+            "bullets": [
+              "It is one of the world’s most popular programming languages.",
+              "It gives programmers a high level of control over system resources and memory.",
+              "It is portable and works on multiple platforms (Windows, Mac, Linux)."
+            ]
+          },
+          {
+            "heading": "Hello World",
+            "divider": true,
+            "paragraphs": [
+              "Let’s look at the basic syntax of a C++ program."
+            ],
+            "code": {
+              "filename": "main.cpp",
+              "tabLabel": "C++",
+              "language": "cpp",
+              "snippet": "#include <iostream> // Header file library for Input/Output objects\nusing namespace std;\n\nint main() {\n  cout << \"Hello World!\" << endl;\n  return 0;\n}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cpp-output",
+        "title": "Output & Comments",
+        "paragraphs": [
+          "Print formatted output with `cout` and document intent clearly with single-line `//` or multi-line `/* */` comments."
+        ],
+        "highlights": [
+          {
+            "label": "`\\n` vs `endl`",
+            "text": "Prefer `\\n` in competitive programming because `endl` flushes the buffer every time."
+          }
+        ]
+      },
+      {
+        "id": "cpp-vars",
+        "title": "Variables",
+        "paragraphs": [
+          "Variables store typed values directly in memory with zero runtime type overhead."
+        ],
+        "highlights": [
+          {
+            "label": "Naming",
+            "text": "Use clear `snake_case` or `camelCase` identifiers; mark invariants `const` or `constexpr`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-input",
+        "title": "User Input",
+        "paragraphs": [
+          "Read whitespace-delimited values with `cin >>` or entire lines with `std::getline`."
+        ],
+        "highlights": [
+          {
+            "label": "Pro Tip",
+            "text": "Add `ios::sync_with_stdio(false); cin.tie(nullptr);` for fast contest I/O."
+          }
+        ]
+      },
+      {
+        "id": "cpp-types",
+        "title": "Data Types",
+        "paragraphs": [
+          "Choose primitive widths accurately to avoid integer overflow or precision loss."
+        ],
+        "highlights": [
+          {
+            "label": "Integers",
+            "text": "`int` (32-bit, ~2×10⁹) and `long long` (64-bit, ~9×10¹⁸)."
+          },
+          {
+            "label": "Decimals",
+            "text": "Prefer `double` over `float` for higher floating-point precision."
+          }
+        ]
+      },
+      {
+        "id": "cpp-ops",
+        "title": "Operators",
+        "paragraphs": [
+          "Arithmetic, assignment, comparison, and bitwise operators compile directly to CPU instructions."
+        ],
+        "highlights": [
+          {
+            "label": "Integer Division",
+            "text": "`7 / 2` evaluates to `3`; cast one operand to `double` for `3.5`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-logic",
+        "title": "Logical Operators",
+        "paragraphs": [
+          "Combine boolean conditions using short-circuiting `&&`, `||`, and `!`."
+        ],
+        "highlights": [
+          {
+            "label": "Short-Circuiting",
+            "text": "Safe guard pattern: `if (idx < n && arr[idx] == target)`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-strings",
+        "title": "Strings",
+        "paragraphs": [
+          "`std::string` manages mutable, bounds-safe text buffers automatically."
+        ],
+        "highlights": [
+          {
+            "label": "Key Methods",
+            "text": "`.size()`, `.substr()`, `.find()`, and `+` concatenation."
+          }
+        ]
+      },
+      {
+        "id": "cpp-bool",
+        "title": "Booleans",
+        "paragraphs": [
+          "`bool` holds `true` or `false` (1 byte), keeping branch logic crystal clear."
+        ],
+        "highlights": [
+          {
+            "label": "Zero Rule",
+            "text": "Any non-zero integer converts to `true`; `0` converts to `false`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-if",
+        "title": "If Else",
+        "paragraphs": [
+          "Branch execution cleanly across `if`, `else if`, and `else` blocks."
+        ],
+        "highlights": [
+          {
+            "label": "Ternary",
+            "text": "Concise expressions: `auto ans = (x % 2 == 0) ? \"Even\" : \"Odd\";`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-switch",
+        "title": "Switch",
+        "paragraphs": [
+          "Dispatch across integral or enum values with jump-table efficiency."
+        ],
+        "highlights": [
+          {
+            "label": "Fallthrough",
+            "text": "Always terminate cases with `break;` unless fallthrough is intentional."
+          }
+        ]
+      },
+      {
+        "id": "cpp-while",
+        "title": "While Loop",
+        "paragraphs": [
+          "Repeats a block as long as its condition evaluates true — ideal when iteration count is unknown."
+        ],
+        "highlights": [
+          {
+            "label": "Watch Out",
+            "text": "Ensure loop variables progress toward termination to prevent infinite loops."
+          }
+        ]
+      },
+      {
+        "id": "cpp-dowhile",
+        "title": "Do-While Loop",
+        "paragraphs": [
+          "Executes the body once *before* checking the loop condition."
+        ],
+        "highlights": [
+          {
+            "label": "Common Use",
+            "text": "Interactive menus and retry prompts requiring at least one execution."
+          }
+        ]
+      },
+      {
+        "id": "cpp-for",
+        "title": "For Loop",
+        "paragraphs": [
+          "Compact counted iteration and modern range-based loops (`for (const auto& x : vec)`)."
+        ],
+        "highlights": [
+          {
+            "label": "Prefer Range-For",
+            "text": "Eliminates off-by-one indexing bugs cleanly."
+          }
+        ]
+      },
+      {
+        "id": "cpp-math",
+        "title": "Math, Break & Continue",
+        "paragraphs": [
+          "Leverage `<cmath>` utilities alongside fine-grained loop flow control."
+        ],
+        "highlights": [
+          {
+            "label": "`break` vs `continue`",
+            "text": "`break` exits the loop immediately; `continue` skips to the next iteration."
+          }
+        ]
+      },
+      {
+        "id": "cpp-arrays",
+        "title": "Arrays",
+        "paragraphs": [
+          "Fixed-size contiguous buffers with instant O(1) indexing and excellent cache locality."
+        ],
+        "highlights": [
+          {
+            "label": "Modern Option",
+            "text": "Prefer `std::array<T, N>` or `std::vector<T>` over raw C-style arrays."
+          }
+        ]
+      },
+      {
+        "id": "cpp-2d",
+        "title": "Multi-Dimensional Arrays",
+        "paragraphs": [
+          "Store grids, matrices, and DP tables in row-major memory order."
+        ],
+        "highlights": [
+          {
+            "label": "Cache Hint",
+            "text": "Iterate outer row `i`, inner column `j` for sequential CPU cache hits."
+          }
+        ]
+      },
+      {
+        "id": "cpp-structs",
+        "title": "Structs & Enums",
+        "paragraphs": [
+          "Group related fields into `struct` records and restrict states with scoped `enum class`."
+        ],
+        "highlights": [
+          {
+            "label": "Type Safety",
+            "text": "`enum class` prevents accidental implicit integer conversions."
+          }
+        ]
+      },
+      {
+        "id": "cpp-ptrs",
+        "title": "Pointers & References",
+        "paragraphs": [
+          "Pointers store memory addresses explicitly (`T*`); references create non-null aliases (`T&`)."
+        ],
+        "diagram": {
+          "key": "cpp-memory",
+          "caption": "Stack handles referencing dynamic objects allocated on the Heap."
+        },
+        "highlights": [
+          {
+            "label": "Rule of Thumb",
+            "text": "Use references by default; reserve raw pointers for optional non-owning handles."
+          }
+        ]
+      },
+      {
+        "id": "cpp-dynmem",
+        "title": "Dynamic Memory Allocation",
+        "paragraphs": [
+          "Allocate heap objects whose lifetime extends beyond the current function frame."
+        ],
+        "diagram": {
+          "key": "cpp-memory",
+          "caption": "Automatic stack cleanup versus heap ownership with RAII."
+        },
+        "highlights": [
+          {
+            "label": "Avoid Leaks",
+            "text": "Prefer `std::make_unique<T>()` over manual `new` / `delete`."
+          }
+        ]
+      },
+      {
+        "id": "cpp-funcs",
+        "title": "Functions",
+        "paragraphs": [
+          "Decompose programs into small, reusable functions with explicit signatures."
+        ],
+        "highlights": [
+          {
+            "label": "Default Args",
+            "text": "Optional trailing parameters reduce repetitive overloads."
+          }
+        ]
+      },
+      {
+        "id": "cpp-callby",
+        "title": "Call by Value & Reference",
+        "paragraphs": [
+          "Pass cheap primitives by value and large objects (vectors/strings) by `const T&`."
+        ],
+        "highlights": [
+          {
+            "label": "Zero Copy",
+            "text": "`const vector<int>& nums` avoids copying millions of elements on every call."
+          }
+        ]
+      },
+      {
+        "id": "cpp-overload",
+        "title": "Function Overloading & Scope",
+        "paragraphs": [
+          "Define multiple functions sharing a name as long as parameter types differ."
+        ],
+        "highlights": [
+          {
+            "label": "Block Scope",
+            "text": "Variables live strictly inside their enclosing `{ }` braces."
+          }
+        ]
+      },
+      {
+        "id": "cpp-recursion",
+        "title": "Recursion",
+        "paragraphs": [
+          "Solve self-similar problems (trees, backtracking, divide-and-conquer) cleanly."
+        ],
+        "highlights": [
+          {
+            "label": "Base Case",
+            "text": "Always handle the smallest terminating input first to avoid stack overflow."
+          }
+        ]
+      },
+      {
+        "id": "cpp-oop",
+        "title": "Intro to OOP",
+        "paragraphs": [
+          "Object-Oriented Programming organizes software around classes that bundle data attributes with the operations that maintain their invariants."
+        ],
+        "diagram": {
+          "key": "cpp-oop",
+          "caption": "The four pillars of Object-Oriented C++ design."
+        },
+        "code": {
+          "filename": "account.cpp",
+          "tabLabel": "C++",
+          "language": "cpp",
+          "snippet": "class BankAccount {\nprivate:\n  double balance = 0.0;\npublic:\n  void deposit(double amount) { balance += amount; }\n  double getBalance() const { return balance; }\n};"
+        }
+      },
+      {
+        "id": "cpp-methods",
+        "title": "Class Methods",
+        "paragraphs": [
+          "Declare member functions inside a class and mark non-mutating readers `const`."
+        ],
+        "highlights": [
+          {
+            "label": "Benefits",
+            "text": "Calling `const` methods guarantees the object state stays unchanged."
+          }
+        ]
+      },
+      {
+        "id": "cpp-ctor",
+        "title": "Constructors & Destructors",
+        "paragraphs": [
+          "Constructors initialize invariants; destructors release owned resources automatically."
+        ],
+        "diagram": {
+          "key": "cpp-raii",
+          "caption": "Deterministic RAII lifecycle tied to lexical scope."
+        },
+        "highlights": [
+          {
+            "label": "RAII Core",
+            "text": "Guarantees deterministic cleanup even when exceptions unwind the stack."
+          }
+        ]
+      },
+      {
+        "id": "cpp-encap",
+        "title": "Encapsulation",
+        "paragraphs": [
+          "Hide internal fields behind `private:` access so callers only touch validated methods."
+        ],
+        "highlights": [
+          {
+            "label": "Safety",
+            "text": "Prevents invalid states such as negative balances or null buffers."
+          }
+        ]
+      },
+      {
+        "id": "cpp-inherit",
+        "title": "Inheritance",
+        "paragraphs": [
+          "Derive specialized classes from base classes to share common interfaces."
+        ],
+        "highlights": [
+          {
+            "label": "Caution",
+            "text": "Favor composition over deep inheritance trees when classes only share helper logic."
+          }
+        ]
+      },
+      {
+        "id": "cpp-poly",
+        "title": "Polymorphism",
+        "paragraphs": [
+          "Invoke derived overrides dynamically through base pointers using `virtual` and `override`."
+        ],
+        "highlights": [
+          {
+            "label": "Virtual Destructor",
+            "text": "Always declare `virtual ~Base() = default;` on polymorphic base classes."
+          }
+        ]
+      },
+      {
+        "id": "cpp-abstract",
+        "title": "Abstraction",
+        "paragraphs": [
+          "Pure virtual functions (`= 0`) define pure contracts decoupled from concrete implementations."
+        ],
+        "highlights": [
+          {
+            "label": "Clean Modules",
+            "text": "Callers depend on interfaces, making testing and swapping implementations effortless."
+          }
+        ]
+      },
+      {
+        "id": "cpp-oops-lib",
+        "title": "OOPS Library",
+        "paragraphs": [
+          "Combine smart pointers, interfaces, and standard containers to design clean C++ libraries."
+        ],
+        "highlights": [
+          {
+            "label": "Best Practice",
+            "text": "Keep headers minimal and separate interface from heavy template-free code."
+          }
+        ]
+      },
+      {
+        "id": "cpp-files",
+        "title": "File Handling",
+        "paragraphs": [
+          "Read and write files safely using `<fstream>` (`ifstream` and `ofstream`)."
+        ],
+        "highlights": [
+          {
+            "label": "RAII Streams",
+            "text": "File handles close automatically when stream objects leave scope."
+          }
+        ]
+      },
+      {
+        "id": "cpp-exc",
+        "title": "Error Handling (Exceptions)",
+        "paragraphs": [
+          "Signal unrecoverable runtime errors cleanly with `try`, `throw`, and `catch (const std::exception& e)`."
+        ],
+        "highlights": [
+          {
+            "label": "Catch by Const Ref",
+            "text": "Prevents object slicing and unnecessary exception copies."
+          }
+        ]
+      },
+      {
+        "id": "cpp-vec",
+        "title": "Vectors & Lists",
+        "paragraphs": [
+          "`std::vector` is the default dynamic array; `std::list` is a doubly linked list."
+        ],
+        "highlights": [
+          {
+            "label": "Cache Rule",
+            "text": "`std::vector` almost always outperforms `std::list` in real workloads."
+          }
+        ]
+      },
+      {
+        "id": "cpp-sq",
+        "title": "Stacks & Queues",
+        "paragraphs": [
+          "Container adapters providing strict LIFO (`std::stack`) and FIFO (`std::queue`) interfaces."
+        ],
+        "highlights": [
+          {
+            "label": "Priority Queue",
+            "text": "`std::priority_queue` gives O(log n) max-heap (or min-heap) extraction."
+          }
+        ]
+      },
+      {
+        "id": "cpp-setmap",
+        "title": "Deque, Sets & Maps",
+        "paragraphs": [
+          "Choose ordered trees (`map/set`, O(log n)) or hash tables (`unordered_map/set`, O(1) avg)."
+        ],
+        "highlights": [
+          {
+            "label": "Deque",
+            "text": "Supports fast O(1) insertion and removal at both front and back."
+          }
+        ]
+      },
+      {
+        "id": "cpp-stl-ex",
+        "title": "STL Exercise Questions",
+        "paragraphs": [
+          "Practice picking the right STL container for classic interview problems."
+        ],
+        "highlights": [
+          {
+            "label": "Frequency Count",
+            "text": "`unordered_map<int, int>` counts elements in O(n)."
+          },
+          {
+            "label": "Next Greater",
+            "text": "Monotonic `stack<int>` solves span problems in linear time."
+          }
+        ]
+      },
+      {
+        "id": "cpp-iter",
+        "title": "Iterators",
+        "paragraphs": [
+          "Uniform pointer-like abstraction connecting STL containers directly to generic algorithms."
+        ],
+        "highlights": [
+          {
+            "label": "Common Range",
+            "text": "`[vec.begin(), vec.end())` is a half-open range covering every element."
+          }
+        ]
+      },
+      {
+        "id": "cpp-algo",
+        "title": "STL Algorithms",
+        "paragraphs": [
+          "`<algorithm>` provides battle-tested `sort`, `binary_search`, `lower_bound`, and `accumulate`."
+        ],
+        "highlights": [
+          {
+            "label": "No Reinvention",
+            "text": "Standard algorithms are fast, concise, and bug-free."
+          }
+        ]
+      },
+      {
+        "id": "cpp-tpl",
+        "title": "Templates (Generics)",
+        "paragraphs": [
+          "Write type-agnostic functions and containers once with zero runtime overhead."
+        ],
+        "highlights": [
+          {
+            "label": "Example",
+            "text": "`template <typename T> T maxOf(T a, T b) { return a > b ? a : b; }`"
+          }
+        ]
+      },
+      {
+        "id": "cpp-smart",
+        "title": "Smart Pointers",
+        "paragraphs": [
+          "`std::unique_ptr` and `std::shared_ptr` eliminate manual `delete` and memory leaks."
+        ],
+        "diagram": {
+          "key": "cpp-raii",
+          "caption": "Smart pointers bind heap memory directly to lexical scope exit."
+        },
+        "code": {
+          "filename": "smart_ptr.cpp",
+          "tabLabel": "C++",
+          "language": "cpp",
+          "snippet": "#include <memory>\n#include <iostream>\n\nint main() {\n  auto ptr = std::make_unique<int>(42);\n  std::cout << *ptr << '\\n'; // Auto-freed on scope exit\n}"
+        },
+        "highlights": [
+          {
+            "label": "Ownership",
+            "text": "Use `unique_ptr` for sole ownership and `shared_ptr` only when shared lifetimes are required."
+          }
+        ]
+      },
+      {
+        "id": "cpp-lambda",
+        "title": "Lambda Expressions",
+        "paragraphs": [
+          "Inline anonymous functions ideal for custom `std::sort` comparators and callbacks."
+        ],
+        "highlights": [
+          {
+            "label": "Syntax",
+            "text": "`[](int a, int b) { return a > b; }` sorts descending effortlessly."
+          }
+        ]
+      },
+      {
+        "id": "cpp-ns",
+        "title": "Namespaces",
+        "paragraphs": [
+          "Prevent symbol collisions across large libraries by grouping identifiers under namespaces."
+        ],
+        "highlights": [
+          {
+            "label": "Header Rule",
+            "text": "Never write `using namespace std;` inside shared `.h` / `.hpp` header files."
+          }
+        ]
+      },
+      {
+        "id": "cpp-preproc",
+        "title": "Preprocessor Directives",
+        "paragraphs": [
+          "Compile-time directives such as `#include`, `#pragma once`, and conditional `#ifdef` guards."
+        ],
+        "highlights": [
+          {
+            "label": "Modern Note",
+            "text": "Prefer `constexpr` constants and `inline` functions over C-style `#define` macros."
+          }
+        ]
+      }
+    ]
+  },
+  "computer-networks": {
+    "id": "computer-networks",
+    "title": "Computer Networks",
+    "subtitle": "From physical links and OSI layering to TCP/IP, routing, DNS, and HTTP.",
+    "tag": "Systems",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "chapters": [
+      {
+        "id": "cn-intro",
+        "title": "Introduction to Networks",
+        "paragraphs": [
+          "A **computer network** is an interconnected collection of devices (often referred to as **nodes**) that communicate with one another over shared communication links to exchange data and resources.",
+          "A **node** can be a computer, printer, server, workstation, mobile phone, or router capable of sending and receiving data generated by other nodes across the network."
+        ],
+        "diagram": {
+          "key": "cn-overview",
+          "caption": "Interconnected nodes exchanging data locally (LAN) or remotely across routers and the Internet."
+        },
+        "sections": [
+          {
+            "heading": "Key Network Criteria",
+            "divider": true,
+            "bullets": [
+              "**Performance:** Measured via transit time, response time, throughput, and latency.",
+              "**Reliability:** Measured by frequency of failure, recovery time, and robustness.",
+              "**Security:** Protecting data from unauthorized access, interception, and tampering."
+            ]
+          },
+          {
+            "heading": "Local vs Remote Communication",
+            "table": {
+              "headers": [
+                "Type",
+                "Distance",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "**Local Communication**",
+                  "Short distance (room, office, campus)",
+                  "Laptop printing to an office Wi-Fi printer"
+                ],
+                [
+                  "**Remote Communication**",
+                  "Long distance across ISPs & WAN links",
+                  "Browser fetching a webpage from a cloud server"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "cn-topology",
+        "title": "Network Topology",
+        "paragraphs": [
+          "Network topology defines the physical or logical layout describing how nodes and links connect inside a network."
+        ],
+        "diagram": {
+          "key": "cn-topology",
+          "caption": "Core physical topologies: Bus, Star, Ring, and fully connected Mesh."
+        },
+        "highlights": [
+          {
+            "label": "Star",
+            "text": "Central switch simplifies fault isolation; single point of failure at the hub."
+          },
+          {
+            "label": "Mesh",
+            "text": "Redundant paths maximize reliability and fault tolerance at higher cabling cost."
+          }
+        ]
+      },
+      {
+        "id": "cn-types",
+        "title": "Types of Networks",
+        "paragraphs": [
+          "Networks are classified by geographic span, ownership, and bandwidth characteristics."
+        ],
+        "sections": [
+          {
+            "heading": "Types of Networks Overview",
+            "table": {
+              "title": "Comparison of Network Types",
+              "headers": [
+                "Type",
+                "Coverage",
+                "Typical Speed"
+              ],
+              "rows": [
+                [
+                  "PAN",
+                  "~10 meters (Bluetooth)",
+                  "1–24 Mbps"
+                ],
+                [
+                  "LAN",
+                  "Up to ~1 km (Office)",
+                  "100 Mbps – 10 Gbps"
+                ],
+                [
+                  "MAN",
+                  "City-wide",
+                  "1 Gbps – 100 Gbps"
+                ],
+                [
+                  "WAN",
+                  "Global (Internet)",
+                  "Variable across fiber/submarine links"
+                ]
+              ]
+            }
+          }
+        ],
+        "highlights": [
+          {
+            "label": "LAN",
+            "text": "Local Area Network covering a home, lab, or office building with low latency."
+          },
+          {
+            "label": "MAN & WAN",
+            "text": "Metropolitan and Wide Area Networks spanning cities, countries, and continents."
+          }
+        ]
+      },
+      {
+        "id": "cn-media",
+        "title": "Transmission Media",
+        "paragraphs": [
+          "Transmission media carry electromagnetic signals across guided (wired) or unguided (wireless) paths."
+        ],
+        "highlights": [
+          {
+            "label": "Guided Media",
+            "text": "Twisted-pair copper (Cat6), coaxial cable, and high-bandwidth optical fiber."
+          },
+          {
+            "label": "Unguided Media",
+            "text": "Radio waves (Wi-Fi/5G), microwaves, and infrared signals through free space."
+          }
+        ]
+      },
+      {
+        "id": "cn-switching",
+        "title": "Switching",
+        "paragraphs": [
+          "Switching determines how data moves across intermediate network nodes from source to destination."
+        ],
+        "highlights": [
+          {
+            "label": "Why Switch?",
+            "text": "Dedicated point-to-point wiring between every pair of hosts scales quadratically (O(n²))."
+          },
+          {
+            "label": "Main Strategies",
+            "text": "Circuit switching, packet switching, and message switching."
+          }
+        ]
+      },
+      {
+        "id": "cn-circuit",
+        "title": "Circuit Switching",
+        "paragraphs": [
+          "Reserves a dedicated physical communication path for the entire duration of a session."
+        ],
+        "highlights": [
+          {
+            "label": "3 Phases",
+            "text": "Connection setup, continuous data transfer, and teardown."
+          },
+          {
+            "label": "Tradeoff",
+            "text": "Zero queuing delay once established, but wastes bandwidth during silent pauses."
+          }
+        ]
+      },
+      {
+        "id": "cn-packet",
+        "title": "Packet Switching",
+        "paragraphs": [
+          "Splits messages into small independent packets routed dynamically across shared links."
+        ],
+        "highlights": [
+          {
+            "label": "Datagram Approach",
+            "text": "Packets may take different paths and arrive out of order (used by IP)."
+          },
+          {
+            "label": "Efficiency",
+            "text": "Multiplexes traffic from many users onto the same high-capacity links."
+          }
+        ]
+      },
+      {
+        "id": "cn-message",
+        "title": "Message Switching",
+        "paragraphs": [
+          "Uses store-and-forward delivery for complete messages before forwarding to the next hop."
+        ],
+        "highlights": [
+          {
+            "label": "Behavior",
+            "text": "No dedicated path required, though large messages increase buffer delay."
+          }
+        ]
+      },
+      {
+        "id": "cn-layering",
+        "title": "Protocol Layering",
+        "paragraphs": [
+          "Divides complex communication into focused, independent layers where each layer serves the one above it."
+        ],
+        "highlights": [
+          {
+            "label": "Modularity",
+            "text": "Swap Wi-Fi for Ethernet without changing HTTP or your application code."
+          },
+          {
+            "label": "Encapsulation",
+            "text": "Each layer wraps payloads with its own header (Segment → Packet → Frame → Bits)."
+          }
+        ]
+      },
+      {
+        "id": "cn-osi",
+        "title": "OSI Reference Model",
+        "paragraphs": [
+          "The **Open Systems Interconnection (OSI)** model standardizes network communication into seven distinct logical layers from Physical cables up to Application protocols."
+        ],
+        "diagram": {
+          "key": "cn-osi",
+          "caption": "The 7-layer OSI model mapped directly to real TCP/IP protocols and Protocol Data Units (PDUs)."
+        },
+        "highlights": [
+          {
+            "label": "Remember the Order",
+            "text": "From Layer 7 down: Application, Presentation, Session, Transport, Network, Data Link, Physical."
+          },
+          {
+            "label": "Debugging Tip",
+            "text": "Walk bottom-up: link light → IP/ping → port open → HTTP status."
+          }
+        ]
+      },
+      {
+        "id": "cn-tcpip",
+        "title": "TCP/IP Protocol Suite",
+        "paragraphs": [
+          "The practical 4- or 5-layer architecture powering the modern Internet."
+        ],
+        "diagram": {
+          "key": "cn-osi",
+          "caption": "Real-world TCP/IP protocol mapping across layers."
+        },
+        "highlights": [
+          {
+            "label": "Core Layers",
+            "text": "Application, Transport, Network (Internet), Data Link, and Physical."
+          },
+          {
+            "label": "Hourglass Design",
+            "text": "Almost all applications converge on IP at the Network layer."
+          }
+        ]
+      },
+      {
+        "id": "cn-perf",
+        "title": "Network Performance",
+        "paragraphs": [
+          "Performance quantifies how fast and smoothly bytes move end-to-end."
+        ],
+        "highlights": [
+          {
+            "label": "Bandwidth vs Throughput",
+            "text": "Bandwidth is theoretical link capacity; throughput is actual measured delivery rate."
+          },
+          {
+            "label": "Latency (RTT)",
+            "text": "Sum of propagation, transmission, queuing, and processing delays."
+          }
+        ]
+      },
+      {
+        "id": "cn-solved",
+        "title": "Solved Problems",
+        "paragraphs": [
+          "Apply delay formulas directly to common exam and interview calculations."
+        ],
+        "highlights": [
+          {
+            "label": "Transmission Delay",
+            "text": "L / B — packet size in bits divided by link bandwidth in bps."
+          },
+          {
+            "label": "Propagation Delay",
+            "text": "d / s — link distance divided by signal speed (~2 × 10⁸ m/s in fiber)."
+          }
+        ]
+      },
+      {
+        "id": "cn-dll",
+        "title": "Data Link Layer",
+        "paragraphs": [
+          "Ensures reliable node-to-node frame delivery across a single physical link."
+        ],
+        "highlights": [
+          {
+            "label": "Core Duties",
+            "text": "Framing, physical MAC addressing, flow control, and error detection."
+          }
+        ]
+      },
+      {
+        "id": "cn-arp",
+        "title": "Link-Layer Addressing & ARP",
+        "paragraphs": [
+          "Maps known IPv4 addresses to physical 48-bit MAC addresses on the local subnet."
+        ],
+        "highlights": [
+          {
+            "label": "ARP Request",
+            "text": "Broadcast to FF:FF:FF:FF:FF:FF asking \"Who has IP x.x.x.x?\"."
+          },
+          {
+            "label": "ARP Cache",
+            "text": "Hosts cache replies temporarily to avoid repeating broadcasts."
+          }
+        ]
+      },
+      {
+        "id": "cn-framing",
+        "title": "Framing",
+        "paragraphs": [
+          "Wraps network-layer packets into frames with clear start and end delimiters."
+        ],
+        "highlights": [
+          {
+            "label": "Byte Stuffing",
+            "text": "Escapes special flag bytes appearing inside payload data."
+          },
+          {
+            "label": "Bit Stuffing",
+            "text": "Inserts a 0 after five consecutive 1s to avoid accidental HDLC flags."
+          }
+        ]
+      },
+      {
+        "id": "cn-flow",
+        "title": "Flow Control",
+        "paragraphs": [
+          "Prevents a fast sender from overwhelming a slower receiver buffer."
+        ],
+        "highlights": [
+          {
+            "label": "Stop-and-Wait",
+            "text": "Send 1 frame and wait for ACK; simple but underutilizes high-latency links."
+          },
+          {
+            "label": "Sliding Window",
+            "text": "Allows multiple unacknowledged frames in flight (Go-Back-N, Selective Repeat)."
+          }
+        ]
+      },
+      {
+        "id": "cn-error",
+        "title": "Error Detection",
+        "paragraphs": [
+          "Detects corrupted bits introduced by electrical noise during transmission."
+        ],
+        "highlights": [
+          {
+            "label": "Parity Bit",
+            "text": "Catches single-bit flips with minimal 1-bit overhead."
+          },
+          {
+            "label": "CRC",
+            "text": "Cyclic Redundancy Check detects burst errors reliably across Ethernet and Wi-Fi frames."
+          }
+        ]
+      },
+      {
+        "id": "cn-dll-proto",
+        "title": "DLL Protocols",
+        "paragraphs": [
+          "Standardizes how links handle framing, flow control, and acknowledgment."
+        ],
+        "highlights": [
+          {
+            "label": "Examples",
+            "text": "HDLC, Point-to-Point Protocol (PPP), Ethernet, and IEEE 802.11 Wi-Fi."
+          }
+        ]
+      },
+      {
+        "id": "cn-hdlc",
+        "title": "HDLC Protocol",
+        "paragraphs": [
+          "Bit-oriented synchronous data link protocol supporting point-to-point and multipoint links."
+        ],
+        "highlights": [
+          {
+            "label": "Frame Types",
+            "text": "Information (I-frames), Supervisory (S-frames), and Unnumbered (U-frames)."
+          }
+        ]
+      },
+      {
+        "id": "cn-ppp",
+        "title": "Point-to-Point Protocol",
+        "paragraphs": [
+          "Byte-oriented WAN link protocol offering authentication (PAP/CHAP) and multi-protocol framing."
+        ],
+        "highlights": [
+          {
+            "label": "Use Case",
+            "text": "Historically used for DSL/dial-up links and direct router-to-router connections."
+          }
+        ]
+      },
+      {
+        "id": "cn-mac",
+        "title": "MAC Protocols",
+        "paragraphs": [
+          "Medium Access Control coordinates shared channel access to minimize collisions."
+        ],
+        "highlights": [
+          {
+            "label": "Contention",
+            "text": "ALOHA, CSMA/CD (wired Ethernet), and CSMA/CA (wireless Wi-Fi)."
+          }
+        ]
+      },
+      {
+        "id": "cn-eth",
+        "title": "Ethernet (IEEE 802.3)",
+        "paragraphs": [
+          "The dominant wired LAN standard connecting switches, desktops, and data center racks."
+        ],
+        "highlights": [
+          {
+            "label": "Speeds",
+            "text": "Scaled seamlessly from 10 Mbps to 100 Gbps+ over twisted pair and fiber."
+          }
+        ]
+      },
+      {
+        "id": "cn-wifi",
+        "title": "Wireless LAN (IEEE 802.11)",
+        "paragraphs": [
+          "Enables mobility using radio spectrum and CSMA/CA collision avoidance."
+        ],
+        "highlights": [
+          {
+            "label": "Hidden Node Problem",
+            "text": "Solved using optional RTS/CTS control handshakes before sending frames."
+          }
+        ]
+      },
+      {
+        "id": "cn-bt",
+        "title": "Bluetooth (IEEE 802.15.1)",
+        "paragraphs": [
+          "Short-range low-power wireless standard forming personal piconets."
+        ],
+        "highlights": [
+          {
+            "label": "Frequency Hopping",
+            "text": "Rapidly switches channels in 2.4 GHz band to resist interference."
+          }
+        ]
+      },
+      {
+        "id": "cn-devices",
+        "title": "Connecting Devices",
+        "paragraphs": [
+          "Hardware operates at distinct OSI layers to scale and segment networks."
+        ],
+        "highlights": [
+          {
+            "label": "Hub vs Switch vs Router",
+            "text": "Hub (L1 repeat), Switch (L2 MAC forwarding), Router (L3 IP routing)."
+          }
+        ]
+      },
+      {
+        "id": "cn-nl-services",
+        "title": "Network Layer Services",
+        "paragraphs": [
+          "Delivers packets end-to-end across multiple hops and heterogeneous subnets."
+        ],
+        "highlights": [
+          {
+            "label": "Core Jobs",
+            "text": "Logical IP addressing, routing, forwarding, and fragmentation."
+          }
+        ]
+      },
+      {
+        "id": "cn-ipv4",
+        "title": "IPv4 Addressing",
+        "paragraphs": [
+          "Uses 32-bit addresses written in dotted-decimal notation with CIDR subnet prefixes."
+        ],
+        "highlights": [
+          {
+            "label": "Private Ranges",
+            "text": "`10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16` are non-routable on the public Internet."
+          },
+          {
+            "label": "Subnetting",
+            "text": "Borrows host bits to partition large networks into smaller isolated subnets."
+          }
+        ]
+      },
+      {
+        "id": "cn-dhcp",
+        "title": "DHCP",
+        "paragraphs": [
+          "Dynamically assigns IP addresses, subnet masks, default gateways, and DNS servers."
+        ],
+        "highlights": [
+          {
+            "label": "DORA Flow",
+            "text": "Discover → Offer → Request → Acknowledge."
+          }
+        ]
+      },
+      {
+        "id": "cn-nat",
+        "title": "NAT",
+        "paragraphs": [
+          "Network Address Translation lets multiple private LAN hosts share a single public IPv4 address."
+        ],
+        "highlights": [
+          {
+            "label": "PAT (Port Overload)",
+            "text": "Tracks active connections via unique external source port numbers."
+          }
+        ]
+      },
+      {
+        "id": "cn-forwarding",
+        "title": "Forwarding IP Packets",
+        "paragraphs": [
+          "Routers inspect the destination IP and choose the longest matching prefix in the forwarding table."
+        ],
+        "highlights": [
+          {
+            "label": "Default Route",
+            "text": "`0.0.0.0/0` catches traffic with no more specific match."
+          }
+        ]
+      },
+      {
+        "id": "cn-unicast",
+        "title": "Unicast Routing",
+        "paragraphs": [
+          "Computes shortest or lowest-cost paths between a single sender and single receiver."
+        ],
+        "highlights": [
+          {
+            "label": "Algorithms",
+            "text": "Distance Vector (Bellman-Ford / RIP) and Link State (Dijkstra / OSPF)."
+          }
+        ]
+      },
+      {
+        "id": "cn-multicast",
+        "title": "Multicasting",
+        "paragraphs": [
+          "Delivers one packet stream efficiently to a subscribed group of hosts."
+        ],
+        "highlights": [
+          {
+            "label": "Applications",
+            "text": "Live IPTV, market data feeds, and routing control updates."
+          }
+        ]
+      },
+      {
+        "id": "cn-ipv6",
+        "title": "IPv6",
+        "paragraphs": [
+          "Replaces exhausted 32-bit IPv4 space with 128-bit hexadecimal addresses."
+        ],
+        "highlights": [
+          {
+            "label": "Benefits",
+            "text": "Virtually unlimited addresses, simplified header, and built-in stateless autoconfiguration."
+          }
+        ]
+      },
+      {
+        "id": "cn-tl-services",
+        "title": "Transport Layer Services",
+        "paragraphs": [
+          "Provides logical process-to-process communication across hosts."
+        ],
+        "highlights": [
+          {
+            "label": "Multiplexing",
+            "text": "Port numbers route arriving packets to the exact running application socket."
+          }
+        ]
+      },
+      {
+        "id": "cn-ports",
+        "title": "Port Numbers",
+        "paragraphs": [
+          "16-bit integers (0–65535) identifying specific services on a host."
+        ],
+        "sections": [
+          {
+            "heading": "Port Numbers Overview",
+            "table": {
+              "title": "Common Well-Known Ports",
+              "headers": [
+                "Port",
+                "Protocol",
+                "Purpose"
+              ],
+              "rows": [
+                [
+                  "22",
+                  "SSH",
+                  "Encrypted remote terminal"
+                ],
+                [
+                  "53",
+                  "DNS",
+                  "Domain name resolution"
+                ],
+                [
+                  "80 / 443",
+                  "HTTP / HTTPS",
+                  "Web traffic"
+                ],
+                [
+                  "3306 / 5432",
+                  "MySQL / Postgres",
+                  "Database servers"
+                ]
+              ]
+            }
+          }
+        ],
+        "highlights": [
+          {
+            "label": "Well-Known Ports",
+            "text": "HTTP `80`, HTTPS `443`, SSH `22`, DNS `53`, SMTP `25`, PostgreSQL `5432`."
+          }
+        ]
+      },
+      {
+        "id": "cn-udp",
+        "title": "UDP",
+        "paragraphs": [
+          "Connectionless, lightweight transport offering minimal header overhead and low latency."
+        ],
+        "highlights": [
+          {
+            "label": "Best For",
+            "text": "DNS lookups, live video calls, VoIP, and real-time multiplayer games."
+          }
+        ]
+      },
+      {
+        "id": "cn-tcp",
+        "title": "TCP",
+        "paragraphs": [
+          "**Transmission Control Protocol (TCP)** provides reliable, ordered, byte-stream delivery using sequence numbers, acknowledgments, flow control, and congestion control."
+        ],
+        "diagram": {
+          "key": "tcp-handshake",
+          "caption": "TCP three-way handshake (SYN → SYN-ACK → ACK) establishes synchronized sequence numbers."
+        },
+        "highlights": [
+          {
+            "label": "Reliability",
+            "text": "Lost segments are detected via timeouts or duplicate ACKs and retransmitted."
+          },
+          {
+            "label": "Congestion Control",
+            "text": "Slow start and AIMD keep traffic fair across shared links."
+          }
+        ]
+      },
+      {
+        "id": "cn-sctp",
+        "title": "SCTP",
+        "paragraphs": [
+          "Stream Control Transmission Protocol combines message boundaries with multi-homing reliability."
+        ],
+        "highlights": [
+          {
+            "label": "Key Advantage",
+            "text": "Avoids head-of-line blocking across independent logical streams."
+          }
+        ]
+      },
+      {
+        "id": "cn-app-paradigms",
+        "title": "Application Layer Paradigms",
+        "paragraphs": [
+          "Defines how distributed processes coordinate requests and state."
+        ],
+        "highlights": [
+          {
+            "label": "Client-Server",
+            "text": "Always-on server answers requests from clients (HTTP, DNS, databases)."
+          },
+          {
+            "label": "Peer-to-Peer",
+            "text": "Equal peers share files or compute directly (BitTorrent, WebRTC)."
+          }
+        ]
+      },
+      {
+        "id": "cn-www",
+        "title": "WWW",
+        "paragraphs": [
+          "The World Wide Web links hypertext documents and web apps globally through URLs, HTML, and HTTP."
+        ],
+        "highlights": [
+          {
+            "label": "URI Anatomy",
+            "text": "Scheme (`https://`), host, optional port, path, query string, and fragment."
+          }
+        ]
+      },
+      {
+        "id": "cn-http",
+        "title": "HTTP",
+        "paragraphs": [
+          "Stateless request-response protocol powering browsers and REST APIs."
+        ],
+        "highlights": [
+          {
+            "label": "Methods & Status",
+            "text": "GET, POST, PUT, DELETE returning `200 OK`, `301`, `404`, or `500`."
+          },
+          {
+            "label": "HTTP/2 & HTTP/3",
+            "text": "Multiplexed streams and QUIC (UDP) cut head-of-line blocking and handshake delay."
+          }
+        ]
+      },
+      {
+        "id": "cn-ftp",
+        "title": "FTP",
+        "paragraphs": [
+          "Transfers files using separate control (`21`) and data (`20`) TCP connections."
+        ],
+        "highlights": [
+          {
+            "label": "Modern Alternative",
+            "text": "Prefer **SFTP** or **HTTPS** because classic FTP sends credentials in plaintext."
+          }
+        ]
+      },
+      {
+        "id": "cn-email",
+        "title": "Email Protocols",
+        "paragraphs": [
+          "Splits sending (SMTP) from retrieving mail (IMAP/POP3) for reliable asynchronous messaging."
+        ],
+        "highlights": [
+          {
+            "label": "End-to-End",
+            "text": "Sender MUA → SMTP relay → recipient mail server → IMAP client."
+          }
+        ]
+      },
+      {
+        "id": "cn-smtp",
+        "title": "SMTP",
+        "paragraphs": [
+          "Simple Mail Transfer Protocol pushes outbound email between servers."
+        ],
+        "highlights": [
+          {
+            "label": "Security",
+            "text": "Modern deployments enforce STARTTLS encryption plus SPF/DKIM/DMARC verification."
+          }
+        ]
+      },
+      {
+        "id": "cn-mime",
+        "title": "MIME",
+        "paragraphs": [
+          "Extends email beyond plain ASCII to support attachments, images, audio, and UTF-8 HTML."
+        ],
+        "highlights": [
+          {
+            "label": "Headers",
+            "text": "`Content-Type` and `Content-Transfer-Encoding` describe embedded payloads."
+          }
+        ]
+      },
+      {
+        "id": "cn-imap",
+        "title": "IMAP",
+        "paragraphs": [
+          "Keeps email synchronized on the server so folders and read flags match across all devices."
+        ],
+        "highlights": [
+          {
+            "label": "Compare to POP3",
+            "text": "IMAP leaves mail centrally stored instead of downloading and deleting."
+          }
+        ]
+      },
+      {
+        "id": "cn-pop3",
+        "title": "POP3",
+        "paragraphs": [
+          "Lightweight protocol designed to download messages to a single local inbox."
+        ],
+        "highlights": [
+          {
+            "label": "Simplicity",
+            "text": "Minimal server storage, less suitable for multi-device workflows."
+          }
+        ]
+      },
+      {
+        "id": "cn-telnet",
+        "title": "TELNET",
+        "paragraphs": [
+          "Legacy unencrypted remote login protocol transmitting keystrokes in plaintext."
+        ],
+        "highlights": [
+          {
+            "label": "Replaced By",
+            "text": "Always use **SSH** in production environments."
+          }
+        ]
+      },
+      {
+        "id": "cn-ssh",
+        "title": "SSH",
+        "paragraphs": [
+          "Secure Shell provides encrypted remote command execution, file transfer (SCP/SFTP), and tunneling."
+        ],
+        "highlights": [
+          {
+            "label": "Key Auth",
+            "text": "Public/private key pairs eliminate password brute-force risk."
+          }
+        ]
+      },
+      {
+        "id": "cn-dns",
+        "title": "DNS",
+        "paragraphs": [
+          "**Domain Name System (DNS)** acts as the Internet’s distributed phonebook, translating human-friendly domain names like `codenest.dev` into routable IP addresses."
+        ],
+        "diagram": {
+          "key": "dns-flow",
+          "caption": "Hierarchical DNS resolution from local browser cache through Resolver, Root, TLD, and Authoritative servers."
+        },
+        "highlights": [
+          {
+            "label": "Record Types",
+            "text": "`A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `MX` (mail server), and `TXT` (verification)."
+          },
+          {
+            "label": "TTL Caching",
+            "text": "Responses stay cached for their Time-To-Live seconds to slash repeat lookups."
+          }
+        ]
+      },
+      {
+        "id": "cn-snmp",
+        "title": "SNMP",
+        "paragraphs": [
+          "Simple Network Management Protocol monitors routers, switches, and servers for health metrics."
+        ],
+        "highlights": [
+          {
+            "label": "Traps & Agents",
+            "text": "Agents expose MIB counters while traps alert administrators to urgent faults."
+          }
+        ]
+      }
+    ]
+  },
+  "dbms-guide": {
+    "id": "dbms-guide",
+    "title": "DBMS",
+    "subtitle": "Relational modeling, SQL, ER diagrams, normalization, ACID transactions, and indexing.",
+    "tag": "Databases",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "chapters": [
+      {
+        "id": "dbms-intro",
+        "title": "Introduction to DBMS",
+        "paragraphs": [
+          "A **Database Management System (DBMS)** is software that lets applications define, create, query, update, and securely administer structured data at scale."
+        ],
+        "sections": [
+          {
+            "heading": "What is Data?",
+            "paragraphs": [
+              "Data consists of **raw facts and figures** without inherent structure. Consider these standalone values:"
+            ],
+            "rawBlock": "5\n27-11-2018\nNagercoil\nSherill"
+          },
+          {
+            "heading": "What is Information?",
+            "paragraphs": [
+              "Data is the **raw material** used to produce meaningful information. On its own, data has little value; it becomes useful only when it is **organized, processed, and given context**."
+            ]
+          },
+          {
+            "heading": "What is a Database?",
+            "divider": true,
+            "paragraphs": [
+              "A **database** is a collection of **inter-related data** organized in a way that makes it easy to store, retrieve, insert, update, and delete information."
+            ],
+            "table": {
+              "title": "Example — Employee Database",
+              "headers": [
+                "Employee No",
+                "Name",
+                "Salary"
+              ],
+              "rows": [
+                [
+                  "101",
+                  "Arun",
+                  "₹35,000"
+                ],
+                [
+                  "102",
+                  "Priya",
+                  "₹42,000"
+                ],
+                [
+                  "103",
+                  "Karthik",
+                  "₹38,000"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "dbms-views",
+        "title": "Views and Schema",
+        "paragraphs": [
+          "Databases separate logical structure (schema) from physical disk layout via three abstraction levels."
+        ],
+        "highlights": [
+          {
+            "label": "Physical Level",
+            "text": "How bytes, pages, and B+ Tree indexes are stored on SSD/disk."
+          },
+          {
+            "label": "Logical Level",
+            "text": "Tables, columns, types, and foreign-key constraints."
+          },
+          {
+            "label": "View Level",
+            "text": "Role-specific subsets exposing only the columns a user should see."
+          }
+        ]
+      },
+      {
+        "id": "dbms-arch",
+        "title": "Database System Architecture",
+        "paragraphs": [
+          "Modern RDBMS engines divide work cleanly between query compilation and durable storage management."
+        ],
+        "diagram": {
+          "key": "dbms-arch",
+          "caption": "High-level DBMS architecture from user queries down to persistent disk files."
+        },
+        "highlights": [
+          {
+            "label": "Query Processor",
+            "text": "Parses SQL, rewrites relational expressions, and chooses the lowest-cost execution plan."
+          },
+          {
+            "label": "Storage Manager",
+            "text": "Coordinates buffer pool caching, WAL logging, locking, and page I/O."
+          }
+        ]
+      },
+      {
+        "id": "dbms-rel",
+        "title": "The Relational Model",
+        "paragraphs": [
+          "Organizes data into mathematical relations (tables) consisting of rows (tuples) and typed columns (attributes)."
+        ],
+        "highlights": [
+          {
+            "label": "Primary Key",
+            "text": "Uniquely identifies each row (cannot be NULL)."
+          },
+          {
+            "label": "Foreign Key",
+            "text": "Guarantees referential integrity across linked tables."
+          }
+        ]
+      },
+      {
+        "id": "dbms-algebra",
+        "title": "Relational Algebra",
+        "paragraphs": [
+          "Formal procedural query language underpinning SQL optimization."
+        ],
+        "highlights": [
+          {
+            "label": "Core Operators",
+            "text": "Selection (σ), Projection (π), Union (∪), Set Difference (−), and Join (⋈)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-sql",
+        "title": "SQL Fundamentals",
+        "paragraphs": [
+          "Structured Query Language declares *what* data you want while the optimizer picks *how* to fetch it."
+        ],
+        "code": {
+          "filename": "employees.sql",
+          "tabLabel": "SQL",
+          "language": "sql",
+          "snippet": "SELECT emp_id, name, salary\nFROM employees\nWHERE salary >= 38000\nORDER BY salary DESC;"
+        },
+        "highlights": [
+          {
+            "label": "Categories",
+            "text": "DDL (`CREATE/ALTER`), DML (`SELECT/INSERT/UPDATE`), DCL (`GRANT`), TCL (`COMMIT`)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-er",
+        "title": "Entity-Relationship Model",
+        "paragraphs": [
+          "Visual blueprint translating real-world business requirements into entities, attributes, and relationships."
+        ],
+        "diagram": {
+          "key": "dbms-er",
+          "caption": "ER diagram linking EMPLOYEE and DEPARTMENT entities via a WORKS_IN relationship (N:1)."
+        },
+        "highlights": [
+          {
+            "label": "Cardinality",
+            "text": "Specify 1:1, 1:N, or M:N constraints before generating SQL tables."
+          }
+        ]
+      },
+      {
+        "id": "dbms-fd",
+        "title": "Functional Dependencies",
+        "paragraphs": [
+          "A dependency `X → Y` means knowing attribute `X` uniquely determines `Y` in every valid row."
+        ],
+        "highlights": [
+          {
+            "label": "Closure",
+            "text": "Compute attribute closures (`X+`) to discover candidate keys systematically."
+          }
+        ]
+      },
+      {
+        "id": "dbms-norm",
+        "title": "Normalization",
+        "paragraphs": [
+          "Decomposes tables to eliminate redundancy and prevent insertion, update, and deletion anomalies."
+        ],
+        "highlights": [
+          {
+            "label": "1NF → 2NF → 3NF",
+            "text": "Atomic cells → no partial dependencies → no transitive dependencies."
+          },
+          {
+            "label": "BCNF",
+            "text": "Strictest standard requiring every determinant to be a superkey."
+          }
+        ]
+      },
+      {
+        "id": "dbms-tx",
+        "title": "Transaction Concepts",
+        "paragraphs": [
+          "Groups multiple reads/writes into an atomic unit of work governed by **ACID** properties."
+        ],
+        "highlights": [
+          {
+            "label": "Atomicity & Consistency",
+            "text": "All-or-nothing execution moving the DB from one valid state to another."
+          },
+          {
+            "label": "Isolation & Durability",
+            "text": "Concurrent transactions appear serial; committed writes survive power loss."
+          }
+        ]
+      },
+      {
+        "id": "dbms-serial",
+        "title": "Serializability",
+        "paragraphs": [
+          "A concurrent schedule is serializable when its final state matches *some* serial order of transactions."
+        ],
+        "highlights": [
+          {
+            "label": "Conflict Serializability",
+            "text": "Check whether conflicting operations (R/W, W/R, W/W) can swap cleanly."
+          }
+        ]
+      },
+      {
+        "id": "dbms-test-serial",
+        "title": "Testing for Serializability",
+        "paragraphs": [
+          "Build a precedence graph where nodes are transactions and directed edges mark conflicts."
+        ],
+        "highlights": [
+          {
+            "label": "Cycle Rule",
+            "text": "If the precedence graph has **no cycle**, the schedule is conflict-serializable."
+          }
+        ]
+      },
+      {
+        "id": "dbms-concurrency",
+        "title": "Concurrency Control",
+        "paragraphs": [
+          "Coordinates simultaneous users without corrupting shared rows or sacrificing throughput."
+        ],
+        "highlights": [
+          {
+            "label": "Approaches",
+            "text": "Two-Phase Locking (2PL), MVCC snapshots, and timestamp ordering."
+          }
+        ]
+      },
+      {
+        "id": "dbms-locks",
+        "title": "Locking Protocols",
+        "paragraphs": [
+          "Shared (S) locks allow concurrent reads; Exclusive (X) locks serialize writes."
+        ],
+        "highlights": [
+          {
+            "label": "Strict 2PL",
+            "text": "Holds all exclusive locks until COMMIT/ABORT to prevent cascading rollbacks."
+          }
+        ]
+      },
+      {
+        "id": "dbms-deadlock",
+        "title": "Deadlocks",
+        "paragraphs": [
+          "Occurs when two or more transactions wait forever in a cycle for each other’s locks."
+        ],
+        "highlights": [
+          {
+            "label": "Handling",
+            "text": "Prevention (Wait-Die / Wound-Wait) or wait-for graph cycle detection + victim rollback."
+          }
+        ]
+      },
+      {
+        "id": "dbms-recovery",
+        "title": "Transaction Recovery",
+        "paragraphs": [
+          "Write-Ahead Logging (WAL) records every modification before dirty pages reach disk."
+        ],
+        "highlights": [
+          {
+            "label": "UNDO / REDO",
+            "text": "Rollback incomplete transactions (UNDO) and replay committed ones (REDO)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-savepoints",
+        "title": "Savepoints",
+        "paragraphs": [
+          "Named checkpoints inside a transaction enabling partial rollback without losing earlier work."
+        ],
+        "highlights": [
+          {
+            "label": "Usage",
+            "text": "`SAVEPOINT sp1;` followed by `ROLLBACK TO sp1;` when an optional step fails."
+          }
+        ]
+      },
+      {
+        "id": "dbms-crash",
+        "title": "Crash Recovery",
+        "paragraphs": [
+          "Restores consistency automatically on restart using checkpoints and the ARIES algorithm."
+        ],
+        "highlights": [
+          {
+            "label": "3 Phases",
+            "text": "Analysis (find active tx), Redo (repeat history), Undo (revert uncommitted tx)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-raid",
+        "title": "RAID",
+        "paragraphs": [
+          "Combines multiple physical drives for redundancy, higher throughput, or both."
+        ],
+        "highlights": [
+          {
+            "label": "Common Levels",
+            "text": "RAID 0 (striping), RAID 1 (mirroring), RAID 5 (parity), RAID 10 (mirror + stripe)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-fileorg",
+        "title": "File Organization",
+        "paragraphs": [
+          "Determines how rows map onto fixed-size disk blocks (heap, sequential, or clustered)."
+        ],
+        "highlights": [
+          {
+            "label": "Tradeoff",
+            "text": "Heap files maximize insert speed; sequential files optimize ordered range scans."
+          }
+        ]
+      },
+      {
+        "id": "dbms-records",
+        "title": "Organization of Records",
+        "paragraphs": [
+          "Slotted-page headers track variable-length tuples cleanly without breaking external pointers."
+        ],
+        "highlights": [
+          {
+            "label": "Benefit",
+            "text": "Records can compact inside a page without updating index entries."
+          }
+        ]
+      },
+      {
+        "id": "dbms-indexing",
+        "title": "Indexing and Hashing",
+        "paragraphs": [
+          "Auxiliary lookup structures drastically reduce disk seeks compared to full table scans."
+        ],
+        "highlights": [
+          {
+            "label": "Primary vs Secondary",
+            "text": "Data ordered by primary key; secondary indexes point to rows from other columns."
+          }
+        ]
+      },
+      {
+        "id": "dbms-btree",
+        "title": "B+ Trees",
+        "paragraphs": [
+          "The workhorse index structure inside PostgreSQL, MySQL InnoDB, and SQLite."
+        ],
+        "diagram": {
+          "key": "dbms-btree",
+          "caption": "Balanced B+ Tree showing internal separator keys and linked sorted leaf pages."
+        },
+        "highlights": [
+          {
+            "label": "High Fanout",
+            "text": "Shallow 3–4 level trees index billions of rows with just a few page reads."
+          },
+          {
+            "label": "Linked Leaves",
+            "text": "Sequential leaf pointers make `BETWEEN` and `ORDER BY` blazing fast."
+          }
+        ]
+      },
+      {
+        "id": "dbms-hashing",
+        "title": "Hashing",
+        "paragraphs": [
+          "Maps search keys directly to storage buckets in O(1) average time for exact equality lookups."
+        ],
+        "highlights": [
+          {
+            "label": "Limitation",
+            "text": "Hash indexes cannot accelerate range queries (`>`, `<`, `BETWEEN`)."
+          }
+        ]
+      },
+      {
+        "id": "dbms-qp",
+        "title": "Query Processing",
+        "paragraphs": [
+          "Translates SQL text into an algebraic operator tree and cost-estimated physical plan."
+        ],
+        "highlights": [
+          {
+            "label": "EXPLAIN ANALYZE",
+            "text": "Always inspect query plans to spot slow sequential scans or missing indexes."
+          }
+        ]
+      },
+      {
+        "id": "dbms-qexec",
+        "title": "Query Execution Algorithms",
+        "paragraphs": [
+          "Selects the best physical join algorithm based on memory and table sizes."
+        ],
+        "highlights": [
+          {
+            "label": "Join Trio",
+            "text": "Nested Loop Join, Sort-Merge Join, and Hash Join."
+          }
+        ]
+      },
+      {
+        "id": "dbms-dist",
+        "title": "Distributed Databases",
+        "paragraphs": [
+          "Partitions and replicates data across multiple nodes for geographic scale and fault tolerance."
+        ],
+        "highlights": [
+          {
+            "label": "Sharding",
+            "text": "Splits rows horizontally by tenant, hash, or range across independent shards."
+          }
+        ]
+      },
+      {
+        "id": "dbms-dist-tx",
+        "title": "Distributed Transaction Processing",
+        "paragraphs": [
+          "Coordinates atomic commits across shards via Two-Phase Commit (2PC)."
+        ],
+        "highlights": [
+          {
+            "label": "Phases",
+            "text": "Prepare (all vote yes/no) followed by Commit or Abort globally."
+          }
+        ]
+      },
+      {
+        "id": "dbms-obj",
+        "title": "Object-Based Databases",
+        "paragraphs": [
+          "Extends relational tables with complex types, arrays, and inheritance support."
+        ],
+        "highlights": [
+          {
+            "label": "Example",
+            "text": "PostgreSQL JSONB columns combine relational integrity with flexible nested documents."
+          }
+        ]
+      },
+      {
+        "id": "dbms-persist",
+        "title": "Persistent Programming",
+        "paragraphs": [
+          "Bridges in-memory object graphs and durable storage via ORMs or embedded databases."
+        ],
+        "highlights": [
+          {
+            "label": "Watch Out",
+            "text": "Beware N+1 query loops when lazy-loading related objects."
+          }
+        ]
+      },
+      {
+        "id": "dbms-xml",
+        "title": "XML Databases",
+        "paragraphs": [
+          "Stores semi-structured hierarchical XML documents queried via XPath and XQuery."
+        ],
+        "highlights": [
+          {
+            "label": "Modern Shift",
+            "text": "Most web APIs now favor JSON/JSONB while financial/SOAP systems retain XML."
+          }
+        ]
+      },
+      {
+        "id": "dbms-ir",
+        "title": "Information Retrieval",
+        "paragraphs": [
+          "Ranks unstructured text documents by relevance using inverted indexes and TF-IDF/BM25 scoring."
+        ],
+        "highlights": [
+          {
+            "label": "Search Engines",
+            "text": "Tokenization, stemming, and stop-word removal power instant full-text search."
+          }
+        ]
+      }
+    ]
+  }
+}

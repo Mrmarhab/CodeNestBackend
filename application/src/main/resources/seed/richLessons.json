@@ -1,0 +1,3196 @@
+{
+  "frontend/01/what-is-programming": {
+    "id": "frontend-phase-01-l01-what-is-programming",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 1,
+    "slug": "what-is-programming",
+    "title": "What is programming?",
+    "difficulty": "Beginner",
+    "readTime": "10 min read",
+    "objectives": [
+      "Explain what a computer program is in plain English.",
+      "Understand why computers need exact, step-by-step instructions.",
+      "Write and trace your very first simple program in JavaScript."
+    ],
+    "prerequisites": [
+      "No prior experience needed — just curiosity!"
+    ],
+    "whatIsIt": [
+      "Programming is the art of writing **clear, step-by-step instructions** that tell a computer exactly what to do.",
+      "A computer is fast and obedient, but it cannot guess what you mean. Every action—opening a video, adding items to a shopping cart, or displaying a greeting—runs because a programmer wrote instructions for it."
+    ],
+    "whyWeNeedIt": [
+      "Everyday tasks like calculating bills, sorting thousands of emails, or rendering maps would take humans days. Programs execute millions of exact steps in a fraction of a second."
+    ],
+    "realWorldExample": [
+      "Think of a **cooking recipe**. To make tea, you follow ordered steps: boil water, add tea leaves, wait 3 minutes, pour into a cup. If a step is missing or out of order, the result is wrong. A program works the exact same way."
+    ],
+    "conceptExplanation": [
+      "Humans read English, Spanish, or Tamil. Computers only understand electricity signals represented as **0s and 1s (binary)**.",
+      "Programming languages like **JavaScript**, **Python**, and **Java** act as a friendly bridge. You write readable instructions, and a translator (called a **browser engine** or **interpreter**) converts them into instructions the machine can run."
+    ],
+    "diagram": {
+      "key": "python-interpreter",
+      "caption": "Human-readable code is translated step by step into actions the computer executes.",
+      "explanation": "You write simple instructions once; the computer translates and runs them reliably every time."
+    },
+    "syntax": {
+      "label": "Simple JavaScript instruction",
+      "language": "javascript",
+      "code": "console.log(\"Hello, future developer!\");"
+    },
+    "basicExample": {
+      "title": "Greeting a student",
+      "problem": "Tell the computer to remember a name and display a welcome message.",
+      "language": "javascript",
+      "filename": "welcome.js",
+      "code": "const studentName = \"Maya\";\nconsole.log(\"Welcome to CodeNest, \" + studentName + \"!\");",
+      "expectedOutput": "Welcome to CodeNest, Maya!",
+      "playgroundLanguage": "javascript",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Stores the text \"Maya\" under the friendly label studentName."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "Joins the greeting with studentName and prints the full sentence."
+        }
+      ],
+      "executionFlow": [
+        "JavaScript creates a label named studentName pointing to \"Maya\".",
+        "It builds the combined message \"Welcome to CodeNest, Maya!\".",
+        "console.log prints that final message on screen."
+      ],
+      "whatIfChanged": "If you replace \"Maya\" with \"Arun\", the output automatically updates to \"Welcome to CodeNest, Arun!\"."
+    },
+    "commonMistakes": [
+      {
+        "title": "Forgetting quotes around text",
+        "language": "javascript",
+        "wrongCode": "console.log(Hello);",
+        "correctCode": "console.log(\"Hello\");",
+        "explanation": "Without quotes, JavaScript thinks Hello is a variable name instead of literal text."
+      }
+    ],
+    "bestPractices": [
+      "Use meaningful names like `studentName` instead of single letters like `x`.",
+      "Break big problems into small, ordered steps before writing code.",
+      "Read error messages calmly—they usually point directly to the mistake."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l1-ex1",
+        "level": "Beginner",
+        "title": "Print your favorite hobby",
+        "prompt": "Write one line of JavaScript that prints your favorite hobby to the console.",
+        "expectedOutput": "My favorite hobby is reading",
+        "hint": "Use console.log(\"...\") with quotes around your sentence.",
+        "solutionLanguage": "javascript",
+        "solutionCode": "console.log(\"My favorite hobby is reading\");",
+        "solutionExplanation": "console.log displays any text wrapped inside quotes."
+      },
+      {
+        "id": "fe1-l1-ex2",
+        "level": "Beginner",
+        "title": "Store and print a city",
+        "prompt": "Store a city name inside a const variable called city, then print it.",
+        "expectedOutput": "Chennai",
+        "hint": "const city = \"Chennai\";",
+        "solutionLanguage": "javascript",
+        "solutionCode": "const city = \"Chennai\";\nconsole.log(city);",
+        "solutionExplanation": "Storing text once lets you reuse city anywhere later in the program."
+      },
+      {
+        "id": "fe1-l1-ex3",
+        "level": "Beginner",
+        "title": "Two-step greeting",
+        "prompt": "Print \"Step 1: Open VS Code\" followed by \"Step 2: Write code\".",
+        "expectedOutput": "Step 1: Open VS Code\nStep 2: Write code",
+        "hint": "Use two separate console.log statements.",
+        "solutionLanguage": "javascript",
+        "solutionCode": "console.log(\"Step 1: Open VS Code\");\nconsole.log(\"Step 2: Write code\");",
+        "solutionExplanation": "Programs execute lines strictly from top to bottom."
+      },
+      {
+        "id": "fe1-l1-ex4",
+        "level": "Intermediate",
+        "title": "Add two numbers",
+        "prompt": "Store 15 and 25 in two variables and print their sum (40).",
+        "expectedOutput": "40",
+        "hint": "Use the + operator between the two numbers.",
+        "solutionLanguage": "javascript",
+        "solutionCode": "const first = 15;\nconst second = 25;\nconsole.log(first + second);",
+        "solutionExplanation": "When both values are numbers, + performs arithmetic addition."
+      },
+      {
+        "id": "fe1-l1-ex5",
+        "level": "Intermediate",
+        "title": "Simple order summary",
+        "prompt": "Store item = \"Notebook\" and price = 120, then print \"Notebook costs 120\".",
+        "expectedOutput": "Notebook costs 120",
+        "hint": "Combine strings and variables with +.",
+        "solutionLanguage": "javascript",
+        "solutionCode": "const item = \"Notebook\";\nconst price = 120;\nconsole.log(item + \" costs \" + price);",
+        "solutionExplanation": "Concatenation builds readable messages from dynamic data."
+      },
+      {
+        "id": "fe1-l1-ex6",
+        "level": "Challenge",
+        "title": "Mini recipe output",
+        "prompt": "Print 3 numbered steps for your morning routine using variables for the beverage name.",
+        "expectedOutput": "1. Boil water\n2. Brew Coffee\n3. Serve warm",
+        "hint": "Declare const drink = \"Coffee\"; and reference it in step 2.",
+        "solutionLanguage": "javascript",
+        "solutionCode": "const drink = \"Coffee\";\nconsole.log(\"1. Boil water\");\nconsole.log(\"2. Brew \" + drink);\nconsole.log(\"3. Serve warm\");",
+        "solutionExplanation": "Changing drink updates the entire recipe cleanly without rewriting every line."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l1-q1",
+        "question": "What is a computer program?",
+        "options": [
+          "A physical screen attached to a laptop",
+          "A clear list of step-by-step instructions a computer executes",
+          "An internet cable",
+          "A website password"
+        ],
+        "correctIndex": 1,
+        "explanation": "A program gives a computer exact, ordered instructions to follow."
+      },
+      {
+        "id": "fe1-l1-q2",
+        "question": "Why do we wrap text inside quotation marks in JavaScript?",
+        "options": [
+          "To make the text bold",
+          "To tell JavaScript it is literal text rather than a variable name",
+          "To delete the text",
+          "To speed up Wi-Fi"
+        ],
+        "correctIndex": 1,
+        "explanation": "Quotes identify string values so the computer does not look up a variable name."
+      },
+      {
+        "id": "fe1-l1-q3",
+        "question": "In what order do basic JavaScript lines execute?",
+        "options": [
+          "Bottom to top",
+          "Random order",
+          "Top to bottom",
+          "Alphabetical order"
+        ],
+        "correctIndex": 2,
+        "explanation": "Instructions run sequentially from the first line down to the last."
+      },
+      {
+        "id": "fe1-l1-q4",
+        "question": "What language does computer hardware ultimately execute?",
+        "options": [
+          "English",
+          "Binary (0s and 1s)",
+          "HTML",
+          "PDF"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hardware circuits operate on binary electrical states represented as 0 and 1."
+      },
+      {
+        "id": "fe1-l1-q5",
+        "question": "Which statement prints \"Hi\" in JavaScript?",
+        "options": [
+          "print(\"Hi\")",
+          "console.log(\"Hi\");",
+          "echo Hi",
+          "show(\"Hi\")"
+        ],
+        "correctIndex": 1,
+        "explanation": "JavaScript prints console messages using console.log()."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "How would you explain programming to a complete non-technical beginner?",
+        "answer": "Programming is writing an exact recipe for a computer. Because computers do not guess, every rule and edge case has to be described step by step."
+      },
+      {
+        "question": "Why do programmers use high-level languages instead of writing binary directly?",
+        "answer": "Binary (0s and 1s) is tedious and error-prone for humans. High-level languages like JavaScript or Python stay readable and get translated automatically."
+      },
+      {
+        "question": "What happens if you miss a tiny syntax detail like a closing quote?",
+        "answer": "The translator raises a syntax error and stops running until you fix the invalid line—making mistakes safe and easy to catch early."
+      }
+    ],
+    "quickNotes": [
+      "Programming = ordered, unambiguous instructions.",
+      "Text values need quotes (`\"hello\"`).",
+      "Computers execute sequentially from top to bottom."
+    ],
+    "summary": "You learned what programming is, how computers translate readable code into binary actions, and how to print your first message in JavaScript."
+  },
+  "frontend/01/what-is-a-website": {
+    "id": "frontend-phase-01-l02-what-is-a-website",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 2,
+    "slug": "what-is-a-website",
+    "title": "What is a website?",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Distinguish between a webpage, a website, and a web application.",
+      "Identify the exact roles of HTML, CSS, and JavaScript."
+    ],
+    "prerequisites": [
+      "Lesson 01: What is programming?"
+    ],
+    "whatIsIt": [
+      "A **website** is a collection of related **webpages** living under one domain name (like `codenest.dev`) that anyone can open in a browser."
+    ],
+    "whyWeNeedIt": [
+      "Websites work on phones, tablets, and laptops without requiring users to install separate apps from an app store."
+    ],
+    "realWorldExample": [
+      "Think of a **house**: **HTML** is the bricks and rooms (structure), **CSS** is the paint, lighting, and furniture (appearance), and **JavaScript** is the electricity and switches (interactivity)."
+    ],
+    "conceptExplanation": [
+      "Static websites mostly display information (like a portfolio or blog). **Web applications** (like CodeNest, Gmail, or shopping carts) react to clicks, save your data, and update dynamically."
+    ],
+    "comparisonTable": {
+      "title": "The Three Pillars of Every Webpage",
+      "headers": [
+        "Technology",
+        "Role",
+        "House Analogy"
+      ],
+      "rows": [
+        [
+          "**HTML**",
+          "Structure & content (headings, images, buttons)",
+          "Bricks & walls"
+        ],
+        [
+          "**CSS**",
+          "Visual design (colors, spacing, fonts, layout)",
+          "Paint & decor"
+        ],
+        [
+          "**JavaScript**",
+          "Behavior & logic (clicks, forms, API calls)",
+          "Electricity & switches"
+        ]
+      ]
+    },
+    "diagram": {
+      "key": "website-anatomy",
+      "caption": "Every website combines HTML structure, CSS styling, and JavaScript interactivity.",
+      "explanation": "Separating these three roles keeps websites easier to design, debug, and upgrade."
+    },
+    "syntax": {
+      "label": "Minimal HTML webpage skeleton",
+      "language": "html",
+      "code": "<h1>Hello Web!</h1>\n<p>This is my first webpage.</p>"
+    },
+    "basicExample": {
+      "title": "Complete mini webpage",
+      "problem": "Combine HTML structure with a tiny CSS color and a JS click alert message.",
+      "language": "html",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html>\n  <body style=\"background:#0d1117;color:#f8fafc;\">\n    <h1>My First Website</h1>\n    <p>Built with HTML, CSS, and JavaScript.</p>\n  </body>\n</html>",
+      "expectedOutput": "Dark page displaying heading \"My First Website\" and intro paragraph.",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Tells the browser to use modern HTML5 rules."
+        },
+        {
+          "line": "Lines 2–6",
+          "explanation": "Wraps the visible page content inside <html> and <body>."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "<h1> marks the most important heading on the page."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Forgetting the closing tag",
+        "language": "html",
+        "wrongCode": "<h1>Welcome\n<p>Intro text</p>",
+        "correctCode": "<h1>Welcome</h1>\n<p>Intro text</p>",
+        "explanation": "Unclosed tags can accidentally apply heading styling to everything below them."
+      }
+    ],
+    "bestPractices": [
+      "Always keep one clear `<h1>` main heading per webpage.",
+      "Separate HTML, CSS, and JavaScript into dedicated files as pages grow."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l2-ex1",
+        "level": "Beginner",
+        "title": "Write a heading and paragraph",
+        "prompt": "Write HTML for a heading with your name and a one-line bio below it.",
+        "expectedOutput": "<h1>Your Name</h1>\n<p>I am learning web development.</p>",
+        "hint": "Use <h1>...</h1> and <p>...</p>.",
+        "solutionLanguage": "html",
+        "solutionCode": "<h1>Arhab</h1>\n<p>I am learning web development.</p>",
+        "solutionExplanation": "Headings establish hierarchy while paragraphs hold readable sentences."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l2-q1",
+        "question": "Which language controls the structure and content of a webpage?",
+        "options": [
+          "CSS",
+          "HTML",
+          "SQL",
+          "Git"
+        ],
+        "correctIndex": 1,
+        "explanation": "HTML defines headings, paragraphs, links, images, and forms."
+      },
+      {
+        "id": "fe1-l2-q2",
+        "question": "Which language adds interactivity when you click a button?",
+        "options": [
+          "JavaScript",
+          "HTML",
+          "PNG",
+          "DNS"
+        ],
+        "correctIndex": 0,
+        "explanation": "JavaScript responds to user events and updates the page live."
+      },
+      {
+        "id": "fe1-l2-q3",
+        "question": "Which language changes colors, fonts, and spacing?",
+        "options": [
+          "Python",
+          "CSS",
+          "JSON",
+          "HTTP"
+        ],
+        "correctIndex": 1,
+        "explanation": "CSS controls visual presentation and responsive layout."
+      },
+      {
+        "id": "fe1-l2-q4",
+        "question": "What is a single HTML page called inside a website?",
+        "options": [
+          "A server",
+          "A webpage",
+          "A router",
+          "A database"
+        ],
+        "correctIndex": 1,
+        "explanation": "A website groups multiple related webpages under one domain."
+      },
+      {
+        "id": "fe1-l2-q5",
+        "question": "Which tag creates the primary page heading?",
+        "options": [
+          "<p>",
+          "<h1>",
+          "<div>",
+          "<title>"
+        ],
+        "correctIndex": 1,
+        "explanation": "<h1> represents the top-level visible heading."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "What is the difference between a website and a web application?",
+        "answer": "Websites focus mainly on displaying content (blogs, brochures). Web apps provide rich interactive workflows, accounts, forms, and live data updates."
+      },
+      {
+        "question": "Why do we separate HTML, CSS, and JavaScript?",
+        "answer": "Separation of concerns keeps structure, design, and logic clean, reusable, and easier for teams to maintain."
+      },
+      {
+        "question": "What happens if a website has HTML only with no CSS?",
+        "answer": "It still loads and works, showing unstyled black text on a white background using default browser rules."
+      }
+    ],
+    "quickNotes": [
+      "HTML = Structure",
+      "CSS = Style",
+      "JavaScript = Interactivity"
+    ],
+    "summary": "You now understand how webpages combine HTML, CSS, and JavaScript to form modern websites and web applications."
+  },
+  "frontend/01/how-the-internet-works": {
+    "id": "frontend-phase-01-l03-how-the-internet-works",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 3,
+    "slug": "how-the-internet-works",
+    "title": "How the internet works",
+    "difficulty": "Beginner",
+    "readTime": "11 min read",
+    "objectives": [
+      "Trace what happens when you type a URL and hit Enter.",
+      "Understand IP addresses, DNS, routers, and data packets."
+    ],
+    "prerequisites": [
+      "Lesson 02: What is a website?"
+    ],
+    "whatIsIt": [
+      "The **internet** is a worldwide physical network of fiber-optic cables, Wi-Fi routers, satellites, and computers connected together so they can send small chunks of data called **packets**."
+    ],
+    "whyWeNeedIt": [
+      "Understanding the internet helps frontend engineers debug slow pages, broken DNS links, and failed API calls."
+    ],
+    "realWorldExample": [
+      "Sending a large book by postal mail in numbered envelopes: each envelope travels independently through sorting hubs (**routers**) and gets reassembled in exact order when it reaches the right street address (**IP address**)."
+    ],
+    "conceptExplanation": [
+      "Every server on the internet has a numeric **IP address** (like `142.250.190.78`). Because numbers are hard to remember, **DNS (Domain Name System)** works like a phonebook translating `codenest.dev` into that IP address."
+    ],
+    "diagram": {
+      "key": "internet-journey",
+      "caption": "From typing a URL to DNS lookup, routing packets, and receiving the webpage.",
+      "explanation": "Your browser asks DNS for the IP address, sends a request across routers, and reassembles returned packets into the page you see."
+    },
+    "basicExample": {
+      "title": "Inspect a DNS lookup",
+      "problem": "Check which IP address belongs to a domain using your terminal.",
+      "language": "bash",
+      "filename": "terminal",
+      "code": "nslookup example.com",
+      "expectedOutput": "Address: 93.184.216.34",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Queries your DNS resolver to translate example.com into its numeric IP address."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Confusing the Internet with the Web",
+        "language": "http",
+        "wrongCode": "Internet == Website",
+        "correctCode": "Internet = Roads/Cables | Web = Websites traveling on them",
+        "explanation": "Email, video calls, and online games also use the internet without being websites."
+      }
+    ],
+    "bestPractices": [
+      "Remember the flow: URL → DNS → IP → Request → Packets → Browser Render.",
+      "Compress images and minimize large files so fewer packets travel over slow networks."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l3-ex1",
+        "level": "Beginner",
+        "title": "List the 4 URL steps",
+        "prompt": "Write the 4 main steps that happen after typing a website URL in order.",
+        "expectedOutput": "1. DNS lookup\n2. Connect to IP\n3. Send HTTP request\n4. Browser renders response",
+        "hint": "Start with turning the domain name into an IP address.",
+        "solutionLanguage": "bash",
+        "solutionCode": "1. DNS lookup\n2. Connect to IP\n3. Send HTTP request\n4. Browser renders response",
+        "solutionExplanation": "Every webpage visit follows this exact handshake before pixels appear."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l3-q1",
+        "question": "What converts a domain name into an IP address?",
+        "options": [
+          "CSS",
+          "DNS",
+          "HTML",
+          "VS Code"
+        ],
+        "correctIndex": 1,
+        "explanation": "DNS acts like the internet’s phonebook."
+      },
+      {
+        "id": "fe1-l3-q2",
+        "question": "What are small chunks of data sent over the internet called?",
+        "options": [
+          "Boxes",
+          "Packets",
+          "Tabs",
+          "Tags"
+        ],
+        "correctIndex": 1,
+        "explanation": "Data is split into packets so networks can route them efficiently."
+      },
+      {
+        "id": "fe1-l3-q3",
+        "question": "Which hardware forwards packets across networks toward their destination?",
+        "options": [
+          "Monitor",
+          "Router",
+          "Keyboard",
+          "Speaker"
+        ],
+        "correctIndex": 1,
+        "explanation": "Routers examine destination IP addresses and pick the best next hop."
+      },
+      {
+        "id": "fe1-l3-q4",
+        "question": "Is the Web the same thing as the Internet?",
+        "options": [
+          "Yes, identical",
+          "No—the Web is one service running on top of the Internet",
+          "Only on phones",
+          "Only on Wi-Fi"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Internet is the physical network; the Web runs on it alongside email and chat."
+      },
+      {
+        "id": "fe1-l3-q5",
+        "question": "Why do we use domain names instead of IP addresses?",
+        "options": [
+          "IP addresses are illegal",
+          "Domain names are much easier for humans to remember",
+          "Browsers reject numbers",
+          "They make screens brighter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Human-friendly names like codenest.dev map cleanly to changing server IPs."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "What happens when you type a URL and press Enter?",
+        "answer": "DNS resolves the domain to an IP, a TCP/TLS connection opens, the browser sends an HTTP GET request, and the server responds with HTML/CSS/JS which the browser parses and renders."
+      },
+      {
+        "question": "Why split messages into packets?",
+        "answer": "If one packet drops or takes a congested route, only that small piece is resent instead of the entire file."
+      },
+      {
+        "question": "What is an IP address?",
+        "answer": "A unique numerical label identifying a device or server on a network."
+      }
+    ],
+    "quickNotes": [
+      "IP = numeric address",
+      "DNS = phonebook",
+      "Packets = small data chunks routed independently"
+    ],
+    "summary": "You can now trace every webpage visit from domain lookup across routers right down to your browser screen."
+  },
+  "frontend/01/client-and-server": {
+    "id": "frontend-phase-01-l04-client-and-server",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 4,
+    "slug": "client-and-server",
+    "title": "Client and server",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Distinguish clearly between a client and a server.",
+      "Trace a request–response cycle."
+    ],
+    "prerequisites": [
+      "Lesson 03: How the internet works"
+    ],
+    "whatIsIt": [
+      "In the **client-server model**, the **client** (your browser or mobile app) asks for information, and the **server** (a powerful always-on computer) prepares and sends it back."
+    ],
+    "whyWeNeedIt": [
+      "Every dynamic app—social feeds, banking, online courses—relies on central servers so data stays synced and secure across devices."
+    ],
+    "realWorldExample": [
+      "At a restaurant, **you are the client**, the **kitchen is the server**, and your **order ticket is the request**. The kitchen prepares your dish and sends it back as the **response**."
+    ],
+    "conceptExplanation": [
+      "Servers do not have monitors or keyboards attached. They run 24/7 inside data centers waiting for incoming network requests."
+    ],
+    "diagram": {
+      "key": "client-server",
+      "caption": "Clients initiate requests; servers process data and return responses.",
+      "explanation": "Blue arrows represent outgoing requests; teal arrows represent successful responses."
+    },
+    "basicExample": {
+      "title": "Browser asking a server for products",
+      "problem": "Request a JSON product list from a backend server.",
+      "language": "http",
+      "filename": "request.http",
+      "code": "GET /api/products HTTP/1.1\nHost: api.codenest.dev\nAccept: application/json",
+      "expectedOutput": "HTTP/1.1 200 OK\n[{\"id\": 1, \"name\": \"Mechanical Keyboard\"}]",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Client asks to read (GET) the /api/products list."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "Specifies which server host should handle the request."
+        },
+        {
+          "line": "Line 3",
+          "explanation": "Tells the server the client prefers JSON formatted data."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Putting secret keys inside client code",
+        "language": "javascript",
+        "wrongCode": "const DB_PASSWORD = \"secret\"; // inside browser JS!",
+        "correctCode": "// Keep DB credentials strictly on the server",
+        "explanation": "Anything sent to the browser can be viewed by any user in DevTools."
+      }
+    ],
+    "bestPractices": [
+      "Always validate user inputs on the server even if the client already checked them."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l4-ex1",
+        "level": "Beginner",
+        "title": "Spot the client vs server",
+        "prompt": "Label Chrome, a PostgreSQL host, and an iPhone app as either Client or Server.",
+        "expectedOutput": "Chrome: Client\nPostgreSQL host: Server\niPhone app: Client",
+        "hint": "Who asks for data vs who provides it?",
+        "solutionLanguage": "bash",
+        "solutionCode": "Chrome -> Client\nPostgreSQL host -> Server\niPhone app -> Client",
+        "solutionExplanation": "Clients initiate requests; servers store and serve data."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l4-q1",
+        "question": "Who initiates the HTTP request?",
+        "options": [
+          "The server",
+          "The client",
+          "The database",
+          "The monitor"
+        ],
+        "correctIndex": 1,
+        "explanation": "Clients always ask first; servers respond."
+      },
+      {
+        "id": "fe1-l4-q2",
+        "question": "Where should secret passwords and API keys stay?",
+        "options": [
+          "In public HTML",
+          "In browser JS",
+          "Strictly on the server",
+          "In screenshots"
+        ],
+        "correctIndex": 2,
+        "explanation": "Browser files are public to every visitor."
+      },
+      {
+        "id": "fe1-l4-q3",
+        "question": "Which is an example of a client?",
+        "options": [
+          "A web browser",
+          "A Linux cloud server",
+          "A power cable",
+          "An SSD"
+        ],
+        "correctIndex": 0,
+        "explanation": "Browsers request webpages and render them for humans."
+      },
+      {
+        "id": "fe1-l4-q4",
+        "question": "What does a server send back after processing a request?",
+        "options": [
+          "A response",
+          "A keyboard",
+          "A screenshot of the OS",
+          "A monitor cable"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every request gets a response containing a status code and body."
+      },
+      {
+        "id": "fe1-l4-q5",
+        "question": "Can one server serve thousands of clients?",
+        "options": [
+          "No, only one",
+          "Yes, concurrently",
+          "Only on Sundays",
+          "Only via Bluetooth"
+        ],
+        "correctIndex": 1,
+        "explanation": "Servers are built to answer many clients at once."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Explain client-server architecture simply.",
+        "answer": "Clients handle the user interface and send requests; servers store shared data, enforce security, and return responses."
+      },
+      {
+        "question": "Why can’t we trust client-side validation alone?",
+        "answer": "Users can bypass browser checks with DevTools or curl, so servers must always re-validate inputs."
+      },
+      {
+        "question": "Can a single machine act as both client and server?",
+        "answer": "Yes! During development your laptop runs both a local server (localhost) and Chrome as the client."
+      }
+    ],
+    "quickNotes": [
+      "Client asks (Browser/App)",
+      "Server answers (Always-on computer)",
+      "Never trust client input blindly"
+    ],
+    "summary": "You now understand how clients and servers cooperate on every single page click."
+  },
+  "frontend/01/browser-fundamentals": {
+    "id": "frontend-phase-01-l05-browser-fundamentals",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 5,
+    "slug": "browser-fundamentals",
+    "title": "Browser fundamentals",
+    "difficulty": "Beginner",
+    "readTime": "8 min read",
+    "objectives": [
+      "Explain how a browser turns HTML/CSS/JS text into pixels on screen."
+    ],
+    "prerequisites": [
+      "Lesson 04: Client and server"
+    ],
+    "whatIsIt": [
+      "A **web browser** (Chrome, Firefox, Edge, Safari) is software that fetches website files and turns code into an interactive visual page."
+    ],
+    "whyWeNeedIt": [
+      "Knowing the rendering pipeline explains why broken HTML shifts layouts and why heavy JavaScript slows down clicks."
+    ],
+    "realWorldExample": [
+      "Think of a **theater director** reading a script (HTML), arranging lights and costumes (CSS), and cueing live actors (JavaScript)."
+    ],
+    "conceptExplanation": [
+      "Browsers parse HTML into the **DOM tree**, parse CSS into styling rules, combine them to calculate layout geometry, and paint pixels to your screen."
+    ],
+    "diagram": {
+      "key": "browser-engine",
+      "caption": "Browser pipeline from raw HTML/CSS text to painted pixels on screen.",
+      "explanation": "Every time JavaScript updates a style or element, the browser recalculates just what changed."
+    },
+    "basicExample": {
+      "title": "Inspecting document title in the browser",
+      "problem": "Read the active webpage title from the browser’s live DOM.",
+      "language": "javascript",
+      "filename": "browser.js",
+      "code": "console.log(document.title);",
+      "expectedOutput": "CodeNest — Learn to Code with Clarity",
+      "playgroundLanguage": "javascript",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Reads the live title text exposed by the browser document object."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Testing in only one viewport size",
+        "language": "css",
+        "wrongCode": "width: 1200px; /* overflows mobile! */",
+        "correctCode": "width: 100%; max-width: 1200px;",
+        "explanation": "Users browse across phones, tablets, and desktops."
+      }
+    ],
+    "bestPractices": [
+      "Always test responsive layouts inside Chrome DevTools Device Mode."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l5-ex1",
+        "level": "Beginner",
+        "title": "Read the URL",
+        "prompt": "Print the current page host using JavaScript.",
+        "expectedOutput": "codenest.dev",
+        "hint": "Try console.log(window.location.hostname);",
+        "solutionLanguage": "javascript",
+        "solutionCode": "console.log(window.location.hostname);",
+        "solutionExplanation": "window.location exposes details about the open tab URL."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l5-q1",
+        "question": "What tree structure does a browser build from HTML?",
+        "options": [
+          "DOM Tree",
+          "Binary Heap",
+          "SQL Table",
+          "Git Tree"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Document Object Model represents every HTML tag as a node."
+      },
+      {
+        "id": "fe1-l5-q2",
+        "question": "Which browser tool lets you inspect live HTML and CSS?",
+        "options": [
+          "Notepad",
+          "DevTools",
+          "Calculator",
+          "Paint"
+        ],
+        "correctIndex": 1,
+        "explanation": "Press F12 or Ctrl+Shift+I to open Developer Tools."
+      },
+      {
+        "id": "fe1-l5-q3",
+        "question": "What does a browser do after receiving HTML?",
+        "options": [
+          "Deletes it",
+          "Parses it and paints elements on screen",
+          "Emails it",
+          "Prints it to paper"
+        ],
+        "correctIndex": 1,
+        "explanation": "Parsing converts raw text into live visual nodes."
+      },
+      {
+        "id": "fe1-l5-q4",
+        "question": "Do all modern browsers render CSS identically?",
+        "options": [
+          "Almost, with occasional subtle differences worth testing",
+          "No, Chrome cannot read CSS",
+          "Only Safari supports fonts",
+          "Browsers ignore HTML"
+        ],
+        "correctIndex": 0,
+        "explanation": "Standards align closely today, though quick cross-browser checks remain good practice."
+      },
+      {
+        "id": "fe1-l5-q5",
+        "question": "Which object represents the loaded webpage in JavaScript?",
+        "options": [
+          "document",
+          "server",
+          "router",
+          "terminal"
+        ],
+        "correctIndex": 0,
+        "explanation": "The global document object lets JS query and update DOM nodes."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "What is the DOM?",
+        "answer": "An in-memory tree representation of HTML tags that JavaScript can read and modify dynamically."
+      },
+      {
+        "question": "What is the critical rendering path?",
+        "answer": "The steps a browser takes—DOM, CSSOM, Render Tree, Layout, and Paint—to display the initial page."
+      },
+      {
+        "question": "Why should we optimize image sizes?",
+        "answer": "Oversized images delay download and repainting on mobile connections."
+      }
+    ],
+    "quickNotes": [
+      "HTML → DOM Tree",
+      "CSS → Styles",
+      "Layout → Paint Pixels"
+    ],
+    "summary": "You learned the core steps a browser follows to turn code files into fast, interactive screens."
+  },
+  "frontend/01/http-and-https": {
+    "id": "frontend-phase-01-l06-http-and-https",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 6,
+    "slug": "http-and-https",
+    "title": "HTTP and HTTPS",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Explain HTTP requests, responses, and status codes.",
+      "Understand why HTTPS encryption is mandatory for modern websites."
+    ],
+    "prerequisites": [
+      "Lesson 05: Browser fundamentals"
+    ],
+    "whatIsIt": [
+      "**HTTP** (HyperText Transfer Protocol) is the rulebook browsers and servers follow to exchange messages. **HTTPS** wraps HTTP inside **TLS encryption** so eavesdroppers cannot read passwords or private data."
+    ],
+    "whyWeNeedIt": [
+      "Without HTTPS, anyone on the same coffee-shop Wi-Fi could intercept login tokens and credit card numbers."
+    ],
+    "realWorldExample": [
+      "HTTP is a **postcard** anyone along the route can read. HTTPS is a **locked envelope** only you and the recipient can open."
+    ],
+    "conceptExplanation": [
+      "Every HTTP response carries a 3-digit **status code** telling the client immediately what happened: `200` (OK), `404` (Not Found), or `500` (Server Error)."
+    ],
+    "diagram": {
+      "key": "http-cycle",
+      "caption": "HTTP request/response cycle with TLS encryption in HTTPS.",
+      "explanation": "HTTPS protects confidentiality and proves you are talking to the genuine server."
+    },
+    "basicExample": {
+      "title": "Reading a typical HTTP response",
+      "problem": "Inspect the status code and JSON body returned by a server.",
+      "language": "http",
+      "filename": "response.http",
+      "code": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{ \"status\": \"connected\" }",
+      "expectedOutput": "Status 200 — request succeeded and returned JSON.",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "200 OK confirms the request succeeded."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "Header describing the format of the body."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "The actual JSON payload sent back to the browser."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Hardcoding http:// links inside an https:// site",
+        "language": "html",
+        "wrongCode": "<img src=\"http://example.com/pic.png\" />",
+        "correctCode": "<img src=\"https://example.com/pic.png\" />",
+        "explanation": "Browsers block insecure mixed content on HTTPS sites."
+      }
+    ],
+    "bestPractices": [
+      "Always deploy production sites on HTTPS with valid TLS certificates."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l6-ex1",
+        "level": "Beginner",
+        "title": "Match status codes",
+        "prompt": "Identify the meaning of 200, 404, and 500.",
+        "expectedOutput": "200: OK\n404: Not Found\n500: Server Error",
+        "hint": "2xx success, 4xx client error, 5xx server error.",
+        "solutionLanguage": "bash",
+        "solutionCode": "200 = OK\n404 = Not Found\n500 = Internal Server Error",
+        "solutionExplanation": "Status code families communicate outcomes uniformly across the web."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l6-q1",
+        "question": "What does the \"S\" in HTTPS stand for?",
+        "options": [
+          "Simple",
+          "Secure",
+          "Speedy",
+          "Static"
+        ],
+        "correctIndex": 1,
+        "explanation": "HTTPS encrypts traffic using TLS."
+      },
+      {
+        "id": "fe1-l6-q2",
+        "question": "Which status code means a page was not found?",
+        "options": [
+          "200",
+          "301",
+          "404",
+          "500"
+        ],
+        "correctIndex": 2,
+        "explanation": "404 signals the requested resource does not exist."
+      },
+      {
+        "id": "fe1-l6-q3",
+        "question": "Which family indicates a successful request?",
+        "options": [
+          "2xx",
+          "3xx",
+          "4xx",
+          "5xx"
+        ],
+        "correctIndex": 0,
+        "explanation": "Codes like 200 OK and 201 Created indicate success."
+      },
+      {
+        "id": "fe1-l6-q4",
+        "question": "Why is HTTP alone unsafe for logins?",
+        "options": [
+          "It sends data in readable plaintext",
+          "It blocks images",
+          "It only works at night",
+          "It deletes passwords"
+        ],
+        "correctIndex": 0,
+        "explanation": "Attackers on the network could read plaintext credentials."
+      },
+      {
+        "id": "fe1-l6-q5",
+        "question": "What HTTP code signals an unexpected server crash?",
+        "options": [
+          "200",
+          "204",
+          "404",
+          "500"
+        ],
+        "correctIndex": 3,
+        "explanation": "500 Internal Server Error points to a server-side failure."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "How does HTTPS protect user privacy?",
+        "answer": "It negotiates encrypted TLS keys using server certificates so third parties cannot read or tamper with packets."
+      },
+      {
+        "question": "What is the difference between 401 and 403?",
+        "answer": "401 means you are not logged in (unauthenticated); 403 means you are logged in but lack permission (forbidden)."
+      },
+      {
+        "question": "What is an HTTP header?",
+        "answer": "Key-value metadata (like Content-Type or Authorization) sent alongside the request or response body."
+      }
+    ],
+    "quickNotes": [
+      "2xx = Success",
+      "4xx = Client Error",
+      "5xx = Server Error",
+      "Always use HTTPS"
+    ],
+    "summary": "You now know how browsers talk to servers over HTTP/HTTPS and how status codes report every outcome."
+  },
+  "frontend/01/domain-and-hosting": {
+    "id": "frontend-phase-01-l07-domain-and-hosting",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 7,
+    "slug": "domain-and-hosting",
+    "title": "Domain and hosting",
+    "difficulty": "Beginner",
+    "readTime": "8 min read",
+    "objectives": [
+      "Distinguish a domain name from web hosting clearly."
+    ],
+    "prerequisites": [
+      "Lesson 06: HTTP and HTTPS"
+    ],
+    "whatIsIt": [
+      "A **domain name** (like `codenest.dev`) is your website’s memorable street address. **Web hosting** is the actual server storage where your HTML, CSS, JS, and images live online 24/7."
+    ],
+    "whyWeNeedIt": [
+      "Files stored only on your laptop disappear when you close the lid. Hosting keeps your site reachable worldwide."
+    ],
+    "realWorldExample": [
+      "Your **domain name** is your home’s postal address. **Hosting** is the actual plot of land and house where your furniture sits."
+    ],
+    "conceptExplanation": [
+      "When you buy a domain, you point its DNS records at your hosting provider so visitors automatically arrive at your live files."
+    ],
+    "diagram": {
+      "key": "domain-hosting",
+      "caption": "Domain names point via DNS directly to your hosted website files.",
+      "explanation": "You can change hosts anytime simply by updating DNS records—no need to rename your domain."
+    },
+    "basicExample": {
+      "title": "Typical static deployment flow",
+      "problem": "Build your frontend files and publish them to hosting.",
+      "language": "bash",
+      "filename": "deploy.sh",
+      "code": "npm run build\n# Uploads dist/ folder to your hosting server",
+      "expectedOutput": "dist/ built and live at https://your-site.dev",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Bundles optimized HTML, CSS, and JS into dist/ for fast loading."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Buying only a domain and expecting a live site",
+        "language": "bash",
+        "wrongCode": "Domain purchased -> No hosting connected",
+        "correctCode": "Domain + DNS record -> Hosting Server with files",
+        "explanation": "A street address needs a house behind it to show visitors a page."
+      }
+    ],
+    "bestPractices": [
+      "Enable automatic HTTPS certificates on your hosting provider."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l7-ex1",
+        "level": "Beginner",
+        "title": "Explain the analogy",
+        "prompt": "Write one sentence explaining Domain vs Hosting to a friend.",
+        "expectedOutput": "Domain is the address; hosting is where the files live.",
+        "hint": "Use the house and address comparison.",
+        "solutionLanguage": "bash",
+        "solutionCode": "Domain = address, Hosting = server storing your files.",
+        "solutionExplanation": "Both pieces connect together through DNS."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l7-q1",
+        "question": "What is a domain name?",
+        "options": [
+          "A server disk",
+          "A human-friendly website address",
+          "A CSS file",
+          "A keyboard shortcut"
+        ],
+        "correctIndex": 1,
+        "explanation": "Domains make sites easy to type and share."
+      },
+      {
+        "id": "fe1-l7-q2",
+        "question": "What does web hosting provide?",
+        "options": [
+          "Always-on storage for your site files",
+          "Font files",
+          "A mouse cursor",
+          "A local laptop"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hosting serves your HTML/CSS/JS to visitors 24/7."
+      },
+      {
+        "id": "fe1-l7-q3",
+        "question": "What links your domain name to your hosting server?",
+        "options": [
+          "DNS records",
+          "Comments",
+          "CSS margins",
+          "Bookmarks"
+        ],
+        "correctIndex": 0,
+        "explanation": "DNS maps domains to server IP addresses."
+      },
+      {
+        "id": "fe1-l7-q4",
+        "question": "Can you move hosts while keeping the same domain?",
+        "options": [
+          "Yes, update DNS records",
+          "No, never",
+          "Only once per decade",
+          "Only on Monday"
+        ],
+        "correctIndex": 0,
+        "explanation": "Domains and hosts are independent services."
+      },
+      {
+        "id": "fe1-l7-q5",
+        "question": "What folder typically contains production Vite build files?",
+        "options": [
+          "dist/",
+          "temp/",
+          "pics/",
+          "notes/"
+        ],
+        "correctIndex": 0,
+        "explanation": "Vite compiles production assets inside dist/."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Difference between domain registrar and hosting provider?",
+        "answer": "A registrar lets you reserve the name; a host runs the servers storing and serving your files."
+      },
+      {
+        "question": "What is a CDN?",
+        "answer": "A Content Delivery Network caches copies of your site on servers near users worldwide for faster loads."
+      },
+      {
+        "question": "What is localhost?",
+        "answer": "A special address (127.0.0.1) pointing straight back to your own computer during development."
+      }
+    ],
+    "quickNotes": [
+      "Domain = Address",
+      "Hosting = Server Space",
+      "DNS connects the two"
+    ],
+    "summary": "You now understand how websites move off your laptop and stay live globally under a custom domain."
+  },
+  "frontend/01/frontend-and-backend-differences": {
+    "id": "frontend-phase-01-l08-frontend-and-backend-differences",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 8,
+    "slug": "frontend-and-backend-differences",
+    "title": "Frontend and backend differences",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Compare frontend and backend duties clearly across a real app."
+    ],
+    "prerequisites": [
+      "Lesson 07: Domain and hosting"
+    ],
+    "whatIsIt": [
+      "**Frontend** is everything users see and click inside the browser. **Backend** is the behind-the-scenes server logic, authentication, and database storing data safely."
+    ],
+    "whyWeNeedIt": [
+      "Splitting UI from server logic keeps interfaces responsive while protecting databases and business rules."
+    ],
+    "realWorldExample": [
+      "In a **bank branch**, the lobby, signs, and teller desk are the **Frontend**. The locked vault and account ledger behind the door are the **Backend**."
+    ],
+    "conceptExplanation": [
+      "Both halves communicate cleanly over **REST APIs** sending structured JSON payloads back and forth."
+    ],
+    "diagram": {
+      "key": "frontend-backend-split",
+      "caption": "Frontend UI communicates with Backend services and databases via JSON APIs.",
+      "explanation": "Clear API contracts let frontend and backend teams build features in parallel."
+    },
+    "comparisonTable": {
+      "headers": [
+        "Aspect",
+        "Frontend",
+        "Backend"
+      ],
+      "rows": [
+        [
+          "**Runs on**",
+          "User’s browser / device",
+          "Remote cloud server"
+        ],
+        [
+          "**Tools**",
+          "HTML, CSS, JS, React",
+          "Java, Spring Boot, Python, SQL"
+        ],
+        [
+          "**Main Goal**",
+          "Usable, fast, accessible UI",
+          "Security, logic, reliable data"
+        ]
+      ]
+    },
+    "basicExample": {
+      "title": "Frontend fetching from Backend",
+      "problem": "Send a GET request to load a student profile.",
+      "language": "javascript",
+      "filename": "api.js",
+      "code": "// Frontend calls Backend endpoint\nconst url = \"https://api.codenest.dev/api/products\";\nconsole.log(\"Fetching from:\", url);",
+      "expectedOutput": "Fetching from: https://api.codenest.dev/api/products",
+      "playgroundLanguage": "javascript",
+      "lineExplanations": [
+        {
+          "line": "Line 2",
+          "explanation": "Defines the backend API endpoint the frontend will request."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Hardcoding fake user roles only in the UI",
+        "language": "javascript",
+        "wrongCode": "if (uiRole === \"admin\") deleteAllUsers();",
+        "correctCode": "// Always verify admin role on the backend too!",
+        "explanation": "Security checks belong firmly on the backend."
+      }
+    ],
+    "bestPractices": [
+      "Agree on clean JSON API contracts early between frontend and backend."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l8-ex1",
+        "level": "Beginner",
+        "title": "Classify tasks",
+        "prompt": "Assign \"button hover color\" and \"saving orders in PostgreSQL\" to Frontend or Backend.",
+        "expectedOutput": "Button hover color: Frontend\nSaving orders: Backend",
+        "hint": "Visual UI vs permanent data storage.",
+        "solutionLanguage": "bash",
+        "solutionCode": "Button hover -> Frontend\nSaving orders -> Backend",
+        "solutionExplanation": "UI presentation lives in the browser; database writes live on the server."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l8-q1",
+        "question": "Where does frontend code run?",
+        "options": [
+          "In the database",
+          "In the user’s browser",
+          "Inside cables",
+          "On paper"
+        ],
+        "correctIndex": 1,
+        "explanation": "Browsers download and run HTML, CSS, and JS."
+      },
+      {
+        "id": "fe1-l8-q2",
+        "question": "Which technology is primarily backend?",
+        "options": [
+          "CSS Grid",
+          "Spring Boot + PostgreSQL",
+          "Flexbox",
+          "ARIA"
+        ],
+        "correctIndex": 1,
+        "explanation": "Spring Boot and PostgreSQL power server APIs and persistent storage."
+      },
+      {
+        "id": "fe1-l8-q3",
+        "question": "How do frontend and backend usually exchange data?",
+        "options": [
+          "JSON over HTTP APIs",
+          "Fax machines",
+          "Screenshots",
+          "USB sticks"
+        ],
+        "correctIndex": 0,
+        "explanation": "REST APIs return structured JSON cleanly."
+      },
+      {
+        "id": "fe1-l8-q4",
+        "question": "What is a developer who builds both halves called?",
+        "options": [
+          "Full-stack developer",
+          "Printer admin",
+          "DNS server",
+          "Compiler"
+        ],
+        "correctIndex": 0,
+        "explanation": "Full-stack engineers work comfortably across both sides."
+      },
+      {
+        "id": "fe1-l8-q5",
+        "question": "Where must payment calculations be verified?",
+        "options": [
+          "Only in CSS",
+          "On the backend server",
+          "In comments",
+          "In localStorage"
+        ],
+        "correctIndex": 1,
+        "explanation": "Users can alter browser values, so servers verify totals."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why separate frontend and backend?",
+        "answer": "It allows independent scaling, stronger security, and reuse of one API across web and mobile apps."
+      },
+      {
+        "question": "What is an API contract?",
+        "answer": "An agreed definition of endpoint URLs, HTTP methods, request fields, and JSON responses."
+      },
+      {
+        "question": "Can one backend serve both React and iOS?",
+        "answer": "Yes—both clients simply consume the same JSON REST endpoints."
+      }
+    ],
+    "quickNotes": [
+      "Frontend = UI & UX",
+      "Backend = Logic, Auth & Database",
+      "Connected via JSON APIs"
+    ],
+    "summary": "You now have a clear mental map of how frontend and backend collaborate across real software products."
+  },
+  "frontend/01/installing-vs-code": {
+    "id": "frontend-phase-01-l09-installing-vs-code",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 9,
+    "slug": "installing-vs-code",
+    "title": "Installing VS Code",
+    "difficulty": "Beginner",
+    "readTime": "7 min read",
+    "objectives": [
+      "Set up Visual Studio Code and essential web development extensions."
+    ],
+    "prerequisites": [
+      "Lesson 08: Frontend and backend differences"
+    ],
+    "whatIsIt": [
+      "**Visual Studio Code (VS Code)** is a free, fast code editor loved by web developers for syntax highlighting, autocomplete, integrated terminal, and Git tools."
+    ],
+    "whyWeNeedIt": [
+      "Plain Notepad hides syntax errors and makes organizing multi-file projects painful. VS Code catches typos immediately."
+    ],
+    "realWorldExample": [
+      "Writing code in Notepad is like writing a novel with chalk on a wall. VS Code is like a modern word processor with spell-check, folders, and shortcuts."
+    ],
+    "conceptExplanation": [
+      "Install two helpful extensions first: **Live Server** (auto-refreshes your browser on save) and **Prettier** (keeps indentation clean automatically)."
+    ],
+    "diagram": {
+      "key": "vscode-workflow",
+      "caption": "Write in VS Code → Save → Live preview updates instantaneously in the browser.",
+      "explanation": "Fast edit-save-refresh loops make learning HTML, CSS, and JS dramatically smoother."
+    },
+    "basicExample": {
+      "title": "Verify VS Code terminal shortcut",
+      "problem": "Open a new project folder straight from the terminal.",
+      "language": "bash",
+      "filename": "setup.sh",
+      "code": "mkdir my-first-website\ncd my-first-website\ncode .",
+      "expectedOutput": "Opens my-first-website folder directly inside VS Code.",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Creates a fresh folder for your website."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "Moves into that folder."
+        },
+        {
+          "line": "Line 3",
+          "explanation": "Launches VS Code pointing at the current directory (.)."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Opening single loose files instead of the project folder",
+        "language": "bash",
+        "wrongCode": "Open index.html only",
+        "correctCode": "File -> Open Folder -> my-first-website",
+        "explanation": "Opening the folder enables relative image paths, search, and Git cleanly."
+      }
+    ],
+    "bestPractices": [
+      "Enable Auto Save or press Ctrl+S / Cmd+S after every small change."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l9-ex1",
+        "level": "Beginner",
+        "title": "Workspace setup",
+        "prompt": "Create a folder named portfolio-practice and open it in VS Code.",
+        "expectedOutput": "portfolio-practice visible in VS Code Explorer sidebar.",
+        "hint": "Use File -> Open Folder.",
+        "solutionLanguage": "bash",
+        "solutionCode": "mkdir portfolio-practice && code portfolio-practice",
+        "solutionExplanation": "Keeping one folder per project prevents messy file paths."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l9-q1",
+        "question": "What is VS Code?",
+        "options": [
+          "A database server",
+          "A free source-code editor",
+          "A web browser",
+          "An operating system"
+        ],
+        "correctIndex": 1,
+        "explanation": "VS Code helps you write, format, and debug code smoothly."
+      },
+      {
+        "id": "fe1-l9-q2",
+        "question": "Which extension refreshes your browser automatically on save?",
+        "options": [
+          "Live Server",
+          "Paint",
+          "PDF Reader",
+          "Clock"
+        ],
+        "correctIndex": 0,
+        "explanation": "Live Server serves your folder locally with live reload."
+      },
+      {
+        "id": "fe1-l9-q3",
+        "question": "What does Prettier do?",
+        "options": [
+          "Hosts websites",
+          "Formats code consistently",
+          "Creates databases",
+          "Sends emails"
+        ],
+        "correctIndex": 1,
+        "explanation": "Prettier keeps indentation and quotes tidy automatically."
+      },
+      {
+        "id": "fe1-l9-q4",
+        "question": "Which shortcut opens the Explorer sidebar?",
+        "options": [
+          "Ctrl+Shift+E",
+          "Alt+F4",
+          "Esc",
+          "F1"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ctrl+Shift+E jumps right to your project files."
+      },
+      {
+        "id": "fe1-l9-q5",
+        "question": "What file extension do HTML pages use?",
+        "options": [
+          ".html",
+          ".doc",
+          ".mp3",
+          ".zip"
+        ],
+        "correctIndex": 0,
+        "explanation": "Browsers recognize .html files as webpages."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why use a dedicated code editor over Notepad?",
+        "answer": "Syntax highlighting, IntelliSense autocomplete, error markers, formatting, and integrated Git save hours daily."
+      },
+      {
+        "question": "What is Prettier useful for on teams?",
+        "answer": "It removes style debates by auto-formatting everyone’s code identically."
+      },
+      {
+        "question": "Why open a folder instead of a single file?",
+        "answer": "Relative imports, search across files, and terminal commands all resolve cleanly from the project root."
+      }
+    ],
+    "quickNotes": [
+      "Open Folders, not loose files",
+      "Install Live Server + Prettier",
+      "Save often (Ctrl+S)"
+    ],
+    "summary": "Your development environment is ready to build real websites right away."
+  },
+  "frontend/01/creating-the-first-website": {
+    "id": "frontend-phase-01-l10-creating-the-first-website",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 10,
+    "slug": "creating-the-first-website",
+    "title": "Creating the first website",
+    "difficulty": "Beginner",
+    "readTime": "10 min read",
+    "objectives": [
+      "Create an `index.html` file and view your first real webpage in a browser."
+    ],
+    "prerequisites": [
+      "Lesson 09: Installing VS Code"
+    ],
+    "whatIsIt": [
+      "Every website starts with a homepage file named **`index.html`**. Servers automatically look for `index.html` when someone visits a domain root."
+    ],
+    "whyWeNeedIt": [
+      "Shipping one small working page right away turns theory into real confidence."
+    ],
+    "realWorldExample": [
+      "Just like the front cover introduces a book, `index.html` is the front door every visitor enters first."
+    ],
+    "conceptExplanation": [
+      "Inside VS Code, typing `!` and pressing `Tab` generates a clean HTML5 boilerplate automatically (powered by Emmet)."
+    ],
+    "basicExample": {
+      "title": "Your very first index.html",
+      "problem": "Build a personal welcome card with a heading, bio paragraph, and goal list.",
+      "language": "html",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>My First Website</title>\n  </head>\n  <body>\n    <h1>Hello, World!</h1>\n    <p>I built this webpage myself inside VS Code.</p>\n    <ul>\n      <li>Learn HTML</li>\n      <li>Style with CSS</li>\n      <li>Add JavaScript</li>\n    </ul>\n  </body>\n</html>",
+      "expectedOutput": "Browser displays \"Hello, World!\", your paragraph, and a bulleted 3-item goal list.",
+      "lineExplanations": [
+        {
+          "line": "Lines 3–6",
+          "explanation": "<head> holds invisible metadata such as the browser tab title."
+        },
+        {
+          "line": "Lines 7–15",
+          "explanation": "<body> holds everything visible to visitors on the page."
+        },
+        {
+          "line": "Lines 10–14",
+          "explanation": "<ul> and <li> create a clean unordered bullet list."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Naming the file Index.HTML.txt",
+        "language": "bash",
+        "wrongCode": "index.html.txt",
+        "correctCode": "index.html",
+        "explanation": "Windows sometimes hides extensions; always verify inside VS Code that it ends with .html."
+      }
+    ],
+    "bestPractices": [
+      "Always name your main homepage file lowercase `index.html`."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l10-ex1",
+        "level": "Beginner",
+        "title": "Add a second heading",
+        "prompt": "Add an <h2>My Goals</h2> right above the <ul> list.",
+        "expectedOutput": "Subheading \"My Goals\" appears clearly above the bullet list.",
+        "hint": "Place <h2>My Goals</h2> before <ul>.",
+        "solutionLanguage": "html",
+        "solutionCode": "<h2>My Goals</h2>\n<ul>\n  <li>Learn HTML</li>\n</ul>",
+        "solutionExplanation": "<h2> creates a natural sub-section under <h1>."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l10-q1",
+        "question": "What is the standard filename for a website homepage?",
+        "options": [
+          "home.txt",
+          "index.html",
+          "page1.doc",
+          "main.css"
+        ],
+        "correctIndex": 1,
+        "explanation": "Web servers serve index.html automatically at the root URL."
+      },
+      {
+        "id": "fe1-l10-q2",
+        "question": "Which section holds the browser tab title?",
+        "options": [
+          "<body>",
+          "<head>",
+          "<footer>",
+          "<ul>"
+        ],
+        "correctIndex": 1,
+        "explanation": "<title> belongs inside <head>."
+      },
+      {
+        "id": "fe1-l10-q3",
+        "question": "Which tag contains all visible webpage elements?",
+        "options": [
+          "<body>",
+          "<head>",
+          "<meta>",
+          "<link>"
+        ],
+        "correctIndex": 0,
+        "explanation": "Only elements inside <body> render on the canvas."
+      },
+      {
+        "id": "fe1-l10-q4",
+        "question": "What VS Code Emmet shortcut generates HTML5 boilerplate?",
+        "options": [
+          "! then Tab",
+          "Ctrl+Z",
+          "F5",
+          "Shift+Delete"
+        ],
+        "correctIndex": 0,
+        "explanation": "Emmet expands ! into a valid HTML5 starter document."
+      },
+      {
+        "id": "fe1-l10-q5",
+        "question": "Which tag wraps each bullet inside a <ul>?",
+        "options": [
+          "<li>",
+          "<p>",
+          "<h1>",
+          "<br>"
+        ],
+        "correctIndex": 0,
+        "explanation": "<li> stands for list item."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why is <!doctype html> important?",
+        "answer": "It tells the browser to render using modern HTML5 standards mode instead of legacy quirks mode."
+      },
+      {
+        "question": "Difference between <head> and <body>?",
+        "answer": "<head> contains metadata (title, fonts, SEO); <body> contains visible user content."
+      },
+      {
+        "question": "Why set lang=\"en\" on <html>?",
+        "answer": "It helps screen readers pronounce text accurately and assists search engines."
+      }
+    ],
+    "quickNotes": [
+      "Homepage = index.html",
+      "<head> = metadata",
+      "<body> = visible page"
+    ],
+    "summary": "Congratulations—you just created and opened your very first website from scratch!"
+  },
+  "frontend/01/browser-developer-tools": {
+    "id": "frontend-phase-01-l11-browser-developer-tools",
+    "pathId": "frontend",
+    "phaseNumber": 1,
+    "lessonNumber": 11,
+    "slug": "browser-developer-tools",
+    "title": "Browser developer tools",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Use Elements, Console, and Network tabs to debug any webpage like a pro."
+    ],
+    "prerequisites": [
+      "Lesson 10: Creating the first website"
+    ],
+    "whatIsIt": [
+      "**Browser Developer Tools (DevTools)** are built-in inspection tools inside Chrome, Edge, and Firefox that let you inspect HTML/CSS, view JavaScript errors, and monitor network requests."
+    ],
+    "whyWeNeedIt": [
+      "Instead of guessing why a button shifted or an API failed, DevTools shows you the exact cause in seconds."
+    ],
+    "realWorldExample": [
+      "DevTools is a mechanic’s **diagnostic scanner** plugged directly into your running website."
+    ],
+    "conceptExplanation": [
+      "Start with three core tabs: **Elements** (inspect & tweak live HTML/CSS), **Console** (read errors & run quick JS), and **Network** (inspect HTTP status codes & payloads)."
+    ],
+    "diagram": {
+      "key": "devtools-panels",
+      "caption": "The three essential DevTools panels for frontend debugging: Elements, Console, Network.",
+      "explanation": "Tweak CSS safely in Elements first—refreshing resets temporary experiments cleanly."
+    },
+    "basicExample": {
+      "title": "Test a live message inside Console",
+      "problem": "Print a formatted log and a warning to practice reading console colors.",
+      "language": "javascript",
+      "filename": "console.js",
+      "code": "console.log(\"Page loaded cleanly\");\nconsole.warn(\"Check mobile padding!\");",
+      "expectedOutput": "White info log + yellow warning triangle inside DevTools Console.",
+      "playgroundLanguage": "javascript",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Standard informational log."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "Highlights potential issues in yellow without crashing the page."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Forgetting to copy DevTools CSS tweaks back into VS Code",
+        "language": "css",
+        "wrongCode": "/* Edit only in DevTools -> lost on refresh! */",
+        "correctCode": "/* Experiment in DevTools -> save final CSS in VS Code */",
+        "explanation": "DevTools edits live only in temporary browser memory."
+      }
+    ],
+    "bestPractices": [
+      "Open Console first whenever something on your page stops working."
+    ],
+    "exercises": [
+      {
+        "id": "fe1-l11-ex1",
+        "level": "Beginner",
+        "title": "Inspect an element",
+        "prompt": "Right-click this lesson heading, choose Inspect, and check its font size inside Computed styles.",
+        "expectedOutput": "Elements panel highlights the live <h1> tag.",
+        "hint": "Press F12 or right-click -> Inspect.",
+        "solutionLanguage": "bash",
+        "solutionCode": "Right-click -> Inspect -> Computed tab",
+        "solutionExplanation": "Computed shows the exact final CSS pixel value after all rules combine."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fe1-l11-q1",
+        "question": "Which DevTools tab displays JavaScript runtime errors?",
+        "options": [
+          "Console",
+          "Elements",
+          "History",
+          "Bookmarks"
+        ],
+        "correctIndex": 0,
+        "explanation": "Red errors appear directly in the Console tab."
+      },
+      {
+        "id": "fe1-l11-q2",
+        "question": "Which tab shows HTTP status codes like 200 or 404?",
+        "options": [
+          "Network",
+          "Sources",
+          "Audio",
+          "Print"
+        ],
+        "correctIndex": 0,
+        "explanation": "Network records every request and server response."
+      },
+      {
+        "id": "fe1-l11-q3",
+        "question": "Do CSS edits inside DevTools permanently save to your code file?",
+        "options": [
+          "No, refreshing resets them",
+          "Yes, always",
+          "Only in Safari",
+          "Only at midnight"
+        ],
+        "correctIndex": 0,
+        "explanation": "Copy final adjustments back into your VS Code files."
+      },
+      {
+        "id": "fe1-l11-q4",
+        "question": "Which shortcut commonly opens DevTools on Windows?",
+        "options": [
+          "F12",
+          "Ctrl+P",
+          "Alt+Tab",
+          "Ctrl+S"
+        ],
+        "correctIndex": 0,
+        "explanation": "F12 or Ctrl+Shift+I opens DevTools immediately."
+      },
+      {
+        "id": "fe1-l11-q5",
+        "question": "Which panel lets you preview mobile screen widths?",
+        "options": [
+          "Device Toolbar",
+          "Incognito",
+          "Downloads",
+          "Extensions"
+        ],
+        "correctIndex": 0,
+        "explanation": "Toggle the phone/tablet icon to inspect responsive layouts."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "How do you debug a broken API call on a webpage?",
+        "answer": "Open the Network tab, trigger the action, inspect the failed request’s URL, status code, request payload, and server response body."
+      },
+      {
+        "question": "What is the Computed panel in Elements?",
+        "answer": "It displays the final resolved CSS values (exact width, font-size, margin) after specificity and inheritance apply."
+      },
+      {
+        "question": "Why is Console.warn useful?",
+        "answer": "It flags suspicious states visually in yellow while letting execution continue normally."
+      }
+    ],
+    "quickNotes": [
+      "Elements = Live HTML/CSS",
+      "Console = JS Errors & Logs",
+      "Network = APIs & Status Codes"
+    ],
+    "summary": "You finished Frontend Phase 01! You now understand how the web works and have a real local setup with DevTools."
+  },
+  "python/02/variables": {
+    "id": "python-phase-02-l01-variables",
+    "pathId": "python",
+    "phaseNumber": 2,
+    "lessonNumber": 1,
+    "slug": "variables",
+    "title": "Variables in Python",
+    "difficulty": "Beginner",
+    "readTime": "12 min read",
+    "objectives": [
+      "Understand what a variable is and why programs store named values.",
+      "Create string, integer, and float variables using clear names.",
+      "Avoid Python’s case-sensitivity trap and debug NameError messages."
+    ],
+    "prerequisites": [
+      "Python Phase 01: Running your first Python program."
+    ],
+    "whatIsIt": [
+      "A **variable** is a name that refers to a value. It helps us store and reuse information in a program."
+    ],
+    "whyWeNeedIt": [
+      "Instead of typing the same student name or price dozens of times, you store it once in a variable. If the value changes later, you only update one line."
+    ],
+    "realWorldExample": [
+      "Imagine a **student record** containing a student’s name, age, and marks. Each piece of information has a clear label (variable name) connected to its stored value."
+    ],
+    "conceptExplanation": [
+      "In Python, you create a variable the moment you assign a value using `=`. You do not need to declare a type keyword first—Python figures out the type automatically from the value."
+    ],
+    "comparisonTable": {
+      "title": "Variable Table (Student Record Example)",
+      "headers": [
+        "Variable Name",
+        "Value",
+        "Data Type"
+      ],
+      "rows": [
+        [
+          "`name`",
+          "`\"Arhab\"`",
+          "`str` (text)"
+        ],
+        [
+          "`age`",
+          "`21`",
+          "`int` (whole number)"
+        ],
+        [
+          "`marks`",
+          "`85`",
+          "`int` (whole number)"
+        ]
+      ]
+    },
+    "diagram": {
+      "key": "python-variables",
+      "caption": "Three labeled variable names pointing directly to their values in memory.",
+      "explanation": "name points to \"Arhab\", age points to 21, and marks points to 85."
+    },
+    "syntax": {
+      "label": "Python variable assignment",
+      "language": "python",
+      "code": "variable_name = value"
+    },
+    "basicExample": {
+      "title": "Storing and printing a student record",
+      "problem": "Store a student’s name, age, and marks, then print each value on its own line.",
+      "language": "python",
+      "filename": "student_variables.py",
+      "code": "name = \"Arhab\"\nage = 21\nmarks = 85\n\nprint(name)\nprint(age)\nprint(marks)",
+      "expectedOutput": "Arhab\n21\n85",
+      "playgroundLanguage": "python",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "The variable name refers to the text \"Arhab\"."
+        },
+        {
+          "line": "Line 2",
+          "explanation": "The variable age refers to the integer 21."
+        },
+        {
+          "line": "Line 3",
+          "explanation": "The variable marks refers to the integer 85."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "A blank line separates the assignments from the output."
+        },
+        {
+          "line": "Line 5",
+          "explanation": "The print function displays the student’s name."
+        },
+        {
+          "line": "Line 6",
+          "explanation": "The print function displays the student’s age."
+        },
+        {
+          "line": "Line 7",
+          "explanation": "The print function displays the student’s marks."
+        }
+      ],
+      "executionFlow": [
+        "Python assigns \"Arhab\" to name, 21 to age, and 85 to marks.",
+        "print(name) outputs Arhab.",
+        "print(age) outputs 21.",
+        "print(marks) outputs 85."
+      ],
+      "whatIfChanged": "Change `marks = 85` to `marks = 95` and the third line of output becomes `95` automatically."
+    },
+    "practicalExample": {
+      "title": "Product total calculator",
+      "problem": "Calculate the total cost of buying 3 notebooks at 45 each.",
+      "language": "python",
+      "filename": "total_price.py",
+      "code": "product_name = \"Notebook\"\nproduct_price = 45\nproduct_quantity = 3\ntotal = product_price * product_quantity\nprint(f\"{product_name} total: {total}\")",
+      "expectedOutput": "Notebook total: 135",
+      "playgroundLanguage": "python",
+      "lineExplanations": [
+        {
+          "line": "Lines 1–3",
+          "explanation": "Store descriptive product details using snake_case names."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "Multiply price by quantity and store the result in total."
+        },
+        {
+          "line": "Line 5",
+          "explanation": "Print a friendly formatted summary using an f-string."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Case-sensitivity mismatch (`age` vs `Age`)",
+        "language": "python",
+        "wrongCode": "age = 21\nprint(Age)  # NameError: name 'Age' is not defined",
+        "correctCode": "age = 21\nprint(age)  # Output: 21",
+        "explanation": "Python is case-sensitive. The names `age` and `Age` are completely different."
+      },
+      {
+        "title": "Starting a variable name with a digit",
+        "language": "python",
+        "wrongCode": "1st_score = 90",
+        "correctCode": "first_score = 90",
+        "explanation": "Variable names must start with a letter or underscore, never a number."
+      }
+    ],
+    "bestPractices": [
+      "Use lowercase `snake_case` names like `product_price`.",
+      "Pick clear names that explain *what* the value represents.",
+      "Avoid overwriting built-in names like `list`, `sum`, or `str`."
+    ],
+    "exercises": [
+      {
+        "id": "py2-l1-ex1",
+        "level": "Beginner",
+        "title": "Product total price",
+        "prompt": "Create variables for a product name, product price, and product quantity. Calculate and print the total price.",
+        "expectedOutput": "Pen total price: 60",
+        "hint": "Multiply product_price * product_quantity.",
+        "solutionLanguage": "python",
+        "solutionCode": "product_name = \"Pen\"\nproduct_price = 15\nproduct_quantity = 4\ntotal_price = product_price * product_quantity\nprint(f\"{product_name} total price: {total_price}\")",
+        "solutionExplanation": "Multiplying the two numeric variables produces 60 and stores it in total_price."
+      },
+      {
+        "id": "py2-l1-ex2",
+        "level": "Beginner",
+        "title": "Store a favorite book",
+        "prompt": "Create variables `title` and `pages`, then print both on separate lines.",
+        "expectedOutput": "Clean Code\n464",
+        "hint": "Call print() twice.",
+        "solutionLanguage": "python",
+        "solutionCode": "title = \"Clean Code\"\npages = 464\nprint(title)\nprint(pages)",
+        "solutionExplanation": "Strings hold the book title while integers hold numeric page counts."
+      },
+      {
+        "id": "py2-l1-ex3",
+        "level": "Beginner",
+        "title": "Fix the typo bug",
+        "prompt": "Fix `score = 88` followed by `print(Score)`.",
+        "expectedOutput": "88",
+        "hint": "Match capitalization exactly.",
+        "solutionLanguage": "python",
+        "solutionCode": "score = 88\nprint(score)",
+        "solutionExplanation": "Python treats lowercase score and capitalized Score as distinct names."
+      },
+      {
+        "id": "py2-l1-ex4",
+        "level": "Intermediate",
+        "title": "Update a variable",
+        "prompt": "Start with `balance = 500`, add `250`, and print the updated balance.",
+        "expectedOutput": "750",
+        "hint": "balance = balance + 250",
+        "solutionLanguage": "python",
+        "solutionCode": "balance = 500\nbalance = balance + 250\nprint(balance)",
+        "solutionExplanation": "Reassignment re-points the name balance to the newly calculated value 750."
+      },
+      {
+        "id": "py2-l1-ex5",
+        "level": "Intermediate",
+        "title": "Swap two variables",
+        "prompt": "Swap `a = 10` and `b = 20` cleanly in one line and print both.",
+        "expectedOutput": "20 10",
+        "hint": "Use Python tuple unpacking: a, b = b, a",
+        "solutionLanguage": "python",
+        "solutionCode": "a, b = 10, 20\na, b = b, a\nprint(a, b)",
+        "solutionExplanation": "Python evaluates the right side first before assigning both names simultaneously."
+      },
+      {
+        "id": "py2-l1-ex6",
+        "level": "Challenge",
+        "title": "Rectangle perimeter & area",
+        "prompt": "Given `width = 8` and `height = 5`, print both area (40) and perimeter (26).",
+        "expectedOutput": "Area: 40\nPerimeter: 26",
+        "hint": "Perimeter = 2 * (width + height).",
+        "solutionLanguage": "python",
+        "solutionCode": "width = 8\nheight = 5\narea = width * height\nperimeter = 2 * (width + height)\nprint(f\"Area: {area}\")\nprint(f\"Perimeter: {perimeter}\")",
+        "solutionExplanation": "Parentheses ensure width and height add before multiplying by 2."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "py2-q1",
+        "question": "What is a variable in Python?",
+        "options": [
+          "A name referring to a stored value",
+          "A screen pixel",
+          "A comment",
+          "A loop"
+        ],
+        "correctIndex": 0,
+        "explanation": "Variables label values so you can reuse and update them."
+      },
+      {
+        "id": "py2-q2",
+        "question": "Are `age` and `Age` the same variable in Python?",
+        "options": [
+          "Yes",
+          "No—Python is case-sensitive",
+          "Only in functions",
+          "Only on Windows"
+        ],
+        "correctIndex": 1,
+        "explanation": "Different capitalization creates completely separate identifiers."
+      },
+      {
+        "id": "py2-q3",
+        "question": "Which is a VALID Python variable name?",
+        "options": [
+          "2score",
+          "student-name",
+          "student_name",
+          "class"
+        ],
+        "correctIndex": 2,
+        "explanation": "Names start with letters/underscores and avoid reserved keywords."
+      },
+      {
+        "id": "py2-q4",
+        "question": "What type is `marks = 85`?",
+        "options": [
+          "str",
+          "int",
+          "bool",
+          "list"
+        ],
+        "correctIndex": 1,
+        "explanation": "Whole numbers without decimals are integers (int)."
+      },
+      {
+        "id": "py2-q5",
+        "question": "What operator assigns a value to a variable?",
+        "options": [
+          "==",
+          "=",
+          "->",
+          ":"
+        ],
+        "correctIndex": 1,
+        "explanation": "Single = assigns; double == checks equality."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Is Python dynamically typed?",
+        "answer": "Yes—types belong to values/objects at runtime, so you can reassign a variable without declaring a type keyword first."
+      },
+      {
+        "question": "What is the difference between `=` and `==`?",
+        "answer": "`=` assigns a value to a name; `==` compares whether two values are equal."
+      },
+      {
+        "question": "Why prefer snake_case in Python?",
+        "answer": "PEP 8 recommends snake_case for variable and function names so Python code reads consistently everywhere."
+      }
+    ],
+    "quickNotes": [
+      "Variable = label pointing to a value",
+      "Python is case-sensitive (`age ≠ Age`)",
+      "Use clear `snake_case` names"
+    ],
+    "summary": "You learned how Python variables store values, how to avoid case-sensitivity bugs, and how to compute totals dynamically."
+  },
+  "python/01/what-is-python": {
+    "id": "python-phase-01-l01-what-is-python",
+    "pathId": "python",
+    "phaseNumber": 1,
+    "lessonNumber": 1,
+    "slug": "what-is-python",
+    "title": "What is Python?",
+    "difficulty": "Beginner",
+    "readTime": "8 min read",
+    "objectives": [
+      "Explain why Python is ideal for absolute beginners.",
+      "Name real-world areas powered by Python."
+    ],
+    "prerequisites": [
+      "Zero programming experience required."
+    ],
+    "whatIsIt": [
+      "**Python** is a clean, readable, high-level programming language created by Guido van Rossum. It reads almost like plain English."
+    ],
+    "whyWeNeedIt": [
+      "Python lets beginners focus on solving problems instead of wrestling with dense punctuation and boilerplate."
+    ],
+    "realWorldExample": [
+      "Python powers web backends (Instagram, Spotify), automation scripts, data analysis, and scientific computing."
+    ],
+    "conceptExplanation": [
+      "Python uses **indentation** (4 spaces) instead of curly braces `{}` to organize blocks of code cleanly."
+    ],
+    "diagram": {
+      "key": "python-interpreter",
+      "caption": "Python reads and executes your .py script line by line through the interpreter.",
+      "explanation": "No separate manual compile step is required before testing your code."
+    },
+    "basicExample": {
+      "title": "First taste of Python",
+      "problem": "Print a friendly welcome line.",
+      "language": "python",
+      "filename": "intro.py",
+      "code": "print(\"Hello from Python!\")",
+      "expectedOutput": "Hello from Python!",
+      "playgroundLanguage": "python",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Built-in print() displays text on screen."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Using capital Print()",
+        "language": "python",
+        "wrongCode": "Print(\"Hi\")",
+        "correctCode": "print(\"Hi\")",
+        "explanation": "Built-in functions are lowercase in Python."
+      }
+    ],
+    "bestPractices": [
+      "Save Python scripts with the `.py` extension and indent with 4 spaces."
+    ],
+    "exercises": [
+      {
+        "id": "py1-l1-ex1",
+        "level": "Beginner",
+        "title": "Print your goal",
+        "prompt": "Print \"I am learning Python\".",
+        "expectedOutput": "I am learning Python",
+        "hint": "Use lowercase print(\"...\").",
+        "solutionLanguage": "python",
+        "solutionCode": "print(\"I am learning Python\")",
+        "solutionExplanation": "Quotes wrap string text passed to print()."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "py1-q1",
+        "question": "What file extension do Python scripts use?",
+        "options": [
+          ".py",
+          ".js",
+          ".java",
+          ".css"
+        ],
+        "correctIndex": 0,
+        "explanation": "Python files end with .py."
+      },
+      {
+        "id": "py1-q2",
+        "question": "How does Python define code blocks?",
+        "options": [
+          "Curly braces {}",
+          "Indentation",
+          "Semicolons",
+          "Square brackets"
+        ],
+        "correctIndex": 1,
+        "explanation": "Consistent 4-space indentation groups statements."
+      },
+      {
+        "id": "py1-q3",
+        "question": "Which function prints output?",
+        "options": [
+          "echo()",
+          "print()",
+          "log()",
+          "write()"
+        ],
+        "correctIndex": 1,
+        "explanation": "print() writes directly to stdout."
+      },
+      {
+        "id": "py1-q4",
+        "question": "Is Python case-sensitive?",
+        "options": [
+          "Yes",
+          "No",
+          "Only on Linux",
+          "Only for numbers"
+        ],
+        "correctIndex": 0,
+        "explanation": "print() works while Print() raises a NameError."
+      },
+      {
+        "id": "py1-q5",
+        "question": "Who created Python?",
+        "options": [
+          "Guido van Rossum",
+          "Dennis Ritchie",
+          "James Gosling",
+          "Tim Berners-Lee"
+        ],
+        "correctIndex": 0,
+        "explanation": "Guido van Rossum released Python in 1991."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why is Python so popular for beginners and data science?",
+        "answer": "Readable syntax, a huge ecosystem (Pandas, NumPy), and rapid prototyping."
+      },
+      {
+        "question": "What is the Python interpreter?",
+        "answer": "The program that reads, translates, and runs your Python source code directly."
+      },
+      {
+        "question": "Why avoid mixing tabs and spaces?",
+        "answer": "Python raises a TabError because indentation defines program structure."
+      }
+    ],
+    "quickNotes": [
+      "Python = clean English-like syntax",
+      "Save as `.py`",
+      "Always indent with 4 spaces"
+    ],
+    "summary": "You now know what Python is, where it shines, and how to run your first print statement."
+  },
+  "python/01/first-python-program": {
+    "id": "python-phase-01-l06-first-python-program",
+    "pathId": "python",
+    "phaseNumber": 1,
+    "lessonNumber": 6,
+    "slug": "first-python-program",
+    "title": "First Python program",
+    "difficulty": "Beginner",
+    "readTime": "8 min read",
+    "objectives": [
+      "Write, save, and execute a multi-line Python script."
+    ],
+    "prerequisites": [
+      "Lesson 01: What is Python?"
+    ],
+    "whatIsIt": [
+      "A Python script executes top-to-bottom statements stored inside a `.py` file."
+    ],
+    "whyWeNeedIt": [
+      "Running files instead of one-off commands lets you save, edit, and share real programs."
+    ],
+    "realWorldExample": [
+      "Just like a grocery list saved on paper, a `.py` file saves instructions you can run anytime."
+    ],
+    "conceptExplanation": [
+      "Use `#` to leave helpful comments—Python completely ignores them when running."
+    ],
+    "basicExample": {
+      "title": "Welcome card script",
+      "problem": "Print a neat 3-line welcome banner.",
+      "language": "python",
+      "filename": "hello.py",
+      "code": "# My very first Python script\nprint(\"Welcome to CodeNest!\")\nprint(\"Python is fun.\")",
+      "expectedOutput": "Welcome to CodeNest!\nPython is fun.",
+      "playgroundLanguage": "python",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Comment ignored by Python, helpful for human readers."
+        },
+        {
+          "line": "Lines 2–3",
+          "explanation": "Display two clean lines of output."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Forgetting to close a quote",
+        "language": "python",
+        "wrongCode": "print(\"Hello)",
+        "correctCode": "print(\"Hello\")",
+        "explanation": "Every opening quote needs a matching closing quote."
+      }
+    ],
+    "bestPractices": [
+      "Name files clearly in lowercase with underscores (`hello_world.py`)."
+    ],
+    "exercises": [
+      {
+        "id": "py1-l6-ex1",
+        "level": "Beginner",
+        "title": "Print 3 facts",
+        "prompt": "Print your name, city, and current learning track.",
+        "expectedOutput": "Maya\nBengaluru\nPython",
+        "hint": "Use three print() statements.",
+        "solutionLanguage": "python",
+        "solutionCode": "print(\"Maya\")\nprint(\"Bengaluru\")\nprint(\"Python\")",
+        "solutionExplanation": "Each print() call starts on a new line automatically."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "py1-f-q1",
+        "question": "Which symbol starts a comment in Python?",
+        "options": [
+          "//",
+          "#",
+          "<!--",
+          "--"
+        ],
+        "correctIndex": 1,
+        "explanation": "# marks single-line comments in Python."
+      },
+      {
+        "id": "py1-f-q2",
+        "question": "Does Python run comments?",
+        "options": [
+          "Yes",
+          "No, it ignores them",
+          "Only on errors",
+          "Only twice"
+        ],
+        "correctIndex": 1,
+        "explanation": "Comments are strictly for humans reading the code."
+      },
+      {
+        "id": "py1-f-q3",
+        "question": "What command runs hello.py in a terminal?",
+        "options": [
+          "python3 hello.py",
+          "open hello.py",
+          "edit hello.py",
+          "save hello.py"
+        ],
+        "correctIndex": 0,
+        "explanation": "python3 invokes the Python interpreter on your script."
+      },
+      {
+        "id": "py1-f-q4",
+        "question": "Does print() automatically add a new line at the end?",
+        "options": [
+          "Yes",
+          "No",
+          "Only for numbers",
+          "Never"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each print() ends with a newline by default."
+      },
+      {
+        "id": "py1-f-q5",
+        "question": "Are blank lines allowed inside Python scripts?",
+        "options": [
+          "Yes—they improve readability",
+          "No, syntax error",
+          "Only at the end",
+          "Only inside quotes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Blank lines separate logical sections cleanly."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why write comments?",
+        "answer": "To explain *why* tricky logic exists—not to restate obvious lines."
+      },
+      {
+        "question": "How do you check which Python version is installed?",
+        "answer": "Run `python3 --version` in your terminal."
+      },
+      {
+        "question": "What happens on a SyntaxError?",
+        "answer": "Python refuses to run the file until the typo is fixed."
+      }
+    ],
+    "quickNotes": [
+      "# starts a comment",
+      "Run scripts with `python3 file.py`"
+    ],
+    "summary": "You wrote and executed a clean multi-line Python program ready for variables and data types."
+  },
+  "backend/01/what-is-backend-development": {
+    "id": "backend-phase-01-l01-what-is-backend-development",
+    "pathId": "backend",
+    "phaseNumber": 1,
+    "lessonNumber": 1,
+    "slug": "what-is-backend-development",
+    "title": "What is backend development?",
+    "difficulty": "Beginner",
+    "readTime": "10 min read",
+    "objectives": [
+      "Explain what happens behind the scenes on a server.",
+      "Trace Controller → Service → Repository → Database layers."
+    ],
+    "prerequisites": [
+      "No prior backend experience needed."
+    ],
+    "whatIsIt": [
+      "**Backend development** builds the server-side software that receives requests, verifies permissions, enforces business rules, and stores data permanently in databases."
+    ],
+    "whyWeNeedIt": [
+      "Without a backend, every user’s cart, account, and order would disappear the moment they cleared their browser or switched phones."
+    ],
+    "realWorldExample": [
+      "A **food-delivery kitchen**: the customer taps Order on the app (Frontend), and the kitchen verifies stock, prepares the order, and updates status (Backend)."
+    ],
+    "conceptExplanation": [
+      "Spring Boot backends organize code cleanly into layers so HTTP parsing, business rules, and SQL queries never tangle together."
+    ],
+    "diagram": {
+      "key": "rest-layers",
+      "caption": "Typical Spring Boot layered architecture from HTTP Controller to PostgreSQL.",
+      "explanation": "Each layer has one clear responsibility making code testable and maintainable."
+    },
+    "basicExample": {
+      "title": "Sample JSON returned by a backend API",
+      "problem": "Represent a product stored in a backend database cleanly as JSON.",
+      "language": "json",
+      "filename": "product.json",
+      "code": "{\n  \"id\": 101,\n  \"name\": \"Wireless Keyboard\",\n  \"price\": 2499.00,\n  \"inStock\": true\n}",
+      "expectedOutput": "Structured JSON object ready for React or mobile apps.",
+      "lineExplanations": [
+        {
+          "line": "Lines 1–6",
+          "explanation": "Key-value JSON pairs carry typed data cleanly across languages."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Writing raw SQL directly inside UI components",
+        "language": "java",
+        "wrongCode": "// Browser connecting directly to PostgreSQL",
+        "correctCode": "// Frontend -> REST API (Spring Boot) -> PostgreSQL",
+        "explanation": "Exposing database credentials publicly compromises every user’s data."
+      }
+    ],
+    "bestPractices": [
+      "Keep Controllers thin, business logic in Services, and data queries in Repositories."
+    ],
+    "exercises": [
+      {
+        "id": "be1-l1-ex1",
+        "level": "Beginner",
+        "title": "Identify backend responsibilities",
+        "prompt": "List 3 tasks the backend must handle during checkout.",
+        "expectedOutput": "1. Verify login\n2. Recompute total price\n3. Save order atomically",
+        "hint": "Think security, accuracy, and storage.",
+        "solutionLanguage": "bash",
+        "solutionCode": "1. Verify user auth\n2. Check stock & compute total\n3. Save order + payment record",
+        "solutionExplanation": "Critical financial and inventory rules always execute on the server."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "be1-q1",
+        "question": "What is the backend’s main responsibility?",
+        "options": [
+          "Picking button fonts",
+          "Enforcing rules, security, and persisting data",
+          "Adjusting screen brightness",
+          "Drawing SVGs"
+        ],
+        "correctIndex": 1,
+        "explanation": "Backends protect business logic and shared state."
+      },
+      {
+        "id": "be1-q2",
+        "question": "Which layer handles HTTP routes in Spring Boot?",
+        "options": [
+          "Controller",
+          "CSS File",
+          "PNG",
+          "HTML"
+        ],
+        "correctIndex": 0,
+        "explanation": "Controllers accept HTTP requests and return responses."
+      },
+      {
+        "id": "be1-q3",
+        "question": "Where do permanent app records live?",
+        "options": [
+          "In a database like PostgreSQL",
+          "In comments",
+          "In variable names",
+          "In browser tabs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Databases persist data reliably across restarts."
+      },
+      {
+        "id": "be1-q4",
+        "question": "What format do modern REST APIs commonly return?",
+        "options": [
+          "JSON",
+          "BMP",
+          "MP3",
+          "ZIP"
+        ],
+        "correctIndex": 0,
+        "explanation": "JSON is lightweight and supported everywhere."
+      },
+      {
+        "id": "be1-q5",
+        "question": "Why shouldn’t browsers query databases directly?",
+        "options": [
+          "Security credentials would be exposed publicly",
+          "Browsers dislike colors",
+          "JSON is too short",
+          "SQL only runs on Mondays"
+        ],
+        "correctIndex": 0,
+        "explanation": "APIs act as a secure gatekeeper protecting database access."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Why use layered architecture?",
+        "answer": "Separation of concerns makes testing, refactoring, and swapping databases much safer."
+      },
+      {
+        "question": "What is a REST API?",
+        "answer": "A clean HTTP interface exposing resources (like /products) via standard verbs (GET/POST/PUT/DELETE)."
+      },
+      {
+        "question": "Why recompute order totals on the server?",
+        "answer": "A malicious client could alter prices sent from the browser."
+      }
+    ],
+    "quickNotes": [
+      "Controller = HTTP",
+      "Service = Business Rules",
+      "Repository = Database Queries"
+    ],
+    "summary": "You now understand the core building blocks of modern backend engineering."
+  },
+  "backend/01/client-server-architecture": {
+    "id": "backend-phase-01-l02-client-server-architecture",
+    "pathId": "backend",
+    "phaseNumber": 1,
+    "lessonNumber": 2,
+    "slug": "client-server-architecture",
+    "title": "Client-server architecture",
+    "difficulty": "Beginner",
+    "readTime": "8 min read",
+    "objectives": [
+      "Trace end-to-end communication between React clients and Java servers."
+    ],
+    "prerequisites": [
+      "Lesson 01: What is backend development?"
+    ],
+    "whatIsIt": [
+      "A distributed pattern where thin **clients** request resources over HTTP and centralized **servers** process and respond."
+    ],
+    "whyWeNeedIt": [
+      "One Spring Boot backend can power web browsers, Android apps, and admin portals simultaneously."
+    ],
+    "realWorldExample": [
+      "ATMs (clients) across the city all securely query the same central bank servers."
+    ],
+    "conceptExplanation": [
+      "Clients stay stateless and lightweight; servers scale horizontally behind load balancers as traffic grows."
+    ],
+    "diagram": {
+      "key": "client-server",
+      "caption": "Request/response flow connecting frontend clients to backend servers.",
+      "explanation": "Consistent JSON contracts keep both sides cleanly decoupled."
+    },
+    "basicExample": {
+      "title": "Fetching a product by ID",
+      "problem": "Request a single resource cleanly using a path variable.",
+      "language": "http",
+      "filename": "get_product.http",
+      "code": "GET /api/products/101 HTTP/1.1\nHost: localhost:8080",
+      "expectedOutput": "HTTP/1.1 200 OK\n{\"id\": 101, \"name\": \"Wireless Keyboard\"}",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "Requests resource 101 inside the products collection."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Storing session state only in one server’s RAM",
+        "language": "java",
+        "wrongCode": "static Map<String, User> sessions = new HashMap<>();",
+        "correctCode": "// Use stateless JWTs or shared Redis/DB store",
+        "explanation": "Multiple server instances will not share local static maps."
+      }
+    ],
+    "bestPractices": [
+      "Design APIs statelessly so servers remain easy to restart and scale."
+    ],
+    "exercises": [
+      {
+        "id": "be1-l2-ex1",
+        "level": "Beginner",
+        "title": "Write a REST URL",
+        "prompt": "Write the endpoint to fetch user 42.",
+        "expectedOutput": "GET /api/users/42",
+        "hint": "Use plural noun /users/{id}.",
+        "solutionLanguage": "http",
+        "solutionCode": "GET /api/users/42",
+        "solutionExplanation": "Plural resource nouns keep REST paths predictable."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "be1-cs-q1",
+        "question": "Who initiates communication?",
+        "options": [
+          "Client",
+          "Server",
+          "Hard drive",
+          "Monitor"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clients send requests first."
+      },
+      {
+        "id": "be1-cs-q2",
+        "question": "Can one backend serve web + mobile clients?",
+        "options": [
+          "Yes",
+          "No",
+          "Only web",
+          "Only mobile"
+        ],
+        "correctIndex": 0,
+        "explanation": "Standard JSON APIs work with any client."
+      },
+      {
+        "id": "be1-cs-q3",
+        "question": "Why keep REST APIs stateless?",
+        "options": [
+          "Easy horizontal scaling",
+          "Longer passwords",
+          "Slower disks",
+          "Extra colors"
+        ],
+        "correctIndex": 0,
+        "explanation": "Any server instance can handle any request."
+      },
+      {
+        "id": "be1-cs-q4",
+        "question": "What port does Spring Boot use by default?",
+        "options": [
+          "8080",
+          "12",
+          "99",
+          "3"
+        ],
+        "correctIndex": 0,
+        "explanation": "Spring Boot starts Tomcat on port 8080."
+      },
+      {
+        "id": "be1-cs-q5",
+        "question": "What connects multiple servers under one domain?",
+        "options": [
+          "Load balancer",
+          "Keyboard",
+          "CSS grid",
+          "Git branch"
+        ],
+        "correctIndex": 0,
+        "explanation": "Load balancers spread incoming traffic evenly."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "What is statelessness in REST?",
+        "answer": "Every request contains all auth and context needed—servers do not rely on sticky in-memory sessions."
+      },
+      {
+        "question": "Vertical vs horizontal scaling?",
+        "answer": "Vertical buys a bigger machine; horizontal adds more server instances behind a load balancer."
+      },
+      {
+        "question": "Why use plural resource names?",
+        "answer": "`/api/products` and `/api/products/5` read cleanly and stay consistent across CRUD verbs."
+      }
+    ],
+    "quickNotes": [
+      "Clients ask, servers respond",
+      "Keep APIs stateless",
+      "Spring Boot default port: 8080"
+    ],
+    "summary": "You now understand how client-server systems scale reliably across real products."
+  },
+  "backend/01/http-methods": {
+    "id": "backend-phase-01-l04-http-methods",
+    "pathId": "backend",
+    "phaseNumber": 1,
+    "lessonNumber": 4,
+    "slug": "http-methods",
+    "title": "HTTP methods",
+    "difficulty": "Beginner",
+    "readTime": "9 min read",
+    "objectives": [
+      "Choose the exact right HTTP verb for every CRUD endpoint."
+    ],
+    "prerequisites": [
+      "Lesson 02: Client-server architecture"
+    ],
+    "whatIsIt": [
+      "**HTTP methods** tell the server *what action* the client wants to perform on a resource: read, create, replace, partially update, or delete."
+    ],
+    "whyWeNeedIt": [
+      "Consistent verbs make APIs predictable and help browsers/proxies know which requests are safe to retry."
+    ],
+    "realWorldExample": [
+      "Reading a library catalog = `GET`; adding a new book = `POST`; updating the title = `PATCH`; removing a damaged copy = `DELETE`."
+    ],
+    "conceptExplanation": [
+      "`GET`, `PUT`, and `DELETE` are **idempotent**—repeating the exact same request leaves the server in the same final state."
+    ],
+    "comparisonTable": {
+      "headers": [
+        "Method",
+        "Action",
+        "Safe?",
+        "Idempotent?"
+      ],
+      "rows": [
+        [
+          "**GET**",
+          "Read data",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "**POST**",
+          "Create new record",
+          "No",
+          "No"
+        ],
+        [
+          "**PUT**",
+          "Replace full record",
+          "No",
+          "Yes"
+        ],
+        [
+          "**PATCH**",
+          "Update partial fields",
+          "No",
+          "Usually"
+        ],
+        [
+          "**DELETE**",
+          "Remove record",
+          "No",
+          "Yes"
+        ]
+      ]
+    },
+    "basicExample": {
+      "title": "Creating a product via POST",
+      "problem": "Send JSON data to create a brand-new product.",
+      "language": "http",
+      "filename": "create_product.http",
+      "code": "POST /api/products HTTP/1.1\nContent-Type: application/json\n\n{ \"name\": \"USB-C Hub\", \"price\": 1299 }",
+      "expectedOutput": "HTTP/1.1 201 Created",
+      "lineExplanations": [
+        {
+          "line": "Line 1",
+          "explanation": "POST instructs the server to create a new product."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "JSON body carries the new product fields."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Using GET to delete a user",
+        "language": "http",
+        "wrongCode": "GET /api/users/5/delete",
+        "correctCode": "DELETE /api/users/5",
+        "explanation": "Browser prefetches or bots following GET links could wipe data accidentally."
+      }
+    ],
+    "bestPractices": [
+      "Return `201 Created` on POST creation and `204 No Content` (or `200 OK`) on DELETE."
+    ],
+    "exercises": [
+      {
+        "id": "be1-l4-ex1",
+        "level": "Beginner",
+        "title": "Pick the verb",
+        "prompt": "Which verb updates ONLY a user’s phone number?",
+        "expectedOutput": "PATCH /api/users/10",
+        "hint": "Partial update.",
+        "solutionLanguage": "http",
+        "solutionCode": "PATCH /api/users/10\n{ \"phone\": \"9876543210\" }",
+        "solutionExplanation": "PATCH modifies only supplied fields without overwriting the entire user."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "be1-hm-q1",
+        "question": "Which method reads data without changing state?",
+        "options": [
+          "GET",
+          "POST",
+          "DELETE",
+          "PATCH"
+        ],
+        "correctIndex": 0,
+        "explanation": "GET is strictly read-only."
+      },
+      {
+        "id": "be1-hm-q2",
+        "question": "Which status code fits creating a resource via POST?",
+        "options": [
+          "201 Created",
+          "404 Not Found",
+          "500 Error",
+          "301 Moved"
+        ],
+        "correctIndex": 0,
+        "explanation": "201 confirms a brand-new record was created."
+      },
+      {
+        "id": "be1-hm-q3",
+        "question": "Which method updates just a few fields?",
+        "options": [
+          "PATCH",
+          "GET",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "correctIndex": 0,
+        "explanation": "PATCH handles partial updates cleanly."
+      },
+      {
+        "id": "be1-hm-q4",
+        "question": "Is DELETE idempotent?",
+        "options": [
+          "Yes",
+          "No",
+          "Only in SQL",
+          "Only in Python"
+        ],
+        "correctIndex": 0,
+        "explanation": "Deleting an item twice leaves it deleted."
+      },
+      {
+        "id": "be1-hm-q5",
+        "question": "Should GET requests carry destructive actions?",
+        "options": [
+          "Never",
+          "Always",
+          "Sometimes",
+          "Yes on localhost"
+        ],
+        "correctIndex": 0,
+        "explanation": "GET must remain safe with no side effects."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "PUT vs PATCH?",
+        "answer": "PUT replaces the entire resource; PATCH modifies only the specified fields."
+      },
+      {
+        "question": "What does idempotent mean?",
+        "answer": "Calling the operation multiple times yields the same resulting state as calling it once."
+      },
+      {
+        "question": "Why is POST not idempotent?",
+        "answer": "Submitting POST /orders twice creates two separate orders unless guarded by an idempotency key."
+      }
+    ],
+    "quickNotes": [
+      "GET=Read",
+      "POST=Create",
+      "PUT=Replace",
+      "PATCH=Partial update",
+      "DELETE=Remove"
+    ],
+    "summary": "You can now design clean, RESTful CRUD endpoints using standard HTTP verbs."
+  },
+  "backend/02/variables": {
+    "id": "backend-phase-02-l05-variables",
+    "pathId": "backend",
+    "phaseNumber": 2,
+    "lessonNumber": 5,
+    "slug": "variables",
+    "title": "Variables in Java",
+    "difficulty": "Beginner",
+    "readTime": "11 min read",
+    "objectives": [
+      "Declare strongly typed Java variables cleanly.",
+      "Understand why Java checks types before your program runs."
+    ],
+    "prerequisites": [
+      "Backend Phase 02: First Java program"
+    ],
+    "whatIsIt": [
+      "In Java, a **variable** is a typed container holding a value in memory. You explicitly declare its **data type** (`String`, `int`, `double`, `boolean`) before using it."
+    ],
+    "whyWeNeedIt": [
+      "Static typing catches whole categories of mismatches—like putting text inside a price field—at compile time instead of crashing in front of customers."
+    ],
+    "realWorldExample": [
+      "Labeled kitchen jars: the **Rice** jar only accepts rice (`String`), while the **Weight** dial only accepts numbers (`double`)."
+    ],
+    "conceptExplanation": [
+      "Java distinguishes primitives (`int`, `double`, `boolean`) from reference types (`String`, objects)."
+    ],
+    "diagram": {
+      "key": "java-variables",
+      "caption": "Explicitly typed Java variables checked by the compiler before execution.",
+      "explanation": "Type labels keep large enterprise Spring Boot codebases predictable and safe."
+    },
+    "comparisonTable": {
+      "headers": [
+        "Type",
+        "Example Value",
+        "Use Case"
+      ],
+      "rows": [
+        [
+          "`int`",
+          "`21`",
+          "Counts, IDs, ages"
+        ],
+        [
+          "`double`",
+          "`49.99`",
+          "Measurements (use BigDecimal for real money)"
+        ],
+        [
+          "`boolean`",
+          "`true`",
+          "Flags & status checks"
+        ],
+        [
+          "`String`",
+          "`\"Arhab\"`",
+          "Names, emails, messages"
+        ]
+      ]
+    },
+    "syntax": {
+      "label": "Java variable syntax",
+      "language": "java",
+      "code": "DataType variableName = value;"
+    },
+    "basicExample": {
+      "title": "Student record in Java",
+      "problem": "Store and print a student’s name, age, and active status.",
+      "language": "java",
+      "filename": "StudentVariables.java",
+      "code": "public class StudentVariables {\n  public static void main(String[] args) {\n    String name = \"Arhab\";\n    int age = 21;\n    boolean active = true;\n    System.out.println(name + \" (\" + age + \") - active: \" + active);\n  }\n}",
+      "expectedOutput": "Arhab (21) - active: true",
+      "lineExplanations": [
+        {
+          "line": "Line 3",
+          "explanation": "Declares a String variable holding \"Arhab\"."
+        },
+        {
+          "line": "Line 4",
+          "explanation": "Declares a 32-bit integer age."
+        },
+        {
+          "line": "Line 5",
+          "explanation": "Declares a boolean flag active."
+        },
+        {
+          "line": "Line 6",
+          "explanation": "Prints the formatted record to the console."
+        }
+      ]
+    },
+    "commonMistakes": [
+      {
+        "title": "Assigning text to an int",
+        "language": "java",
+        "wrongCode": "int age = \"21\"; // Compile error!",
+        "correctCode": "int age = 21;",
+        "explanation": "Quotes create a String, which cannot fit inside an int variable."
+      }
+    ],
+    "bestPractices": [
+      "Use `camelCase` for Java variable names (`studentAge`, `totalPrice`).",
+      "Declare `final` for values that should never change."
+    ],
+    "exercises": [
+      {
+        "id": "be2-v-ex1",
+        "level": "Beginner",
+        "title": "Product info in Java",
+        "prompt": "Declare String productName, int qty, and double unitPrice, then print the total.",
+        "expectedOutput": "Notebook total: 135.0",
+        "hint": "Multiply qty * unitPrice.",
+        "solutionLanguage": "java",
+        "solutionCode": "String productName = \"Notebook\";\nint qty = 3;\ndouble unitPrice = 45.0;\nSystem.out.println(productName + \" total: \" + (qty * unitPrice));",
+        "solutionExplanation": "Parentheses compute multiplication before string concatenation."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "be2-v-q1",
+        "question": "Which type stores whole numbers in Java?",
+        "options": [
+          "String",
+          "int",
+          "boolean",
+          "char"
+        ],
+        "correctIndex": 1,
+        "explanation": "int stores 32-bit signed integers."
+      },
+      {
+        "id": "be2-v-q2",
+        "question": "Which quotes wrap a Java String?",
+        "options": [
+          "Double quotes \"\"",
+          "Single quotes ''",
+          "Backticks ``",
+          "None"
+        ],
+        "correctIndex": 0,
+        "explanation": "Double quotes create Strings; single quotes create single char values."
+      },
+      {
+        "id": "be2-v-q3",
+        "question": "Which keyword prevents reassignment?",
+        "options": [
+          "final",
+          "open",
+          "free",
+          "var"
+        ],
+        "correctIndex": 0,
+        "explanation": "final turns a variable into a constant."
+      },
+      {
+        "id": "be2-v-q4",
+        "question": "Naming convention for Java variables?",
+        "options": [
+          "camelCase",
+          "SCREAMING_CASE",
+          "kebab-case",
+          "Spaces"
+        ],
+        "correctIndex": 0,
+        "explanation": "Java uses lower camelCase for local variables and fields."
+      },
+      {
+        "id": "be2-v-q5",
+        "question": "When does Java check variable types?",
+        "options": [
+          "At compile time",
+          "Never",
+          "After deployment",
+          "Inside CSS"
+        ],
+        "correctIndex": 0,
+        "explanation": "javac rejects type mismatches before the program even runs."
+      }
+    ],
+    "interviewQuestions": [
+      {
+        "question": "Static vs dynamic typing?",
+        "answer": "Java checks declared types at compile time; Python checks object types dynamically at runtime."
+      },
+      {
+        "question": "Why use BigDecimal instead of double for money?",
+        "answer": "Binary floating point introduces tiny rounding errors (like 0.1 + 0.2 = 0.30000000000000004)."
+      },
+      {
+        "question": "What does `final` mean on a primitive variable?",
+        "answer": "Its assigned value can never be changed again."
+      }
+    ],
+    "quickNotes": [
+      "Declare type before name (`int age = 21;`)",
+      "Use `camelCase`",
+      "Use `final` for constants"
+    ],
+    "summary": "You can now declare and safely print strongly typed variables inside Java programs."
+  }
+}

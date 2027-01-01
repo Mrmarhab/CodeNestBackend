@@ -1,0 +1,1971 @@
+[
+  {
+    "id": "python-fundamentals",
+    "slug": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "shortTag": "Py",
+    "shortTagColor": "text-primary",
+    "difficulty": "Beginner",
+    "category": "programming",
+    "description": "Variables, control flow, functions, and Pythonic data structures from scratch.",
+    "fullDescription": "Learn variables, loops, functions, and clean Pythonic problem solving.",
+    "lessonCount": 24,
+    "duration": "6h 30m",
+    "durationMinutes": 390,
+    "popularity": 98,
+    "createdOrder": 5,
+    "featured": true,
+    "artworkKey": "python",
+    "defaultLessonId": "py-2-1",
+    "chapters": [
+      {
+        "id": "ch-1",
+        "title": "1. Getting Started",
+        "defaultOpen": true,
+        "lessonIds": [
+          "py-1-1",
+          "py-1-2"
+        ]
+      },
+      {
+        "id": "ch-2",
+        "title": "2. Core Syntax & Types",
+        "defaultOpen": true,
+        "lessonIds": [
+          "py-2-1",
+          "py-2-2",
+          "py-2-3",
+          "py-2-4"
+        ]
+      },
+      {
+        "id": "ch-3",
+        "title": "3. Control Flow",
+        "defaultOpen": false,
+        "lessonIds": [
+          "py-3-1",
+          "py-3-2"
+        ]
+      }
+    ],
+    "lessons": {
+      "py-1-1": {
+        "id": "py-1-1",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-1",
+        "number": "1.1",
+        "title": "Introduction to Python",
+        "readTime": "6 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Python is a high-level, interpreted programming language celebrated for its readable syntax and expressive standard library. It powers web backends, automation scripts, data science notebooks, and systems tooling.",
+          "Because Python emphasizes whitespace indentation instead of curly braces, beginners can focus on core algorithmic thinking from their very first line of code."
+        ],
+        "sectionTitle": "Your First Python Program",
+        "sectionDescription": "The built-in print() function writes text or computed values directly to standard output.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "hello.py",
+            "code": "# Your first Python script\ngreeting = \"Welcome to CodeNest!\"\nprint(greeting)\nprint(\"Python version: 3.12\")",
+            "defaultOutput": "Welcome to CodeNest!\nPython version: 3.12"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "hello.js",
+            "code": "// Equivalent in modern JavaScript\nconst greeting = \"Welcome to CodeNest!\";\nconsole.log(greeting);\nconsole.log(\"Runtime: ES2025\");",
+            "defaultOutput": "Welcome to CodeNest!\nRuntime: ES2025"
+          }
+        ],
+        "infoCallout": {
+          "title": "Readability is a core design goal",
+          "body": "Python follows the principle \"There should be one obvious way to do it,\" making team codebases straightforward to review and maintain."
+        },
+        "rulesTitle": "Why Start With Python?",
+        "rules": [
+          {
+            "text": "Minimal boilerplate lets you test ideas in seconds."
+          },
+          {
+            "text": "Rich built-in collections such as lists, tuples, sets, and dictionaries.",
+            "code": "list",
+            "codeTone": "primary"
+          },
+          {
+            "text": "Consistent error tracebacks that pinpoint the exact line and issue."
+          }
+        ],
+        "warningCallout": {
+          "title": "Indentation matters in Python",
+          "body": "Always use 4 spaces per indentation level and avoid mixing tabs with spaces inside the same file."
+        },
+        "practice": {
+          "duration": "4 min",
+          "prompt": "Assign your favorite language to a variable named lang and print a greeting using an f-string.",
+          "starterCode": "lang = \"Python\"\nprint(f\"I am learning {lang} on CodeNest!\")",
+          "language": "python",
+          "filename": "intro_practice.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "First program"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Why Python?"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Installing & Running Code",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-1-2"
+          },
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which function prints output to the terminal in Python?",
+            "options": [
+              "console.log()",
+              "print()",
+              "echo()",
+              "System.out.println()"
+            ],
+            "correctIndex": 1,
+            "explanation": "Python uses the built-in print() function to display output."
+          }
+        ]
+      },
+      "py-1-2": {
+        "id": "py-1-2",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-1",
+        "number": "1.2",
+        "title": "Installing & Running Code",
+        "readTime": "7 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Python scripts live in plain text files ending in the .py extension. You can execute them directly from a terminal, an IDE, or an interactive REPL session.",
+          "Always verify your active interpreter version before installing packages or creating a virtual environment."
+        ],
+        "sectionTitle": "Running Calculations in Python",
+        "sectionDescription": "Use Python interactively to evaluate expressions and inspect formatted results immediately.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "setup_check.py",
+            "code": "hours_per_day = 2\ndays_per_week = 5\ntotal_hours = hours_per_day * days_per_week\nprint(f\"Weekly study hours: {total_hours}\")",
+            "defaultOutput": "Weekly study hours: 10"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "setup_check.js",
+            "code": "const hoursPerDay = 2;\nconst daysPerWeek = 5;\nconst totalHours = hoursPerDay * daysPerWeek;\nconsole.log(`Weekly study hours: ${totalHours}`);",
+            "defaultOutput": "Weekly study hours: 10"
+          }
+        ],
+        "infoCallout": {
+          "title": "Use virtual environments per project",
+          "body": "Running python3 -m venv .venv keeps dependencies isolated so different courses and projects never conflict."
+        },
+        "rulesTitle": "Recommended Workflow",
+        "rules": [
+          {
+            "text": "Check version with python3 --version before starting."
+          },
+          {
+            "text": "Create a dedicated folder for each lesson exercise."
+          },
+          {
+            "text": "Save files with descriptive lowercase names ending in .py."
+          }
+        ],
+        "warningCallout": {
+          "title": "Keep system Python clean",
+          "body": "Avoid installing third-party packages globally; always activate a virtual environment first."
+        },
+        "practice": {
+          "duration": "5 min",
+          "prompt": "Calculate how many minutes are in a 6-hour coding session and print the result.",
+          "starterCode": "hours = 6\nminutes = hours * 60\nprint(f\"Total minutes: {minutes}\")",
+          "language": "python",
+          "filename": "study_timer.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Running scripts"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Workflow"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Introduction to Python",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-1-1"
+          },
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which file extension is used for Python source files?",
+            "options": [
+              ".pt",
+              ".py",
+              ".python",
+              ".px"
+            ],
+            "correctIndex": 1,
+            "explanation": "Standard Python source modules use the .py extension."
+          }
+        ]
+      },
+      "py-2-1": {
+        "id": "py-2-1",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-2",
+        "number": "2.1",
+        "title": "Python Variables",
+        "readTime": "8 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "In Python, a variable is a named reference attached to an object stored in memory. Unlike statically typed languages such as C or Java, Python does not require you to declare a variable’s type before assigning a value.",
+          "The type is inferred automatically at runtime based on the object on the right side of the = assignment operator."
+        ],
+        "sectionTitle": "Creating and Reassigning Variables",
+        "sectionDescription": "You create a variable the moment you assign a value to it. Because Python is dynamically typed, a variable can also be reassigned to a different data type later, though keeping types consistent is a best practice.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "variables.py",
+            "code": "# Assigning variables of different types\nstudent_name = \"Maya Lin\"\ncompleted_lessons = 14\nis_enrolled = True\n\nprint(f\"{student_name} finished {completed_lessons} lessons.\")",
+            "defaultOutput": "Maya Lin finished 14 lessons."
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "variables.js",
+            "code": "// Equivalent in modern JavaScript\nconst studentName = \"Maya Lin\";\nlet completedLessons = 14;\nconst isEnrolled = true;\n\nconsole.log(`${studentName} finished ${completedLessons} lessons.`);",
+            "defaultOutput": "Maya Lin finished 14 lessons."
+          }
+        ],
+        "infoCallout": {
+          "title": "Use descriptive snake_case names",
+          "body": "PEP 8 recommends lowercase words separated by underscores (such as total_score) for variables and functions.",
+          "inlineCode": "total_score"
+        },
+        "rulesTitle": "Variable Naming Rules",
+        "rules": [
+          {
+            "text": "Must start with a letter (a-z, A-Z) or an underscore (_)."
+          },
+          {
+            "text": "Cannot start with a digit (2nd_place raises a SyntaxError).",
+            "code": "2nd_place",
+            "codeTone": "error"
+          },
+          {
+            "text": "Variable names are case-sensitive (count and Count are distinct).",
+            "code": "count",
+            "codeTone": "default"
+          },
+          {
+            "text": "Cannot reuse reserved Python keywords such as class, return, or for.",
+            "code": "return",
+            "codeTone": "primary"
+          }
+        ],
+        "tableTitle": "Valid vs. Invalid Identifiers",
+        "tableHeaders": [
+          "Identifier",
+          "Status",
+          "Reason"
+        ],
+        "tableRows": [
+          {
+            "identifier": "user_age",
+            "status": "Valid",
+            "reason": "Follows snake_case convention"
+          },
+          {
+            "identifier": "_internal_id",
+            "status": "Valid",
+            "reason": "Leading underscore indicates internal use"
+          },
+          {
+            "identifier": "1st_attempt",
+            "status": "Invalid",
+            "reason": "Cannot begin with a number"
+          }
+        ],
+        "warningCallout": {
+          "title": "Avoid shadowing built-in names",
+          "body": "Never name a variable list, str, or sum, as doing so overrides Python’s built-in functions in the current scope."
+        },
+        "practice": {
+          "duration": "5 min",
+          "prompt": "Create two variables width = 8 and height = 5, compute their area in a variable named area, and print the result.",
+          "starterCode": "width = 8\nheight = 5\narea = width * height\nprint(f\"Area: {area}\")",
+          "language": "python",
+          "filename": "rectangle_area.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "What is a variable?"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Creating variables"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Naming rules"
+          },
+          {
+            "id": "valid-examples",
+            "label": "Valid identifiers"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Python Type Casting",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-3"
+          },
+          {
+            "label": "Numbers & Strings",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-2"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "py-var-1",
+            "prompt": "Which of the following is a valid Python variable name?",
+            "options": [
+              "2nd_score",
+              "total-score",
+              "_user_score",
+              "return"
+            ],
+            "correctIndex": 2,
+            "explanation": "Identifiers may start with an underscore or letter and cannot contain hyphens or match reserved keywords."
+          },
+          {
+            "id": "py-var-2",
+            "prompt": "Which naming style does PEP 8 recommend for Python variables?",
+            "options": [
+              "camelCase",
+              "PascalCase",
+              "snake_case",
+              "SCREAMING-KEBAB"
+            ],
+            "correctIndex": 2,
+            "explanation": "PEP 8 recommends lowercase words separated by underscores (snake_case)."
+          },
+          {
+            "id": "py-var-3",
+            "prompt": "Why should you avoid naming a variable `list`?",
+            "options": [
+              "It causes a SyntaxError",
+              "It shadows Python’s built-in list() function",
+              "Variables cannot be four letters long",
+              "It makes the variable immutable"
+            ],
+            "correctIndex": 1,
+            "explanation": "Assigning to `list` overrides the built-in `list` type within the current scope."
+          }
+        ]
+      },
+      "py-2-2": {
+        "id": "py-2-2",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-2",
+        "number": "2.2",
+        "title": "Numbers & Strings",
+        "readTime": "9 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Python represents whole numbers as int, decimals as float, and Unicode text as immutable str objects.",
+          "Formatted string literals (f-strings) provide the cleanest way to combine variables and expressions into readable output."
+        ],
+        "sectionTitle": "Working with Numeric & Text Values",
+        "sectionDescription": "Arithmetic operators follow standard precedence, and strings support indexing, slicing, and case transformation methods.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "types_demo.py",
+            "code": "price = 29.5\nquantity = 3\ntotal = price * quantity\nlabel = \"starter pack\"\nprint(f\"{label.upper()} total: ${total}\")",
+            "defaultOutput": "STARTER PACK total: $88.5"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "types_demo.js",
+            "code": "const price = 29.5;\nconst quantity = 3;\nconst total = price * quantity;\nconst label = \"starter pack\";\nconsole.log(`${label.toUpperCase()} total: $${total}`);",
+            "defaultOutput": "STARTER PACK total: $88.5"
+          }
+        ],
+        "infoCallout": {
+          "title": "Strings are immutable",
+          "body": "Methods like label.upper() return a new string without modifying the original object stored in label."
+        },
+        "rulesTitle": "Key Type Behaviors",
+        "rules": [
+          {
+            "text": "Single division (/) always produces a float result."
+          },
+          {
+            "text": "Floor division (//) discards the fractional remainder."
+          },
+          {
+            "text": "Strings can be wrapped in single or double quotes consistently."
+          }
+        ],
+        "warningCallout": {
+          "title": "Watch out for float precision",
+          "body": "Binary floating-point arithmetic can produce values like 0.30000000000000004. Use round() or Decimal for currency."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Compute the average of 3 exam scores (84, 91, 95) and print the formatted average.",
+          "starterCode": "avg = (84 + 91 + 95) / 3\nprint(f\"Average score: {avg}\")",
+          "language": "python",
+          "filename": "scores.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Numeric & text"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Key behaviors"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          },
+          {
+            "label": "Type Casting",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-3"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "What type does 10 / 2 return in Python 3?",
+            "options": [
+              "int",
+              "float",
+              "str",
+              "bool"
+            ],
+            "correctIndex": 1,
+            "explanation": "True division (/) always returns a float (5.0) in Python 3."
+          }
+        ]
+      },
+      "py-2-3": {
+        "id": "py-2-3",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-2",
+        "number": "2.3",
+        "title": "Type Casting",
+        "readTime": "6 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Type casting converts a value from one data type to another explicitly using constructor functions like int(), float(), and str().",
+          "Because user input arrives as text, explicit conversion is essential before performing arithmetic."
+        ],
+        "sectionTitle": "Converting Between Types Safely",
+        "sectionDescription": "Wrap numeric text in int() or float() before adding numbers to avoid TypeError exceptions.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "casting.py",
+            "code": "raw_count = \"42\"\ncount = int(raw_count)\nprint(type(raw_count))\nprint(type(count))\nprint(f\"Next number: {count + 1}\")",
+            "defaultOutput": "<class 'str'>\n<class 'int'>\nNext number: 43"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "casting.js",
+            "code": "const rawCount = \"42\";\nconst count = Number(rawCount);\nconsole.log(typeof rawCount);\nconsole.log(typeof count);\nconsole.log(`Next number: ${count + 1}`);",
+            "defaultOutput": "string\nnumber\nNext number: 43"
+          }
+        ],
+        "infoCallout": {
+          "title": "Prefer explicit conversions",
+          "body": "Python refuses to implicitly concatenate strings and integers with +, preventing subtle bugs common in loosely typed languages."
+        },
+        "rulesTitle": "Common Casting Functions",
+        "rules": [
+          {
+            "text": "int(\"12\") converts a numeric string to an integer."
+          },
+          {
+            "text": "float(\"3.14\") parses decimal text into a floating-point number."
+          },
+          {
+            "text": "str(2026) converts a number into displayable text."
+          }
+        ],
+        "warningCallout": {
+          "title": "Handle invalid strings gracefully",
+          "body": "Calling int(\"hello\") raises a ValueError. Always validate user input before converting."
+        },
+        "practice": {
+          "duration": "4 min",
+          "prompt": "Convert raw_price = \"19\" to an int, multiply by 4, and print the total.",
+          "starterCode": "raw_price = \"19\"\ntotal = int(raw_price) * 4\nprint(f\"Total: {total}\")",
+          "language": "python",
+          "filename": "cast_practice.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Safe conversion"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Functions"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          },
+          {
+            "label": "User Input & Formatting",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-4"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "What happens when you call int(\"15.5\") in Python?",
+            "options": [
+              "Returns 15",
+              "Returns 16",
+              "Raises a ValueError",
+              "Returns \"15\""
+            ],
+            "correctIndex": 2,
+            "explanation": "int() expects a base-10 integer literal string; convert via int(float(\"15.5\")) first."
+          }
+        ]
+      },
+      "py-2-4": {
+        "id": "py-2-4",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-2",
+        "number": "2.4",
+        "title": "User Input & Formatting",
+        "readTime": "7 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Command-line tools become interactive when they accept input and present clear formatted output back to the user.",
+          "F-strings support expressions, padding, and precision specifiers right inside curly braces."
+        ],
+        "sectionTitle": "Building Clean Formatted Summaries",
+        "sectionDescription": "Combine variables cleanly into readable status lines without messy string concatenation.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "formatting.py",
+            "code": "learner = \"Tomas Rivera\"\nstreak = 12\ncompletion = 75\nprint(f\"{learner} | Streak: {streak} days | Progress: {completion}%\")",
+            "defaultOutput": "Tomas Rivera | Streak: 12 days | Progress: 75%"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "formatting.js",
+            "code": "const learner = \"Tomas Rivera\";\nconst streak = 12;\nconst completion = 75;\nconsole.log(`${learner} | Streak: ${streak} days | Progress: ${completion}%`);",
+            "defaultOutput": "Tomas Rivera | Streak: 12 days | Progress: 75%"
+          }
+        ],
+        "infoCallout": {
+          "title": "Trim whitespace with .strip()",
+          "body": "Calling name.strip() cleans stray leading and trailing spaces from terminal or form input."
+        },
+        "rulesTitle": "Formatting Guidelines",
+        "rules": [
+          {
+            "text": "Use f-strings over % formatting for modern Python 3.6+ code."
+          },
+          {
+            "text": "Sanitize whitespace with .strip() before comparing strings."
+          },
+          {
+            "text": "Keep format expressions concise; extract complex logic to a variable first."
+          }
+        ],
+        "warningCallout": {
+          "title": "input() always returns a string",
+          "body": "Even if a user types 42, input() returns \"42\". Cast it explicitly before doing math."
+        },
+        "practice": {
+          "duration": "5 min",
+          "prompt": "Print a formatted summary line containing your course name and target completion week.",
+          "starterCode": "course = \"Python Fundamentals\"\nweeks = 4\nprint(f\"Goal: finish {course} in {weeks} weeks.\")",
+          "language": "python",
+          "filename": "goal.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Summaries"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Guidelines"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Type Casting",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-3"
+          },
+          {
+            "label": "Conditional Statements",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-3-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which method removes leading and trailing spaces from a string?",
+            "options": [
+              ".trim()",
+              ".strip()",
+              ".clean()",
+              ".slice()"
+            ],
+            "correctIndex": 1,
+            "explanation": "Python strings use .strip() to remove whitespace at both ends."
+          }
+        ]
+      },
+      "py-3-1": {
+        "id": "py-3-1",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-3",
+        "number": "3.1",
+        "title": "Conditional Statements",
+        "readTime": "8 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Conditionals allow your program to branch dynamically based on boolean expressions using if, elif, and else.",
+          "Combined with comparison operators (==, !=, <, >), they express decision rules cleanly."
+        ],
+        "sectionTitle": "Evaluating Boolean Expressions",
+        "sectionDescription": "Test expressions directly to see how Python evaluates equality and ordering comparisons.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "conditions.py",
+            "code": "score = 92\npassed = score >= 70\nhonors = score >= 90\nprint(f\"Passed: {passed}, Honors: {honors}\")",
+            "defaultOutput": "Passed: True, Honors: True"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "conditions.js",
+            "code": "const score = 92;\nif (score >= 90) {\n  console.log(\"Passed with Honors\");\n} else if (score >= 70) {\n  console.log(\"Passed\");\n} else {\n  console.log(\"Review needed\");\n}",
+            "defaultOutput": "Passed with Honors"
+          }
+        ],
+        "infoCallout": {
+          "title": "Prefer truthy/falsy idioms sparingly",
+          "body": "Explicit checks like if count == 0: communicate intent more clearly than relying on implicit falsiness for numbers."
+        },
+        "rulesTitle": "Comparison Operators",
+        "rules": [
+          {
+            "text": "Use == for equality comparison and = for variable assignment."
+          },
+          {
+            "text": "Chain comparisons naturally like 0 <= score <= 100."
+          },
+          {
+            "text": "Combine conditions with readable keywords: and, or, not."
+          }
+        ],
+        "warningCallout": {
+          "title": "Do not confuse == with is",
+          "body": "Use == to compare values; reserve `is` strictly for checking identity with None."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Write a JavaScript conditional that checks temperature and prints whether to wear a jacket.",
+          "starterCode": "const temp = 14;\nif (temp < 18) {\n  console.log(\"Bring a jacket\");\n} else {\n  console.log(\"Light shirt is fine\");\n}",
+          "language": "javascript",
+          "filename": "weather.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Boolean checks"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Operators"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "For & While Loops",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-3-2"
+          },
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which operator tests value equality in Python?",
+            "options": [
+              "=",
+              "==",
+              "===",
+              "is"
+            ],
+            "correctIndex": 1,
+            "explanation": "Use == to compare whether two values are equal."
+          }
+        ]
+      },
+      "py-3-2": {
+        "id": "py-3-2",
+        "courseId": "python-fundamentals",
+        "chapterId": "ch-3",
+        "number": "3.2",
+        "title": "For & While Loops",
+        "readTime": "9 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Loops repeat a block of logic across collections or numeric ranges without duplicating code.",
+          "Use a for loop when the iteration count or sequence is known, and a while loop when waiting for a condition to become false."
+        ],
+        "sectionTitle": "Iterating Over Ranges",
+        "sectionDescription": "The range(start, stop) helper generates consecutive integers without storing an entire list in memory.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "loops.py",
+            "code": "for step in range(1, 5):\n    print(f\"Step {step} complete\")",
+            "defaultOutput": "Step 1 complete\nStep 2 complete\nStep 3 complete\nStep 4 complete"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "loops.js",
+            "code": "for (let step = 1; step <= 4; step++) {\n  console.log(`Step ${step} complete`);\n}",
+            "defaultOutput": "Step 1 complete\nStep 2 complete\nStep 3 complete\nStep 4 complete"
+          }
+        ],
+        "infoCallout": {
+          "title": "range(stop) is exclusive of stop",
+          "body": "range(1, 5) produces 1, 2, 3, and 4 — stopping right before 5."
+        },
+        "rulesTitle": "Loop Best Practices",
+        "rules": [
+          {
+            "text": "Use descriptive loop variable names instead of generic single letters when clarity helps."
+          },
+          {
+            "text": "Avoid mutating a list while iterating over it directly."
+          },
+          {
+            "text": "Ensure every while loop makes measurable progress toward its exit condition."
+          }
+        ],
+        "warningCallout": {
+          "title": "Guard against infinite loops",
+          "body": "A while loop whose condition never changes will hang your program until interrupted."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Print the first 5 squares (1, 4, 9, 16, 25) using a loop.",
+          "starterCode": "for i in range(1, 6):\n    print(f\"{i} squared = {i * i}\")",
+          "language": "python",
+          "filename": "squares.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Ranges"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Best practices"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Conditional Statements",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-3-1"
+          },
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which numbers does range(3) generate?",
+            "options": [
+              "1, 2, 3",
+              "0, 1, 2",
+              "0, 1, 2, 3",
+              "1, 2"
+            ],
+            "correctIndex": 1,
+            "explanation": "range(3) starts at 0 and stops before 3."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "modern-javascript",
+    "slug": "modern-javascript",
+    "title": "Modern JavaScript",
+    "shortTag": "JS",
+    "shortTagColor": "text-warning",
+    "difficulty": "Beginner",
+    "category": "web",
+    "description": "Master closures, promises, async/await, and interactive DOM programming.",
+    "fullDescription": "Async/await, closures, DOM manipulation, and browser APIs explained clearly.",
+    "lessonCount": 20,
+    "duration": "8h 00m",
+    "durationMinutes": 480,
+    "popularity": 95,
+    "createdOrder": 6,
+    "featured": true,
+    "artworkKey": "js",
+    "defaultLessonId": "js-1-1",
+    "chapters": [
+      {
+        "id": "js-ch-1",
+        "title": "1. Modern Syntax",
+        "defaultOpen": true,
+        "lessonIds": [
+          "js-1-1",
+          "js-1-2"
+        ]
+      }
+    ],
+    "lessons": {
+      "js-1-1": {
+        "id": "js-1-1",
+        "courseId": "modern-javascript",
+        "chapterId": "js-ch-1",
+        "number": "1.1",
+        "title": "Closures & Lexical Scope",
+        "readTime": "9 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "A closure forms when an inner function remembers variables from its enclosing lexical scope even after the outer function has returned.",
+          "Closures power private state, memoization caches, event handlers, and React hooks across modern JavaScript applications."
+        ],
+        "sectionTitle": "Building a Counter with Private State",
+        "sectionDescription": "Each invocation of createCounter produces an isolated count variable that only its returned functions can read or update.",
+        "codeTabs": [
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "closures.js",
+            "code": "function createCounter(start = 0) {\n  let count = start;\n  return {\n    increment: () => ++count,\n    value: () => count,\n  };\n}\n\nconst counter = createCounter(10);\nconsole.log(counter.increment());\nconsole.log(counter.increment());\nconsole.log(\"Final:\", counter.value());",
+            "defaultOutput": "11\n12\nFinal: 12"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "closures.py",
+            "code": "start = 10\ncount = start + 2\nprint(f\"Final: {count}\")",
+            "defaultOutput": "Final: 12"
+          }
+        ],
+        "infoCallout": {
+          "title": "Prefer const by default",
+          "body": "Use const for bindings that should not be reassigned and reserve let strictly for values that mutate over time."
+        },
+        "rulesTitle": "Scope Rules in ES2025",
+        "rules": [
+          {
+            "text": "const and let are block-scoped inside { } braces."
+          },
+          {
+            "text": "Inner scopes can read outer bindings, never the reverse."
+          },
+          {
+            "text": "Arrow functions capture `this` lexically from their surroundings."
+          }
+        ],
+        "warningCallout": {
+          "title": "Avoid accidental var hoisting",
+          "body": "Using var leaks bindings outside if/for blocks and can cause stale references inside asynchronous loops."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Modify createCounter to add a reset() method and verify it resets back to start.",
+          "starterCode": "function createCounter(start = 0) {\n  let count = start;\n  return {\n    inc: () => ++count,\n    reset: () => (count = start),\n  };\n}\nconst c = createCounter(5);\nconsole.log(c.inc(), c.inc(), c.reset());",
+          "language": "javascript",
+          "filename": "counter.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Private state"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Scope rules"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Array Map & Filter",
+            "courseId": "modern-javascript",
+            "lessonId": "js-1-2"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "What allows an inner function to keep accessing outer variables after the outer function returns?",
+            "options": [
+              "Hoisting",
+              "Closure",
+              "Coercion",
+              "Prototyping"
+            ],
+            "correctIndex": 1,
+            "explanation": "JavaScript closures preserve a reference to their lexical environment."
+          }
+        ]
+      },
+      "js-1-2": {
+        "id": "js-1-2",
+        "courseId": "modern-javascript",
+        "chapterId": "js-ch-1",
+        "number": "1.2",
+        "title": "Array Map & Filter",
+        "readTime": "7 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Modern JavaScript favors immutable array transformations using map(), filter(), and reduce() instead of mutating arrays in place.",
+          "Chaining these methods expresses data pipelines declaratively from top to bottom."
+        ],
+        "sectionTitle": "Transforming Lesson Scores",
+        "sectionDescription": "Filter passing attempts first, then map each entry into a formatted summary.",
+        "codeTabs": [
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "arrays.js",
+            "code": "const scores = [58, 72, 91, 64, 88];\nconst passing = scores.filter((s) => s >= 70);\nconst doubled = passing.map((s) => s + 5);\nconsole.log(\"Passing:\", passing);\nconsole.log(\"Curved:\", doubled);",
+            "defaultOutput": "Passing: [72,91,88]\nCurved: [77,96,93]"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "arrays.py",
+            "code": "passing = [72, 91, 88]\nprint(f\"Passing count: {len(passing)}\")",
+            "defaultOutput": "Passing count: 3"
+          }
+        ],
+        "infoCallout": {
+          "title": "Neither map() nor filter() mutates the source array",
+          "body": "Both methods allocate and return a brand new array, making UI state updates predictable."
+        },
+        "rulesTitle": "Choosing the Right Method",
+        "rules": [
+          {
+            "text": "Use map() when keeping array length the same while transforming each item."
+          },
+          {
+            "text": "Use filter() when selecting a subset matching a predicate."
+          },
+          {
+            "text": "Use reduce() when collapsing an array into a single total or object."
+          }
+        ],
+        "warningCallout": {
+          "title": "Always return a value from map()",
+          "body": "Forgetting the return keyword in a block-body arrow function fills your new array with undefined."
+        },
+        "practice": {
+          "duration": "5 min",
+          "prompt": "Filter numbers greater than 10 and sum them using reduce().",
+          "starterCode": "const nums = [4, 15, 8, 22, 11];\nconst total = nums.filter(n => n > 10).reduce((a, b) => a + b, 0);\nconsole.log(\"Sum > 10:\", total);",
+          "language": "javascript",
+          "filename": "pipeline.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Transformations"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Method guide"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Closures & Lexical Scope",
+            "courseId": "modern-javascript",
+            "lessonId": "js-1-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which method selects a subset of elements without mutating the original array?",
+            "options": [
+              "splice()",
+              "filter()",
+              "sort()",
+              "pop()"
+            ],
+            "correctIndex": 1,
+            "explanation": "filter() returns a new array containing only elements that satisfy the callback."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "data-structures-algorithms",
+    "slug": "data-structures-algorithms",
+    "title": "Data Structures & Algorithms",
+    "shortTag": "DSA",
+    "shortTagColor": "text-accent",
+    "difficulty": "Intermediate",
+    "category": "dsa",
+    "description": "Trees, graphs, heaps, and Big-O complexity for technical interviews.",
+    "fullDescription": "Master trees, graphs, dynamic programming, and complexity analysis.",
+    "lessonCount": 32,
+    "duration": "12h 15m",
+    "durationMinutes": 735,
+    "popularity": 96,
+    "createdOrder": 4,
+    "featured": true,
+    "artworkKey": "dsa",
+    "defaultLessonId": "dsa-1-1",
+    "chapters": [
+      {
+        "id": "dsa-ch-1",
+        "title": "1. Search & Complexity",
+        "defaultOpen": true,
+        "lessonIds": [
+          "dsa-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "dsa-1-1": {
+        "id": "dsa-1-1",
+        "courseId": "data-structures-algorithms",
+        "chapterId": "dsa-ch-1",
+        "number": "1.1",
+        "title": "Binary Search & O(log n)",
+        "readTime": "10 min read",
+        "difficulty": "Intermediate",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Binary search cuts a sorted search interval in half at every step, achieving logarithmic O(log n) lookup time instead of scanning every element linearly.",
+          "Even on an array of one million items, binary search finishes in at most 20 comparisons."
+        ],
+        "sectionTitle": "Iterative Binary Search Implementation",
+        "sectionDescription": "Maintain left and right inclusive pointers and adjust whichever half cannot contain the target.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "binary_search.py",
+            "code": "def binary_search(nums: list[int], target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(f\"Found index: {binary_search([2, 5, 8, 12, 16], 12)}\")",
+            "defaultOutput": "Found index: 3"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "binarySearch.js",
+            "code": "function binarySearch(nums, target) {\n  let left = 0, right = nums.length - 1;\n  while (left <= right) {\n    const mid = Math.floor((left + right) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}\nconsole.log(\"Found index:\", binarySearch([2, 5, 8, 12, 16], 12));",
+            "defaultOutput": "Found index: 3"
+          }
+        ],
+        "infoCallout": {
+          "title": "Precondition: sorted input",
+          "body": "Binary search only works when the underlying array is sorted monotonically in ascending or descending order."
+        },
+        "rulesTitle": "Complexity Summary",
+        "rules": [
+          {
+            "text": "Best-case time complexity: O(1) when the midpoint matches immediately."
+          },
+          {
+            "text": "Worst-case time complexity: O(log n) comparisons."
+          },
+          {
+            "text": "Auxiliary space complexity: O(1) for the iterative version."
+          }
+        ],
+        "warningCallout": {
+          "title": "Avoid off-by-one infinite loops",
+          "body": "Always move pointers to mid + 1 or mid - 1, never mid, when using while left <= right."
+        },
+        "practice": {
+          "duration": "8 min",
+          "prompt": "Search for target = 5 in [2, 5, 8, 12, 16] and print the returned index.",
+          "starterCode": "print(f\"Found index: {binary_search([2, 5, 8, 12, 16], 5)}\")",
+          "language": "python",
+          "filename": "bs_practice.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Intuition"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Implementation"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Complexity"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Python Variables",
+            "courseId": "python-fundamentals",
+            "lessonId": "py-2-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "What is the worst-case time complexity of binary search?",
+            "options": [
+              "O(1)",
+              "O(log n)",
+              "O(n)",
+              "O(n log n)"
+            ],
+            "correctIndex": 1,
+            "explanation": "Each step halves the remaining search space, giving O(log n)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "relational-sql",
+    "slug": "relational-sql",
+    "title": "Relational SQL & Indexing",
+    "shortTag": "SQL",
+    "shortTagColor": "text-accent",
+    "difficulty": "Intermediate",
+    "category": "databases",
+    "description": "Normalized database design, complex joins, window functions, and query plans.",
+    "fullDescription": "Design normalized schemas, write complex joins, and tune query performance.",
+    "lessonCount": 18,
+    "duration": "5h 45m",
+    "durationMinutes": 345,
+    "popularity": 92,
+    "createdOrder": 7,
+    "featured": true,
+    "artworkKey": "sql",
+    "defaultLessonId": "sql-1-1",
+    "chapters": [
+      {
+        "id": "sql-ch-1",
+        "title": "1. Querying & Filtering",
+        "defaultOpen": true,
+        "lessonIds": [
+          "sql-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "sql-1-1": {
+        "id": "sql-1-1",
+        "courseId": "relational-sql",
+        "chapterId": "sql-ch-1",
+        "number": "1.1",
+        "title": "SELECT Queries & Filtering",
+        "readTime": "8 min read",
+        "difficulty": "Intermediate",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "SQL is a declarative language: you describe what data you want, and the database query planner determines how to fetch it efficiently.",
+          "Combining WHERE predicates, ORDER BY sorting, and LIMIT clauses keeps result sets small and index-friendly."
+        ],
+        "sectionTitle": "Filtering Student Progress Records",
+        "sectionDescription": "Run live SQL queries directly against the embedded students and courses tables.",
+        "codeTabs": [
+          {
+            "id": "sql",
+            "label": "SQL",
+            "language": "sql",
+            "filename": "top_students.sql",
+            "code": "SELECT name, track, score FROM students WHERE score >= 92 ORDER BY score DESC LIMIT 5;",
+            "defaultOutput": "name | track | score\n-------+--------+------\nHana Sato | Python | 98\nMaya Lin | Python | 96\nAisha Patel | SQL | 94\n(3 rows returned)"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "query_demo.py",
+            "code": "print(\"Top SQL Track Score: Hana Sato (98)\")",
+            "defaultOutput": "Top SQL Track Score: Hana Sato (98)"
+          }
+        ],
+        "infoCallout": {
+          "title": "Avoid SELECT * in production",
+          "body": "Listing explicit column names lowers network payload size and unlocks covering index-only scans."
+        },
+        "rulesTitle": "Logical Clause Order",
+        "rules": [
+          {
+            "text": "FROM identifies the source table and joins."
+          },
+          {
+            "text": "WHERE filters individual rows before grouping or sorting."
+          },
+          {
+            "text": "ORDER BY and LIMIT shape the final returned rows."
+          }
+        ],
+        "warningCallout": {
+          "title": "Index your filter columns",
+          "body": "Filtering unindexed columns on large tables forces full sequential scans that slow down as rows grow."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Query all Beginner courses from the courses table ordered by lessons descending.",
+          "starterCode": "SELECT title, level, lessons FROM courses WHERE level = 'Beginner' ORDER BY lessons DESC;",
+          "language": "sql",
+          "filename": "beginner_courses.sql"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Live query"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Clause order"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Binary Search & O(log n)",
+            "courseId": "data-structures-algorithms",
+            "lessonId": "dsa-1-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which clause filters rows before sorting in SQL?",
+            "options": [
+              "LIMIT",
+              "WHERE",
+              "ORDER BY",
+              "SELECT"
+            ],
+            "correctIndex": 1,
+            "explanation": "WHERE evaluates conditions against rows before ORDER BY and LIMIT execute."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cpp-memory-stl",
+    "slug": "cpp-memory-stl",
+    "title": "C++ Memory & STL",
+    "shortTag": "C++",
+    "shortTagColor": "text-primary",
+    "difficulty": "Advanced",
+    "category": "programming",
+    "description": "Smart pointers, RAII, move semantics, and high-performance STL containers.",
+    "fullDescription": "Smart pointers, RAII, move semantics, and high-performance STL containers.",
+    "lessonCount": 26,
+    "duration": "9h 20m",
+    "durationMinutes": 560,
+    "popularity": 84,
+    "createdOrder": 3,
+    "artworkKey": "cpp",
+    "defaultLessonId": "cpp-1-1",
+    "chapters": [
+      {
+        "id": "cpp-ch-1",
+        "title": "1. Ownership & RAII",
+        "defaultOpen": true,
+        "lessonIds": [
+          "cpp-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "cpp-1-1": {
+        "id": "cpp-1-1",
+        "courseId": "cpp-memory-stl",
+        "chapterId": "cpp-ch-1",
+        "number": "1.1",
+        "title": "RAII & Smart Pointers",
+        "readTime": "11 min read",
+        "difficulty": "Advanced",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Resource Acquisition Is Initialization (RAII) ties memory and system handle lifetimes directly to object scope, guaranteeing deterministic cleanup.",
+          "Modern C++ replaces raw new/delete pairs with std::unique_ptr and std::shared_ptr to eliminate leaks by construction."
+        ],
+        "sectionTitle": "Single Ownership Semantics",
+        "sectionDescription": "Use unique_ptr for exclusive ownership and transfer control explicitly with std::move().",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "ownership.py",
+            "code": "# Conceptual reference ownership model\nowner = \"Buffer#1\"\nprint(f\"Active owner: {owner}\")",
+            "defaultOutput": "Active owner: Buffer#1"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "raii_concept.js",
+            "code": "function withResource(fn) {\n  const resource = \"FileHandle\";\n  try { fn(resource); }\n  finally { console.log(\"Released:\", resource); }\n}\nwithResource((r) => console.log(\"Using:\", r));",
+            "defaultOutput": "Using: FileHandle\nReleased: FileHandle"
+          }
+        ],
+        "infoCallout": {
+          "title": "Prefer stack allocation first",
+          "body": "Only allocate on the heap when objects must outlive the current scope or grow dynamically at runtime."
+        },
+        "rulesTitle": "Ownership Guidelines",
+        "rules": [
+          {
+            "text": "Default to std::unique_ptr for single clear ownership."
+          },
+          {
+            "text": "Pass non-owning references using const T& when possible."
+          },
+          {
+            "text": "Reserve std::shared_ptr for genuinely shared graphs."
+          }
+        ],
+        "warningCallout": {
+          "title": "Watch for cyclic shared_ptr references",
+          "body": "Two objects holding shared_ptr to each other never reach zero refcount; break cycles with std::weak_ptr."
+        },
+        "practice": {
+          "duration": "8 min",
+          "prompt": "Trace a resource acquisition helper using try/finally cleanup semantics in JavaScript.",
+          "starterCode": "function useBuffer() {\n  console.log(\"Allocated 1024 bytes\");\n  try { console.log(\"Writing frame\"); }\n  finally { console.log(\"Freed 1024 bytes\"); }\n}\nuseBuffer();",
+          "language": "javascript",
+          "filename": "raii.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Ownership"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Guidelines"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Binary Search & O(log n)",
+            "courseId": "data-structures-algorithms",
+            "lessonId": "dsa-1-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which smart pointer breaks reference cycles between two shared objects?",
+            "options": [
+              "unique_ptr",
+              "weak_ptr",
+              "auto_ptr",
+              "raw pointer"
+            ],
+            "correctIndex": 1,
+            "explanation": "std::weak_ptr observes a managed object without incrementing its strong reference count."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "semantic-html",
+    "slug": "semantic-html",
+    "title": "Semantic HTML & ARIA",
+    "shortTag": "HTML",
+    "shortTagColor": "text-error",
+    "difficulty": "Beginner",
+    "category": "web",
+    "description": "Accessible document landmarks, forms, and screen-reader friendly markup.",
+    "fullDescription": "Accessible document landmarks, forms, and screen-reader friendly markup.",
+    "lessonCount": 14,
+    "duration": "3h 40m",
+    "durationMinutes": 220,
+    "popularity": 88,
+    "createdOrder": 8,
+    "artworkKey": "html",
+    "defaultLessonId": "html-1-1",
+    "chapters": [
+      {
+        "id": "html-ch-1",
+        "title": "1. Document Landmarks",
+        "defaultOpen": true,
+        "lessonIds": [
+          "html-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "html-1-1": {
+        "id": "html-1-1",
+        "courseId": "semantic-html",
+        "chapterId": "html-ch-1",
+        "number": "1.1",
+        "title": "Semantic Landmarks & Headings",
+        "readTime": "6 min read",
+        "difficulty": "Beginner",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Semantic elements like header, nav, main, article, and footer give assistive technologies and search engines an accurate map of your page.",
+          "Always prefer native HTML elements over generic div tags paired with click handlers."
+        ],
+        "sectionTitle": "Heading Hierarchy & Accessibility",
+        "sectionDescription": "Maintain a logical H1 -> H2 -> H3 outline without skipping levels for visual styling.",
+        "codeTabs": [
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "landmarks.js",
+            "code": "const landmarks = [\"header\", \"nav\", \"main\", \"article\", \"footer\"];\nconsole.log(\"Page landmarks:\", landmarks.join(\" -> \"));",
+            "defaultOutput": "Page landmarks: header -> nav -> main -> article -> footer"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "landmarks.py",
+            "code": "landmarks = 5\nprint(f\"Core semantic landmarks: {landmarks}\")",
+            "defaultOutput": "Core semantic landmarks: 5"
+          }
+        ],
+        "infoCallout": {
+          "title": "First rule of ARIA",
+          "body": "If a native HTML element already provides the behavior and semantics you need, use it instead of adding ARIA roles."
+        },
+        "rulesTitle": "Accessibility Essentials",
+        "rules": [
+          {
+            "text": "Use exactly one <main> landmark per visible page."
+          },
+          {
+            "text": "Label every interactive icon-only button with aria-label."
+          },
+          {
+            "text": "Ensure visible focus rings on keyboard navigation."
+          }
+        ],
+        "warningCallout": {
+          "title": "Never trap keyboard focus",
+          "body": "Custom modals should return focus cleanly to the trigger button when closed via Escape."
+        },
+        "practice": {
+          "duration": "4 min",
+          "prompt": "Verify an array of required accessibility checks and print how many pass.",
+          "starterCode": "const checks = [true, true, true, true];\nconsole.log(\"Passed checks:\", checks.filter(Boolean).length);",
+          "language": "javascript",
+          "filename": "a11y_check.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Landmarks"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Essentials"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Modern JavaScript",
+            "courseId": "modern-javascript",
+            "lessonId": "js-1-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "Which element should wrap the unique primary content of a page?",
+            "options": [
+              "<section>",
+              "<main>",
+              "<aside>",
+              "<div>"
+            ],
+            "correctIndex": 1,
+            "explanation": "<main> designates the dominant unique content of the document body."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "java-oop",
+    "slug": "java-oop",
+    "title": "Java OOP & Streams",
+    "shortTag": "Java",
+    "shortTagColor": "text-warning",
+    "difficulty": "Intermediate",
+    "category": "programming",
+    "description": "Interfaces, generics, collections, and functional stream pipelines in Java 21.",
+    "fullDescription": "Interfaces, generics, collections, and functional stream pipelines in Java 21.",
+    "lessonCount": 22,
+    "duration": "7h 50m",
+    "durationMinutes": 470,
+    "popularity": 81,
+    "createdOrder": 2,
+    "artworkKey": "java",
+    "defaultLessonId": "java-1-1",
+    "chapters": [
+      {
+        "id": "java-ch-1",
+        "title": "1. Records & Streams",
+        "defaultOpen": true,
+        "lessonIds": [
+          "java-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "java-1-1": {
+        "id": "java-1-1",
+        "courseId": "java-oop",
+        "chapterId": "java-ch-1",
+        "number": "1.1",
+        "title": "Records & Stream Pipelines",
+        "readTime": "9 min read",
+        "difficulty": "Intermediate",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Java records eliminate verbose getters, constructors, and equals/hashCode boilerplate for immutable data carriers.",
+          "Paired with the Streams API, collections can be filtered, mapped, and aggregated cleanly."
+        ],
+        "sectionTitle": "Declarative Filtering Pipeline",
+        "sectionDescription": "Think of streams as lazy pipelines executed only when a terminal operation like toList() or count() runs.",
+        "codeTabs": [
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "stream_equiv.js",
+            "code": "const courses = [\n  { title: \"Java OOP\", hours: 8 },\n  { title: \"SQL\", hours: 6 },\n];\nconst total = courses.map(c => c.hours).reduce((a, b) => a + b, 0);\nconsole.log(\"Total hours:\", total);",
+            "defaultOutput": "Total hours: 14"
+          },
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "stream_equiv.py",
+            "code": "hours = [8, 6]\nprint(f\"Total hours: {sum(hours)}\")",
+            "defaultOutput": "Total hours: 14"
+          }
+        ],
+        "infoCallout": {
+          "title": "Favor immutable DTOs",
+          "body": "Records are shallowly immutable by default, making concurrent code easier to reason about."
+        },
+        "rulesTitle": "Stream Best Practices",
+        "rules": [
+          {
+            "text": "Keep lambda predicates pure with zero external side effects."
+          },
+          {
+            "text": "Prefer method references like Course::title when readable."
+          },
+          {
+            "text": "Never reuse a stream after its terminal operation completes."
+          }
+        ],
+        "warningCallout": {
+          "title": "Avoid premature parallel streams",
+          "body": "Parallel streams add thread-pool overhead and can hurt performance for small collections."
+        },
+        "practice": {
+          "duration": "6 min",
+          "prompt": "Sum the total lessons across three modules.",
+          "starterCode": "const lessons = [6, 8, 8];\nconsole.log(\"Course lessons:\", lessons.reduce((a, b) => a + b, 0));",
+          "language": "javascript",
+          "filename": "modules.js"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Pipelines"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Best practices"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Modern JavaScript",
+            "courseId": "modern-javascript",
+            "lessonId": "js-1-2"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "When does a stream pipeline actually execute intermediate operations?",
+            "options": [
+              "Immediately",
+              "When a terminal operation is called",
+              "On class load",
+              "Every 10ms"
+            ],
+            "correctIndex": 1,
+            "explanation": "Intermediate stream operations are lazy until a terminal operation triggers evaluation."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "technical-interview-prep",
+    "slug": "technical-interview-prep",
+    "title": "Technical Interview Prep",
+    "shortTag": "Sys",
+    "shortTagColor": "text-success",
+    "difficulty": "Advanced",
+    "category": "interview",
+    "description": "Dynamic programming, graph traversal, and scalable system design walkthroughs.",
+    "fullDescription": "Dynamic programming, graph traversal, and scalable system design walkthroughs.",
+    "lessonCount": 28,
+    "duration": "11h 00m",
+    "durationMinutes": 660,
+    "popularity": 90,
+    "createdOrder": 1,
+    "artworkKey": "sys",
+    "defaultLessonId": "sys-1-1",
+    "chapters": [
+      {
+        "id": "sys-ch-1",
+        "title": "1. Patterns & Scalability",
+        "defaultOpen": true,
+        "lessonIds": [
+          "sys-1-1"
+        ]
+      }
+    ],
+    "lessons": {
+      "sys-1-1": {
+        "id": "sys-1-1",
+        "courseId": "technical-interview-prep",
+        "chapterId": "sys-ch-1",
+        "number": "1.1",
+        "title": "Fibonacci & Dynamic Programming",
+        "readTime": "10 min read",
+        "difficulty": "Advanced",
+        "updated": "Updated Dec 2026",
+        "intro": [
+          "Dynamic programming eliminates redundant recursive work by storing solutions to overlapping subproblems bottom-up or via memoization.",
+          "The classic Fibonacci sequence drops from exponential O(2^n) time down to linear O(n) with iterative tabulation."
+        ],
+        "sectionTitle": "Iterative O(n) Tabulation",
+        "sectionDescription": "Build the sequence from its base cases [0, 1] and extend forward in a single pass.",
+        "codeTabs": [
+          {
+            "id": "python",
+            "label": "Python",
+            "language": "python",
+            "filename": "fibonacci.py",
+            "code": "def fibonacci(n: int) -> list[int]:\n    seq = [0, 1]\n    for _ in range(2, n):\n        seq.append(seq[-1] + seq[-2])\n    return seq[:n]\n\nprint(fibonacci(7))",
+            "defaultOutput": "[0, 1, 1, 2, 3, 5, 8]"
+          },
+          {
+            "id": "js",
+            "label": "JavaScript",
+            "language": "javascript",
+            "filename": "fibonacci.js",
+            "code": "function fibonacci(n) {\n  const seq = [0, 1];\n  for (let i = 2; i < n; i++) {\n    seq.push(seq[i - 1] + seq[i - 2]);\n  }\n  return seq.slice(0, n);\n}\nconsole.log(fibonacci(7));",
+            "defaultOutput": "[0,1,1,2,3,5,8]"
+          }
+        ],
+        "infoCallout": {
+          "title": "Identify overlapping subproblems first",
+          "body": "Before optimizing, sketch the recursion tree and check whether identical inputs are computed repeatedly."
+        },
+        "rulesTitle": "Interview Framework",
+        "rules": [
+          {
+            "text": "Clarify constraints, edge cases, and input sizes out loud."
+          },
+          {
+            "text": "Start with a brute-force solution and state its complexity."
+          },
+          {
+            "text": "Optimize state transitions and test with small concrete examples."
+          }
+        ],
+        "warningCallout": {
+          "title": "Check n = 0 and n = 1 edge cases",
+          "body": "Slicing seq[:n] cleanly handles small inputs without returning extra elements."
+        },
+        "practice": {
+          "duration": "7 min",
+          "prompt": "Print the first 10 Fibonacci numbers by updating the argument to fibonacci(10).",
+          "starterCode": "print(fibonacci(10))",
+          "language": "python",
+          "filename": "fib_10.py"
+        },
+        "anchors": [
+          {
+            "id": "what-is-a-variable",
+            "label": "Overview"
+          },
+          {
+            "id": "creating-variables",
+            "label": "Tabulation"
+          },
+          {
+            "id": "naming-rules",
+            "label": "Framework"
+          },
+          {
+            "id": "practice-exercise",
+            "label": "Practice exercise"
+          }
+        ],
+        "related": [
+          {
+            "label": "Binary Search & O(log n)",
+            "courseId": "data-structures-algorithms",
+            "lessonId": "dsa-1-1"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "prompt": "What time complexity does iterative Fibonacci tabulation achieve?",
+            "options": [
+              "O(1)",
+              "O(log n)",
+              "O(n)",
+              "O(2^n)"
+            ],
+            "correctIndex": 2,
+            "explanation": "Computing each term once in a single loop gives linear O(n) time."
+          }
+        ]
+      }
+    }
+  }
+]

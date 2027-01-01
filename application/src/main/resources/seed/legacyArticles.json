@@ -1,0 +1,77 @@
+[
+  {
+    "id": "python-mutability",
+    "tag": "Python",
+    "badgeClasses": "bg-primary-container text-on-primary-container",
+    "readTime": "6 min read",
+    "title": "Understanding Python References and Mutability",
+    "summary": "Why variables in Python act as labels pointing to objects in memory, and how to avoid mutable default argument bugs.",
+    "author": "Maya Lin",
+    "date": "Dec 18, 2026",
+    "sections": [
+      {
+        "heading": "Labels, Not Boxes",
+        "paragraphs": [
+          "Beginners often imagine variables as cardboard boxes that hold values inside. In Python, a variable is actually a name tag tied to an object allocated on the heap.",
+          "When you write b = a, Python attaches a second name tag to the exact same object rather than copying it. For immutable objects like integers and strings, that sharing is invisible. For lists and dictionaries, mutations made through one name appear through the other."
+        ]
+      },
+      {
+        "heading": "The Mutable Default Argument Trap",
+        "paragraphs": [
+          "Default argument values are evaluated once when the function is defined—not each time the function runs. Using [] as a default parameter causes every call to share one list across invocations."
+        ],
+        "code": {
+          "language": "python",
+          "snippet": "# Safe pattern: default to None\ndef add_item(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sliding-window",
+    "tag": "Algorithms",
+    "badgeClasses": "bg-accent-container text-on-accent-container",
+    "readTime": "8 min read",
+    "title": "Sliding Window Patterns for Subarray Problems",
+    "summary": "Reduce nested O(n²) loops down to linear time using fixed and dynamic two-pointer windows.",
+    "author": "Devon Brooks",
+    "date": "Dec 12, 2026",
+    "sections": [
+      {
+        "heading": "Why Nested Loops Waste Work",
+        "paragraphs": [
+          "Whenever a brute-force solution recomputes the sum or character frequencies of overlapping contiguous subarrays, almost all of that work is repeated.",
+          "A sliding window maintains a running aggregate between a left pointer and a right pointer. Advancing the window adds the entering element and removes the leaving element in O(1) time."
+        ],
+        "code": {
+          "language": "javascript",
+          "snippet": "function maxSubarraySum(nums, k) {\n  let sum = 0, best = -Infinity;\n  for (let i = 0; i < nums.length; i++) {\n    sum += nums[i];\n    if (i >= k) sum -= nums[i - k];\n    if (i >= k - 1) best = Math.max(best, sum);\n  }\n  return best;\n}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "btree-indexes",
+    "tag": "Databases",
+    "badgeClasses": "bg-success-container text-on-success-container",
+    "readTime": "7 min read",
+    "title": "How B-Tree Indexes Speed Up SQL Queries",
+    "summary": "A practical visual walkthrough of index scans, composite keys, and EXPLAIN ANALYZE output.",
+    "author": "Aisha Patel",
+    "date": "Dec 04, 2026",
+    "sections": [
+      {
+        "heading": "Balanced Search Trees on Disk",
+        "paragraphs": [
+          "Without an index, finding a single row in a ten-million-row table requires reading every page on disk. A B-Tree index keeps keys sorted across balanced multi-way nodes so lookups traverse just 3 to 4 disk pages.",
+          "When creating composite indexes on (track, score), put equality filters before range filters so the planner can narrow the scan tightly from the leftmost prefix."
+        ],
+        "code": {
+          "language": "sql",
+          "snippet": "CREATE INDEX idx_students_track_score\nON students (track, score DESC);"
+        }
+      }
+    ]
+  }
+]
