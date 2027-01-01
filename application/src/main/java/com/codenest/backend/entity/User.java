@@ -27,13 +27,19 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "firebase_uid", unique = true, length = 128)
+    private String firebaseUid;
+
     @Column(nullable = false, length = 120)
     private String name;
 
     @Column(nullable = false, unique = true, length = 180)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
+    @Column(name = "photo_url")
+    private String photoUrl;
+
+    @Column(name = "password_hash", nullable = true, length = 255)
     private String passwordHash;
 
     @Column(nullable = false, length = 30)
